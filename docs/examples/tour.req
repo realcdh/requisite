@@ -1,0 +1,109 @@
+# Requisite in 60 seconds.
+# Every course below is copied from MIT's public FireRoad catalog, requirements unchanged.
+# Run:  node bin/req.js check examples/tour.req
+catalog "MIT (tour excerpt)"
+
+# A group names a requirement: GIR.CAL1 means "any Calculus I".
+group GIR.CAL1 = 18.01
+group GIR.CAL2 = 18.02
+group GIR.BIOL = 7.012
+
+course 18.01 "Calculus"
+  offered fall spring
+  units 12
+
+course 18.02 "Calculus"
+  needs GIR.CAL1
+  offered fall spring
+  units 12
+
+course 7.012 "Introductory Biology"
+  offered fall
+  units 12
+
+# `was` records an old number. 6.0001 became 6.100A in the 2022 renumbering.
+course 6.100A "Introduction to Computer Science Programming in Python"
+  offered fall
+  units 6
+  was 6.0001
+
+course 6.1200 "Mathematics for Computer Science"
+  needs GIR.CAL1
+  offered fall spring
+  units 12
+  was 6.042
+
+course 6.120A "Discrete Mathematics and Proof for Computer Science"
+  needs GIR.CAL1
+  offered spring
+  units 6
+
+course 6.3700 "Introduction to Probability"
+  needs GIR.CAL2
+  offered fall spring
+  units 12
+  was 6.041
+
+course 18.600 "Probability and Random Variables"
+  needs GIR.CAL2
+  offered fall spring
+  units 12
+
+# `and` binds tighter than `or`; the formatter always parenthesises mixed operators.
+course 6.1210 "Introduction to Algorithms"
+  needs 6.100A and (6.1200 or (6.120A and (6.3700 or 18.600)))
+  offered fall spring
+  units 12
+  was 6.006
+
+# A real stale reference in the live catalog: 6.041 is the old number of 6.3700.
+# The checker says so (E203) and offers a one-click fix.
+course 20.490 "Computational Systems Biology: Deep Learning in the Life Sciences"
+  needs GIR.BIOL and (6.041 or 18.600)
+  offered spring
+  units 12
+
+# A real self-requisite (E210): German I lists itself.
+course 21G.451 "German I"
+  needs 21G.451 or permission
+  offered fall iap spring
+  units 12
+
+# A real prerequisite/corequisite contradiction (E211): 1.C01 must come after 6.C01,
+# but 6.C01 must be taken in the same term as 1.C01. (In the full catalog 6.C01 lists seven
+# such modules and every one of them needs 6.C01 first; the excerpt keeps one.)
+course 6.C01 "Modeling with Machine Learning: from Algorithms to Applications"
+  needs GIR.CAL2 and 6.100A
+  with 1.C01
+  offered spring
+  units 6
+
+course 1.C01 "Machine Learning for Sustainable Systems"
+  needs 6.C01 and ((1.000 and 1.010) or permission)
+  offered spring
+  units 6
+
+course 18.03 "Differential Equations"
+  with GIR.CAL2
+  offered fall spring
+  units 12
+
+course 1.000 "Introduction to Computer Programming and Numerical Methods for Engineering Applications"
+  with 18.03
+  offered fall
+  units 12
+
+course 1.010 "Probability and Causal Inference"
+  needs GIR.CAL2
+  offered fall
+  units 12
+
+plan "first two years"
+  start fall 2026
+  have 18.01
+  want 6.1210, 20.490 by spring 2028
+  load 3
+
+ask can 6.1210 given 6.100A, 18.01
+ask path 6.1210 given 18.01
+ask unlock 6.1200 given 6.100A, 18.01

@@ -1,0 +1,58 @@
+# One example of (almost) every diagnostic. Run:  node bin/req.js check errors_demo.req --info
+catalog "errors demo"
+use "missing_catalog.req"                 # E120 cannot load
+
+group MATH.CALC = 18.01 or 18.01        # W231 duplicate operand
+
+course 18.01 "Calculus"
+  offered fall spring
+
+course 6.100A "Programming in Python"
+  was 6.0001
+
+course 6.1200 "Mathematics for CS"
+  needs 6.0001 and MATH.CALC            # E203 renumbered (6.0001 is now 6.100A)
+
+course 6.1210 "Algorithms"
+  needs 6.100A and (6.1200 or 6.120X)  # W202 dead alternative: 6.120X does not exist
+
+course 6.1220 "Advanced Algorithms"
+  needs 6.1210 and 6.1201               # E201 unknown course (nearest: 6.1200)
+
+course 21G.451 "German I"
+  needs 21G.451 or permission           # E210 self-requisite
+
+course 9.A "Cycle A"
+  needs 9.B                             # E211 cycle 9.A -> 9.B -> 9.A
+course 9.B "Cycle B"
+  needs 9.A
+
+course 6.1200 "Duplicate"               # E212 duplicate declaration
+
+course 6.4000 "Needs permission"
+  needs permission                      # I222 gated (shown with --info)
+
+course 6.3900 "Machine Learning"
+  needs 6.1210 or (6.1210 and 18.01)    # W230 redundant alternative (absorption)
+
+course 6.5000 "Never taught"
+  offered none                          # W240 never offered, but required below
+course 6.5010 "Needs a ghost"
+  needs 6.5000
+
+course 6.6000 "Old seminar"
+  retired spring 2019
+course 6.6010 "Still on the books"
+  needs 6.6000                          # W241 requires a retired course
+
+course 6.7000 "Typos"
+  needs 6.100A and and 18.01            # E110 syntax error (parser recovers)
+  offered fall winter                   # E110 'winter' is not a term
+course MATH 2552                        # E110 codes are one token: MATH-2552
+course 6.8000 "Tab	@"                  # (strings may hold any character)
+course 6.8001 "unterminated
+  units 6 @                             # E100 unexpected character
+
+plan "demo"
+  have 6.100A
+  want 6.9999                           # E250 unknown course in a plan

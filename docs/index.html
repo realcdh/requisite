@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requisite playground — course prerequisites as code</title>
+<meta name="description" content="Requisite: write course prerequisites like package dependencies; the compiler checks whole university catalogs and plans semesters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232f5bd3%22/%3E%3Cpath d=%22M4 8h8M9 5l3 3-3 3%22 stroke=%22white%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">Requisite</span>
+    <span class="tag">course prerequisites as code</span>
+  </div>
+  <div class="controls">
+    <label class="sel">Example
+      <select id="example">
+        <option value="examples/tour.req">Tour (60 seconds)</option>
+        <option value="examples/my_plan.req">My EECS plan</option>
+        <option value="catalogs/mit.req">MIT catalog (generated, all courses)</option>
+        <option value="catalogs/gt.req">Georgia Tech catalog (generated)</option>
+        <option value="examples/errors_demo.req">Every diagnostic</option>
+        <option value="examples/gt_sample.req">Georgia Tech sample plan</option>
+      </select>
+    </label>
+    <button id="run" class="primary" title="Check now (Ctrl/Cmd+Enter)">Check <kbd>⌘↵</kbd></button>
+    <button id="format" title="Format (Shift+Alt+F)">Format</button>
+  </div>
+  <div class="stats" id="stats">loading…</div>
+</header>
+
+<main class="split">
+  <section class="editor-pane" aria-label="Editor">
+    <div class="file-bar"><span id="filename">—</span><span id="cursor" class="muted"></span></div>
+    <div class="editor" id="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"><div class="gutter-inner" id="gutter-inner"></div></div>
+      <div class="code">
+        <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+        <div class="marks" id="marks" aria-hidden="true"></div>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Requisite source"></textarea>
+        <div class="sizer" id="sizer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Results">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="diagnostics" class="active">Diagnostics <span class="count" id="count-diag"></span></button>
+      <button role="tab" data-tab="plan">Plan</button>
+      <button role="tab" data-tab="graph">Graph</button>
+      <button role="tab" data-tab="compiled">Compiled JS</button>
+      <button role="tab" data-tab="ask">Ask</button>
+    </nav>
+
+    <div class="tab-body active" id="tab-diagnostics">
+      <div class="filters">
+        <label><input type="checkbox" id="f-error" checked> <span class="sev error">errors</span> <b id="n-error">0</b></label>
+        <label><input type="checkbox" id="f-warning" checked> <span class="sev warning">warnings</span> <b id="n-warning">0</b></label>
+        <label><input type="checkbox" id="f-info"> <span class="sev info">notes</span> <b id="n-info">0</b></label>
+        <span class="muted small" id="diag-scope"></span>
+      </div>
+      <ol class="diags" id="diags"></ol>
+    </div>
+
+    <div class="tab-body" id="tab-plan">
+      <div class="row"><label class="sel">Plan <select id="plan-select"></select></label><span class="muted small" id="plan-time"></span></div>
+      <div id="plan-out"></div>
+    </div>
+
+    <div class="tab-body" id="tab-graph">
+      <div class="row">
+        <label class="sel">Course <input id="graph-course" list="course-list" size="14" autocomplete="off"></label>
+        <label class="sel">Depth <select id="graph-depth"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <span class="legend"><i class="lg course"></i>course <i class="lg and"></i>AND <i class="lg or"></i>OR <i class="lg perm"></i>permission / note <i class="lg bad"></i>unknown</span>
+      </div>
+      <datalist id="course-list"></datalist>
+      <div class="graph-wrap" id="graph"></div>
+    </div>
+
+    <div class="tab-body" id="tab-compiled">
+      <div class="row">
+        <span id="compile-info" class="muted small"></span>
+        <button id="verify">Verify against interpreter</button>
+        <a id="download-js" download="catalog.js" href="#">Download .js</a>
+      </div>
+      <div id="verify-out" class="small"></div>
+      <pre class="code-view" id="compiled"></pre>
+    </div>
+
+    <div class="tab-body" id="tab-ask">
+      <p class="muted small">Ask about the current program: <code>can 6.1210 given 6.100A, 6.1200</code> · <code>path 6.3900 given 6.100A, 18.01</code> · <code>unlock 6.1200 given 6.100A, 18.01</code>. ↑/↓ recalls history.</p>
+      <div class="repl" id="repl"></div>
+      <form id="ask-form" class="ask-form"><span class="prompt">ask</span><input id="ask-input" autocomplete="off" spellcheck="false" value="can 6.1210 given 6.100A, 6.1200"><button class="primary">Ask</button></form>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <span>Data: MIT <a href="https://fireroad.mit.edu/">FireRoad</a> · Georgia Tech <a href="https://github.com/gt-scheduler/crawler-v2">gt-scheduler</a></span>
+  <span class="keys"><kbd>⌘/Ctrl ↵</kbd> check · <kbd>F8</kbd> next problem · <kbd>⇧⌥F</kbd> format</span>
+  <span><a href="https://github.com/realcdh/requisite">source</a> · MIT licence</span>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
