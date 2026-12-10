@@ -1,0 +1,20 @@
+{
+  "name": "requisite",
+  "version": "0.1.0",
+  "description": "Requisite: a small language for course prerequisites. Checks whole university catalogs, plans semesters, compiles requirements to JavaScript.",
+  "type": "module",
+  "bin": { "req": "bin/req.js" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check:mit": "node bin/req.js check catalogs/mit.req",
+    "check:gt": "node bin/req.js check catalogs/gt.req",
+    "import": "node bin/req.js import mit data/raw/mit/courses_all.json && node bin/req.js import gt data/raw/gt",
+    "eval": "node scripts/eval.js",
+    "official": "node scripts/official_check.js",
+    "pages": "node scripts/build_pages.js"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

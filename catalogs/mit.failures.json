@@ -1,0 +1,26 @@
+[
+ {
+  "subject": "17.006",
+  "field": "prerequisites",
+  "source": "''Permission of instructor'', based on previous coursework",
+  "reason": "not a subject number: based"
+ },
+ {
+  "subject": "24.637",
+  "field": "prerequisites",
+  "source": "''Permission of instructor'', based on previous coursework",
+  "reason": "not a subject number: based"
+ },
+ {
+  "subject": "8.593",
+  "field": "prerequisites",
+  "source": "8.044 recommended but not necessary",
+  "reason": "unexpected trailing text near token 2 of 5"
+ },
+ {
+  "subject": "HST.450",
+  "field": "prerequisites",
+  "source": "8.044 recommended but not necessary",
+  "reason": "unexpected trailing text near token 2 of 5"
+ }
+]

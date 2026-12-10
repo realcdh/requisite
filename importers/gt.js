@@ -1,0 +1,106 @@
+// Georgia Tech importer: gt-scheduler crawler-v2 term files -> Requisite AST.
+// Source: https://gt-scheduler.github.io/crawler-v2/<term>.json
+//   courses[id] = [title, sections, prereqTree, description, ...]
+//   prereqTree  = [] | ["and"|"or", child, ...], child = {id:"MATH 1552", grade:"C"} | nested tree
+// The catalog is the union of the given terms; a course's title and requisites come from the
+// latest term that lists it. A course is `offered` in the seasons of the terms that list it.
+// Codes such as "MATH 15X1" are transfer/exam-credit placeholders, not courses: they become
+// `credit MATH-15X1` atoms (their own documented category, never "unknown course").
+
+const SOURCE_URL = 'https://gt-scheduler.github.io/crawler-v2/';
+const SEASON_OF = { '02': 'spring', '05': 'summer', '08': 'fall' };
+const CODE_RE = /^[A-Za-z0-9]+-[A-Za-z0-9]+$/;
+
+class Fail extends Error {}
+
+export const toCode = (id) => id.trim().replace(/\s+/, '-');
+export const isPlaceholder = (id) => /X/.test(id.trim().split(/\s+/)[1] || '');
+
+function convert(tree, stats) {
+  if (tree && !Array.isArray(tree) && typeof tree === 'object') {
+    if (typeof tree.id !== 'string') throw new Fail('leaf without id');
+    const code = toCode(tree.id);
+    if (!CODE_RE.test(code)) throw new Fail(`unusable course id ${JSON.stringify(tree.id)}`);
+    const node = isPlaceholder(tree.id) ? { kind: 'credit', name: code } : { kind: 'ref', name: code };
+    if (node.kind === 'credit') stats.placeholderAtoms++;
+    if (tree.grade) {
+      if (!/^[ABCDSTUVP]$/.test(tree.grade)) throw new Fail(`unknown grade ${tree.grade}`);
+      node.grade = tree.grade;
+    }
+    return node;
+  }
+  if (!Array.isArray(tree)) throw new Fail(`unexpected ${typeof tree}`);
+  const [op, ...kids] = tree;
+  if (op !== 'and' && op !== 'or') throw new Fail(`unknown operator ${JSON.stringify(op)}`);
+  const items = kids.map((k) => convert(k, stats)).filter(Boolean);
+  if (!items.length) return null;
+  if (items.length === 1) { stats.singletons++; return items[0]; }
+  return { kind: op, items };
+}
+
+/**
+ * terms: [{term: "202702", courses: {...}}] in chronological order.
+ * Returns {decls, failures, stats, header}.
+ */
+export function importGT(terms) {
+  const stats = { terms: terms.map((t) => t.term), courses: 0, withPrereqs: 0, trees: 0, parsed: 0, failed: 0, singletons: 0, placeholderAtoms: 0, placeholderCodes: 0, changedAcrossTerms: 0 };
+  const failures = [];
+  const latest = new Map(); // id -> {term, entry}
+  const seasons = new Map(); // id -> Set(season)
+  const treesSeen = new Map(); // id -> Set(JSON)
+  for (const { term, courses } of terms) {
+    const season = SEASON_OF[term.slice(4)];
+    for (const [id, entry] of Object.entries(courses)) {
+      latest.set(id, { term, entry });
+      if (!seasons.has(id)) seasons.set(id, new Set());
+      if (season) seasons.get(id).add(season);
+      if (!treesSeen.has(id)) treesSeen.set(id, new Set());
+      treesSeen.get(id).add(JSON.stringify(entry[2] ?? []));
+    }
+  }
+  const placeholders = new Set();
+  const decls = [{ kind: 'catalog', name: 'Georgia Tech' }];
+  const ids = [...latest.keys()].sort((a, b) => a.localeCompare(b, 'en'));
+  for (const id of ids) {
+    const { entry } = latest.get(id);
+    const code = toCode(id);
+    if (!CODE_RE.test(code)) { failures.push({ subject: id, field: 'id', source: id, reason: 'course id is not DEPT NUMBER' }); continue; }
+    stats.courses++;
+    if (treesSeen.get(id).size > 1) stats.changedAcrossTerms++;
+    const d = {
+      kind: 'course', code, title: String(entry[0] || '').replace(/\s+/g, ' ').trim() || null,
+      needs: null, with: null, offered: null, units: null, was: [], retired: null,
+    };
+    const tree = entry[2];
+    if (Array.isArray(tree) && tree.length > 1) {
+      stats.trees++;
+      try {
+        d.needs = convert(tree, stats);
+        if (d.needs) stats.withPrereqs++;
+        stats.parsed++;
+        const walk = (e) => { if (!e) return; if (e.items) e.items.forEach(walk); else if (e.kind === 'credit') placeholders.add(e.name); };
+        walk(d.needs);
+      } catch (e) {
+        if (!(e instanceof Fail)) throw e;
+        stats.failed++;
+        failures.push({ subject: id, field: 'prereqs', source: JSON.stringify(tree), reason: e.message });
+        d.needs = { kind: 'note', text: `unparsed gt-scheduler prerequisite tree: ${JSON.stringify(tree)}` };
+      }
+    }
+    const order = ['fall', 'spring', 'summer'];
+    d.offered = order.filter((s) => seasons.get(id).has(s));
+    let units = null;
+    const sections = entry[1] && typeof entry[1] === 'object' ? Object.values(entry[1]) : [];
+    for (const s of sections) if (Array.isArray(s) && typeof s[2] === 'number') units = Math.max(units ?? 0, s[2]);
+    d.units = units;
+    decls.push(d);
+  }
+  stats.placeholderCodes = placeholders.size;
+  const header = [
+    '# Georgia Tech course catalog, generated by `req import gt` from gt-scheduler crawler data.',
+    `# Source: ${SOURCE_URL}{${stats.terms.join(',')}}.json`,
+    '# Union of the listed terms; offered = seasons of the terms that list the course.',
+    '# Course numbers, titles and prerequisite trees are factual data from gt-scheduler.',
+  ];
+  return { decls, failures, stats, header };
+}

@@ -1,0 +1,14 @@
+# My EECS plan, checked against the full generated MIT catalog.
+# Run:  node bin/req.js plan examples/my_plan.req
+use "../catalogs/mit.req"
+
+plan "My EECS plan"
+  start fall 2026
+  have 6.100A, 18.01, 8.01
+  want 6.1210, 6.1800, 6.3900 by spring 2028
+  load 4
+
+ask can 6.1210 given 6.100A, 6.1200
+ask can 6.1910 given 6.100A, 8.01
+ask path 6.3900 given 6.100A, 18.01
+ask unlock 6.1200 given 6.100A, 18.01
