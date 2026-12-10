@@ -1,0 +1,363 @@
+{
+ "note": "Baseline A reads every listed atom of a requirement as required (all-AND); baseline B as alternatives (all-OR). Same catalogs, same semantics otherwise (groups, permission = false). History checks reuse the differential-test histories.",
+ "mit": {
+  "allAnd": {
+   "coursesWithRequirements": 4119,
+   "coursesWithMultiAtomRequirements": 1834,
+   "reachableFromEmpty": {
+    "tree": 2136,
+    "baseline": 717
+   },
+   "reachabilityDisagreements": 1419,
+   "reachabilityDisagreementRate": 0.3445,
+   "examples": [
+    {
+     "course": "1.00",
+     "tree": true,
+     "baseline": false,
+     "needs": "GIR.CAL1 and ((6.100A and 6.100B) or (6.100L and 16.C20))"
+    },
+    {
+     "course": "1.010B",
+     "tree": true,
+     "baseline": false,
+     "needs": "1.010A or permission"
+    },
+    {
+     "course": "1.015",
+     "tree": true,
+     "baseline": false,
+     "needs": "2.003 and 2.016 and 2.678"
+    },
+    {
+     "course": "1.020",
+     "tree": true,
+     "baseline": false,
+     "needs": "GIR.PHY1 and 18.03 and (1.00 or 1.000)"
+    },
+    {
+     "course": "1.021",
+     "tree": true,
+     "baseline": false,
+     "needs": "18.03 or permission"
+    },
+    {
+     "course": "1.022",
+     "tree": true,
+     "baseline": false,
+     "needs": "(1.010A and 18.03 and (1.00 or 1.000)) or permission"
+    },
+    {
+     "course": "1.035",
+     "tree": true,
+     "baseline": false,
+     "needs": "1.050 or permission"
+    },
+    {
+     "course": "1.041",
+     "tree": true,
+     "baseline": false,
+     "needs": "(1.010A and (1.00 or 1.000)) or permission"
+    },
+    {
+     "course": "1.044",
+     "tree": true,
+     "baseline": false,
+     "needs": "(GIR.CAL2 and 18.06) or permission"
+    },
+    {
+     "course": "1.054",
+     "tree": true,
+     "baseline": false,
+     "needs": "1.036 or permission"
+    },
+    {
+     "course": "1.058",
+     "tree": true,
+     "baseline": false,
+     "needs": "18.03 or permission"
+    },
+    {
+     "course": "1.060A",
+     "tree": true,
+     "baseline": false,
+     "needs": null
+    }
+   ],
+   "historyChecks": 823800,
+   "historyDisagreements": 28550,
+   "historyDisagreementRate": 0.0347
+  },
+  "allOr": {
+   "coursesWithRequirements": 4119,
+   "coursesWithMultiAtomRequirements": 1834,
+   "reachableFromEmpty": {
+    "tree": 2136,
+    "baseline": 2300
+   },
+   "reachabilityDisagreements": 164,
+   "reachabilityDisagreementRate": 0.0398,
+   "examples": [
+    {
+     "course": "1.024",
+     "tree": false,
+     "baseline": true,
+     "needs": "(1.000 and 1.010) or permission"
+    },
+    {
+     "course": "1.224",
+     "tree": false,
+     "baseline": true,
+     "needs": "(6.041B and 18.06) or permission"
+    },
+    {
+     "course": "1.381",
+     "tree": false,
+     "baseline": true,
+     "needs": "1.361 and 1.38"
+    },
+    {
+     "course": "1.721",
+     "tree": false,
+     "baseline": true,
+     "needs": "1.72 and 18.075 and permission"
+    },
+    {
+     "course": "1.C01",
+     "tree": false,
+     "baseline": true,
+     "needs": "6.C01 and ((1.000 and 1.010) or permission)"
+    },
+    {
+     "course": "1.C51",
+     "tree": false,
+     "baseline": true,
+     "needs": "6.C51 and ((6.3700 and 18.06) or permission)"
+    },
+    {
+     "course": "10.402",
+     "tree": false,
+     "baseline": true,
+     "needs": "GIR.CAL2 and 6.0001"
+    },
+    {
+     "course": "10.492A",
+     "tree": false,
+     "baseline": true,
+     "needs": "10.301 and permission"
+    },
+    {
+     "course": "10.492B",
+     "tree": false,
+     "baseline": true,
+     "needs": "10.301 and permission"
+    },
+    {
+     "course": "10.493",
+     "tree": false,
+     "baseline": true,
+     "needs": "10.301 and permission"
+    },
+    {
+     "course": "10.494A",
+     "tree": false,
+     "baseline": true,
+     "needs": "10.301 and permission"
+    },
+    {
+     "course": "10.494B",
+     "tree": false,
+     "baseline": true,
+     "needs": "10.301 and permission"
+    }
+   ],
+   "historyChecks": 823800,
+   "historyDisagreements": 4149,
+   "historyDisagreementRate": 0.005
+  }
+ },
+ "gt": {
+  "allAnd": {
+   "coursesWithRequirements": 1473,
+   "coursesWithMultiAtomRequirements": 817,
+   "reachableFromEmpty": {
+    "tree": 1249,
+    "baseline": 402
+   },
+   "reachabilityDisagreements": 847,
+   "reachabilityDisagreementRate": 0.575,
+   "examples": [
+    {
+     "course": "AE-1601",
+     "tree": true,
+     "baseline": false,
+     "needs": "MATH-1501 grade C or MATH-1511 grade C or credit MATH-15X1 grade T or MATH-1551 grade C"
+    },
+    {
+     "course": "AE-2010",
+     "tree": true,
+     "baseline": false,
+     "needs": "(MATH-2401 grade C or MATH-2411 grade C or credit MATH-24X1 grade T or MATH-2551 grade C or MATH-2561 grade C or credit MATH-2X51 grade T) and (PHYS-2211 grade C or PHYS-2231 grade C) and (CHEM-1310 grade C or CHEM-1211K grade C)"
+    },
+    {
+     "course": "AE-2011",
+     "tree": true,
+     "baseline": false,
+     "needs": "ME-3322 grade C"
+    },
+    {
+     "course": "AE-2220",
+     "tree": true,
+     "baseline": false,
+     "needs": "COE-2001 grade C and (MATH-2403 grade C or MATH-2413 grade C or credit MATH-24X3 grade C or MATH-2552 grade C or MATH-2562 grade C or credit MATH-2X52 grade T)"
+    },
+    {
+     "course": "AE-2221",
+     "tree": true,
+     "baseline": false,
+     "needs": "(COE-2001 grade C and CEE-2040 grade C) or MATH-2552 grade C or MATH-2562 grade C or credit MATH-25X2 grade C or MATH-2403 grade C or MATH-2413 grade C or credit MATH-24X3 grade C"
+    },
+    {
+     "course": "AE-2610",
+     "tree": true,
+     "baseline": false,
+     "needs": "AE-1601 grade D and (PHYS-2212 grade C or PHYS-2232 grade C) and (MATH-2401 grade C or MATH-2411 grade C or credit MATH-24X1 grade T or MATH-2551 grade C or MATH-2561 grade C or credit MATH-2X51 grade T) and COE-2001 grade D"
+    },
+    {
+     "course": "AE-3030",
+     "tree": true,
+     "baseline": false,
+     "needs": "AE-2010 grade C"
+    },
+    {
+     "course": "AE-3140",
+     "tree": true,
+     "baseline": false,
+     "needs": "COE-3001 grade D"
+    },
+    {
+     "course": "AE-3330",
+     "tree": true,
+     "baseline": false,
+     "needs": "(MATH-2403 grade C or MATH-2413 grade C or credit MATH-24X3 grade T or MATH-2552 grade C or MATH-2562 grade C or credit MATH-2X52 grade T) and AE-3030 grade D"
+    },
+    {
+     "course": "AE-3530",
+     "tree": true,
+     "baseline": false,
+     "needs": "AE-2220 grade C and (MATH-2403 grade C or MATH-2413 grade C or credit MATH-24X3 grade T or MATH-2552 grade C or MATH-2562 grade C or credit MATH-2X52 grade T)"
+    },
+    {
+     "course": "AE-3531",
+     "tree": true,
+     "baseline": false,
+     "needs": "AE-3530 grade D"
+    },
+    {
+     "course": "AE-3610",
+     "tree": true,
+     "baseline": false,
+     "needs": "COE-3001 grade D and AE-2610 grade D and AE-2010 grade D"
+    }
+   ],
+   "historyChecks": 294600,
+   "historyDisagreements": 499,
+   "historyDisagreementRate": 0.0017
+  },
+  "allOr": {
+   "coursesWithRequirements": 1473,
+   "coursesWithMultiAtomRequirements": 817,
+   "reachableFromEmpty": {
+    "tree": 1249,
+    "baseline": 1309
+   },
+   "reachabilityDisagreements": 60,
+   "reachabilityDisagreementRate": 0.0407,
+   "examples": [
+    {
+     "course": "AE-4580",
+     "tree": false,
+     "baseline": true,
+     "needs": "AE-3521 grade D and ECE-3710 grade D"
+    },
+    {
+     "course": "AE-6220",
+     "tree": false,
+     "baseline": true,
+     "needs": "AE-6210 grade D and AE-6230 grade D"
+    },
+    {
+     "course": "ASE-6102",
+     "tree": false,
+     "baseline": true,
+     "needs": "ASE-6101 grade D or ASE-6111 grade D or ASE-6121 grade D"
+    },
+    {
+     "course": "ASE-6103",
+     "tree": false,
+     "baseline": true,
+     "needs": "ASE-6102 grade D"
+    },
+    {
+     "course": "ASE-6104",
+     "tree": false,
+     "baseline": true,
+     "needs": "ASE-6103 grade D"
+    },
+    {
+     "course": "ASE-6111",
+     "tree": false,
+     "baseline": true,
+     "needs": "ASE-6004 grade D and ASE-6006 grade D"
+    },
+    {
+     "course": "ASE-6121",
+     "tree": false,
+     "baseline": true,
+     "needs": "ASE-6004 grade D and ASE-6006 grade D"
+    },
+    {
+     "course": "BC-3620",
+     "tree": false,
+     "baseline": true,
+     "needs": "BC-2620 grade D and BC-2630 grade D"
+    },
+    {
+     "course": "BC-6875",
+     "tree": false,
+     "baseline": true,
+     "needs": "BC-6175 grade D and BC-6350 grade D and (BC-6575 grade D or CP-6611 grade D) and CP-6640 grade D and ARCH-6151 grade D"
+    },
+    {
+     "course": "BMED-3500",
+     "tree": false,
+     "baseline": true,
+     "needs": "(BMED-2300 grade D or BMED-2310 grade D) and ECE-2025 grade D and ECE-3741 grade D and (CEE-3770 grade D or ISYE-3770 grade D or MATH-3770 grade D or BMED-2400 grade D)"
+    },
+    {
+     "course": "BMED-4739",
+     "tree": false,
+     "baseline": true,
+     "needs": "BMED-3110 grade D and BMED-3400 grade D"
+    },
+    {
+     "course": "BMED-6210",
+     "tree": false,
+     "baseline": true,
+     "needs": "BMED-4750 grade D and BMED-6786 grade D"
+    }
+   ],
+   "historyChecks": 294600,
+   "historyDisagreements": 642,
+   "historyDisagreementRate": 0.0022
+  }
+ },
+ "preliminaryPythonExperiment": {
+  "mit": {
+   "allAndDiffers": 1365,
+   "allOrDiffers": 123,
+   "of": 4012,
+   "note": "exp1_prereq.py treated GIR as always satisfied and coreqs as separate; not directly comparable"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "seed": 20261210,
+ "mit": {
+  "courses": 7249,
+  "histories": 200,
+  "checks": 1450000,
+  "mismatches": 0,
+  "mismatchExamples": [],
+  "trueDecisions": 702126,
+  "historySize": {
+   "min": 0,
+   "median": 22,
+   "max": 40
+  },
+  "gradedHistories": 107,
+  "compiledBytes": 250348
+ },
+ "gt": {
+  "courses": 3901,
+  "histories": 200,
+  "checks": 780400,
+  "mismatches": 0,
+  "mismatchExamples": [],
+  "trueDecisions": 486437,
+  "historySize": {
+   "min": 0,
+   "median": 22,
+   "max": 40
+  },
+  "gradedHistories": 91,
+  "compiledBytes": 180099
+ },
+ "totalChecks": 2230400,
+ "totalMismatches": 0
+}

@@ -1,0 +1,186 @@
+{
+ "fetchedAt": "2026-12-10T13:41:14.066Z",
+ "requests": 9,
+ "userAgent": "desktop browser string",
+ "politeness": "2 s between requests, one request per distinct page",
+ "summary": {
+  "checked": 10,
+  "stillInOfficialText": 7,
+  "notInOfficialText": 0,
+  "notListed": 3,
+  "fetchFailed": 0
+ },
+ "results": [
+  {
+   "course": "20.490",
+   "defect": "E203 renumbered",
+   "lookingFor": "6.041",
+   "fireroad": {
+    "prerequisites": "GIR:BIOL, (6.041/18.600)",
+    "corequisites": null,
+    "url": "http://student.mit.edu/catalog/m20a.html#20.490",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m20a.html#20.490",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: Biology (GIR) and (6.041 or 18.600 )",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "16.391",
+   "defect": "E203 renumbered",
+   "lookingFor": "6.431",
+   "fireroad": {
+    "prerequisites": "GIR:CAL2/18.06/6.431/''permission of instructor''",
+    "corequisites": null,
+    "url": "http://student.mit.edu/catalog/m16a.html#16.391",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m16a.html#16.391",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: Calculus II (GIR) , 18.06 , 6.431 , or permission of instructor",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "21G.451",
+   "defect": "E210 self-requisite",
+   "lookingFor": "21G.451",
+   "fireroad": {
+    "prerequisites": "21G.451/''permission of instructor''",
+    "corequisites": null,
+    "url": "http://student.mit.edu/catalog/m21Ge.html#21G.451",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m21Ge.html#21G.451",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: 21G.451 or permission of instructor",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "CC.110",
+   "defect": "W202 dead alternative (corequisite)",
+   "lookingFor": "CC.A10",
+   "fireroad": {
+    "prerequisites": null,
+    "corequisites": "CC.010/CC.A10",
+    "url": "http://student.mit.edu/catalog/mCCa.html#CC.110",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/mCCa.html#CC.110",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: None. Coreq: CC.010 or CC.A10",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "1.C01",
+   "defect": "E211 prerequisite/corequisite cycle",
+   "lookingFor": "6.C01",
+   "fireroad": {
+    "prerequisites": "6.C01, ((1.000, 1.010)/''permission of instructor'')",
+    "corequisites": null,
+    "url": "http://student.mit.edu/catalog/m1c.html#1.C01",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m1c.html#1.C01",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: 6.C01 and (( 1.000 and 1.010 ) or permission of instructor)",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "6.C01",
+   "defect": "E211 prerequisite/corequisite cycle",
+   "lookingFor": "1.C01",
+   "fireroad": {
+    "prerequisites": "GIR:CAL2, 6.100A",
+    "corequisites": "1.C01/2.C01/3.C01/6.C011/7.C01/15.C01/22.C01",
+    "url": "http://student.mit.edu/catalog/m6e.html#6.C01",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m6e.html#6.C01",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: Calculus II (GIR) and 6.100A ; Coreq: 1.C01 , 2.C01 , 3.C01 , 6.C011 , 7.C01 , 15.C01 , or 22.C01",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 1,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "18.655",
+   "defect": "W231 duplicate operand",
+   "lookingFor": "18.100A",
+   "fireroad": {
+    "prerequisites": "(18.650, (18.100A/18.100A/18.100P/18.100Q))/''permission of instructor''",
+    "corequisites": null,
+    "url": "http://student.mit.edu/catalog/m18b.html#18.655",
+    "is_historical": false,
+    "source_semester": null
+   },
+   "url": "http://student.mit.edu/catalog/m18b.html#18.655",
+   "httpStatus": 200,
+   "officialRequisiteText": "Prereq: ( 18.650 and ( 18.100A , 18.100A , 18.100P , or 18.100Q )) or permission of instructor",
+   "officialStillContains": true,
+   "occurrencesInOfficialText": 2,
+   "outcome": "official text still contains the reference"
+  },
+  {
+   "course": "10.402",
+   "defect": "E203 renumbered (retired course)",
+   "lookingFor": "6.0001",
+   "fireroad": {
+    "prerequisites": "GIR:CAL2, 6.0001",
+    "corequisites": "6.402",
+    "url": "http://student.mit.edu/catalog/m10a.html#10.402",
+    "is_historical": true,
+    "source_semester": "fall-2021"
+   },
+   "url": "http://student.mit.edu/catalog/m10a.html#10.402",
+   "httpStatus": 200,
+   "outcome": "subject not listed on the official page (no longer in the current Subject Listing)"
+  },
+  {
+   "course": "20.301",
+   "defect": "E203 renumbered (retired course)",
+   "lookingFor": "6.0001",
+   "fireroad": {
+    "prerequisites": "GIR:CAL2, 6.0001",
+    "corequisites": "6.402",
+    "url": "http://student.mit.edu/catalog/m20a.html#20.301",
+    "is_historical": true,
+    "source_semester": "fall-2021"
+   },
+   "url": "http://student.mit.edu/catalog/m20a.html#20.301",
+   "httpStatus": 200,
+   "outcome": "subject not listed on the official page (no longer in the current Subject Listing)"
+  },
+  {
+   "course": "18.0002",
+   "defect": "E203 renumbered (retired course)",
+   "lookingFor": "6.0001",
+   "fireroad": {
+    "prerequisites": "6.0001",
+    "corequisites": "8.01, 18.01",
+    "url": "http://student.mit.edu/catalog/m18a.html#18.0002",
+    "is_historical": true,
+    "source_semester": "spring-2022"
+   },
+   "url": "http://student.mit.edu/catalog/m18a.html#18.0002",
+   "httpStatus": 200,
+   "outcome": "subject not listed on the official page (no longer in the current Subject Listing)"
+  }
+ ]
+}

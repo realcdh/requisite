@@ -1,0 +1,42 @@
+{
+ "machine": {
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "note": "author laptop (Apple Silicon); single process, warm JIT after the first run"
+ },
+ "mit": {
+  "runs": 5,
+  "medianMs": {
+   "parse": 16.5,
+   "check": 30.4,
+   "compile": 2.5,
+   "total": 48.9
+  },
+  "sourceBytes": 741222,
+  "allRunsMs": [
+   67.2,
+   53,
+   45.6,
+   48.9,
+   44.2
+  ]
+ },
+ "gt": {
+  "runs": 5,
+  "medianMs": {
+   "parse": 7,
+   "check": 74.1,
+   "compile": 1.2,
+   "total": 83.6
+  },
+  "sourceBytes": 392548,
+  "allRunsMs": [
+   80.4,
+   98.7,
+   83.6,
+   85.3,
+   81
+  ]
+ }
+}

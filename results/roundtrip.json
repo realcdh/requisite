@@ -1,0 +1,51 @@
+{
+ "mit": {
+  "declarations": 7256,
+  "declarationsEqual": 7256,
+  "requirementExpressions": 4222,
+  "requirementExpressionsEqual": 4222,
+  "parseDiagnostics": 0,
+  "fmtIdempotent": true,
+  "mismatches": []
+ },
+ "gt": {
+  "declarations": 3902,
+  "declarationsEqual": 3902,
+  "requirementExpressions": 1473,
+  "requirementExpressionsEqual": 1473,
+  "parseDiagnostics": 0,
+  "fmtIdempotent": true,
+  "mismatches": []
+ },
+ "property": {
+  "seed": 20261210,
+  "programs": 10000,
+  "requirementExpressions": 16817,
+  "equal": 10000,
+  "failed": 0,
+  "failures": []
+ },
+ "fmtExamples": [
+  {
+   "file": "errors_demo.req",
+   "parseErrors": 5,
+   "idempotent": null,
+   "note": "contains deliberate syntax errors; fmt refuses to format it"
+  },
+  {
+   "file": "gt_sample.req",
+   "idempotent": true,
+   "alreadyCanonical": true
+  },
+  {
+   "file": "my_plan.req",
+   "idempotent": true,
+   "alreadyCanonical": true
+  },
+  {
+   "file": "tour.req",
+   "idempotent": true,
+   "alreadyCanonical": true
+  }
+ ]
+}

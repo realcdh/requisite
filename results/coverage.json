@@ -1,0 +1,115 @@
+{
+ "inputs": {
+  "mit": {
+   "source": "https://fireroad.mit.edu/courses/all?full=true",
+   "sha256": "0c9b0da4b6c6aa9460c1188de0b0fe919725f51d5a615a606059364a98cfbe89",
+   "bytes": 8932695
+  },
+  "gt": [
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202502.json",
+    "sha256": "5106356b360967b85083ea8460077bfac1ffff5d2372116d2b0e4d5e46bf69c4",
+    "bytes": 2006176
+   },
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202508.json",
+    "sha256": "4f1d6ee55e6bce2b8591be880dce15ed77d333f97bad4fbf5a42933323c64106",
+    "bytes": 2743421
+   },
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202602.json",
+    "sha256": "6581cf1aa025ccb04fb7d4137494139257ce5d45b674c70d2dca2989fbb598d2",
+    "bytes": 2870543
+   },
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202605.json",
+    "sha256": "d78b8db80decaa400af9782dbe9251b1a9a82fd01204700d39189db088211fa4",
+    "bytes": 1166404
+   },
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202608.json",
+    "sha256": "5fc90861f40a36e34ec86962061fa51ed68d03aab4aa578caae0ee889a63837c",
+    "bytes": 2543949
+   },
+   {
+    "source": "https://gt-scheduler.github.io/crawler-v2/202702.json",
+    "sha256": "95a357bd44d9ee96400469858cbfc2e18e664325d4aaa61ef3f31d4b067a92c6",
+    "bytes": 2810039
+   }
+  ]
+ },
+ "order": [
+  "Both raw formats were inspected before the grammar was written; the requirement grammar was designed against MIT FireRoad strings first.",
+  "Georgia Tech was imported second as the held-out catalog. The `grade` and `credit` atoms were added for Georgia Tech while designing (its JSON carries minimum grades and 2X51-style placeholders), so GT is held out for the parser/checker, not for the atom vocabulary.",
+  "The first full GT import produced 18 syntax errors: fractional credit hours (`units 1.5`). The `units` clause was extended to accept decimals; no requirement-grammar change was needed."
+ ],
+ "mit": {
+  "courses": 7249,
+  "requisiteStrings": 4216,
+  "prerequisiteStrings": 4017,
+  "corequisiteStrings": 199,
+  "parsed": 4212,
+  "failed": 4,
+  "parsedRate": 0.9991,
+  "mixedCommaSlashLevels": 4,
+  "proseNotes": 223,
+  "inlineCoreqs": 4,
+  "oldNumbers": 265,
+  "retiredCourses": 995,
+  "neverOfferedCourses": 62,
+  "failures": [
+   {
+    "subject": "17.006",
+    "field": "prerequisites",
+    "source": "''Permission of instructor'', based on previous coursework",
+    "reason": "not a subject number: based"
+   },
+   {
+    "subject": "24.637",
+    "field": "prerequisites",
+    "source": "''Permission of instructor'', based on previous coursework",
+    "reason": "not a subject number: based"
+   },
+   {
+    "subject": "8.593",
+    "field": "prerequisites",
+    "source": "8.044 recommended but not necessary",
+    "reason": "unexpected trailing text near token 2 of 5"
+   },
+   {
+    "subject": "HST.450",
+    "field": "prerequisites",
+    "source": "8.044 recommended but not necessary",
+    "reason": "unexpected trailing text near token 2 of 5"
+   }
+  ],
+  "preliminaryPythonBaseline": {
+   "parsed": 4195,
+   "of": 4216,
+   "note": "exp1_prereq.py (same day): stricter quote handling, no Coreq:/Prereq:/bare-permission/AND rules"
+  },
+  "catalogBytes": 741222,
+  "committedCatalogMatchesImport": true
+ },
+ "gt": {
+  "terms": [
+   "202502",
+   "202508",
+   "202602",
+   "202605",
+   "202608",
+   "202702"
+  ],
+  "courses": 3901,
+  "prerequisiteTrees": 1473,
+  "parsed": 1473,
+  "failed": 0,
+  "singleChildOperatorsCollapsed": 1061,
+  "placeholderAtoms": 233,
+  "placeholderCodes": 20,
+  "coursesWhoseTreeChangedAcrossTerms": 109,
+  "failures": [],
+  "catalogBytes": 392548,
+  "committedCatalogMatchesImport": true
+ }
+}

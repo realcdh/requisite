@@ -1,0 +1,15 @@
+{
+ "coverage": {
+  "mit": "4212/4216",
+  "gt": "1473/1473"
+ },
+ "roundTrip": {
+  "mit": "4222/4222 expressions, 7256/7256 declarations",
+  "gt": "1473/1473 expressions, 3902/3902 declarations",
+  "property": "10000/10000 random programs"
+ },
+ "differential": {
+  "checks": 2230400,
+  "mismatches": 0
+ }
+}

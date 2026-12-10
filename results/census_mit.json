@@ -1,0 +1,1472 @@
+{
+ "catalog": "MIT",
+ "courses": 7249,
+ "coursesWithRequirements": 4119,
+ "retiredCourses": 995,
+ "unknownReferences": {
+  "renumberedStale": {
+   "occurrences": 41,
+   "courses": 35,
+   "activeCourses": 2,
+   "retiredCourses": 33,
+   "distinctCodes": 14,
+   "list": [
+    {
+     "course": "10.402",
+     "code": "6.0001",
+     "retired": true,
+     "line": 1511,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 10.402, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "10.602",
+     "code": "6.0001",
+     "retired": true,
+     "line": 1848,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 10.602, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "16.391",
+     "code": "6.431",
+     "line": 9148,
+     "message": "6.431 no longer exists: renumbered — did you mean 6.3702 (was 6.431)? (another alternative still works)",
+     "fix": "6.3702"
+    },
+    {
+     "course": "18.0002",
+     "code": "6.0001",
+     "retired": true,
+     "line": 10881,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 18.0002, last offered spring 2022]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "2.372",
+     "code": "6.003",
+     "retired": true,
+     "line": 12450,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? (another alternative still works) [in retired course 2.372, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "2.374",
+     "code": "6.003",
+     "retired": true,
+     "line": 12456,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? (another alternative still works) [in retired course 2.374, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "20.301",
+     "code": "6.0001",
+     "retired": true,
+     "line": 13593,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 20.301, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "20.401",
+     "code": "6.0001",
+     "retired": true,
+     "line": 13719,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 20.401, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "20.490",
+     "code": "6.041",
+     "line": 13846,
+     "message": "6.041 no longer exists: renumbered — did you mean 6.3700 (was 6.041)? (another alternative still works)",
+     "fix": "6.3700"
+    },
+    {
+     "course": "22.042",
+     "code": "6.0001",
+     "retired": true,
+     "line": 19345,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 22.042, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "22.42",
+     "code": "6.0001",
+     "retired": true,
+     "line": 19553,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 22.42, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "3.100",
+     "code": "6.0001",
+     "retired": true,
+     "line": 20906,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 3.100, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "3.322",
+     "code": "6.0001",
+     "retired": true,
+     "line": 21084,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 3.322, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "6.123",
+     "code": "6.003",
+     "retired": true,
+     "line": 23807,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? (another alternative still works) [in retired course 6.123, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "6.169",
+     "code": "6.002",
+     "retired": true,
+     "line": 23852,
+     "message": "6.002 no longer exists: renumbered — did you mean 6.2000 (was 6.002)? [in retired course 6.169, last offered spring 2020]",
+     "fix": "6.2000"
+    },
+    {
+     "course": "6.402",
+     "code": "6.0001",
+     "retired": true,
+     "line": 24238,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 6.402, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "6.434",
+     "code": "6.431",
+     "retired": true,
+     "line": 24334,
+     "message": "6.431 no longer exists: renumbered — did you mean 6.3702 (was 6.431)? (another alternative still works) [in retired course 6.434, last offered spring 2022]",
+     "fix": "6.3702"
+    },
+    {
+     "course": "6.453",
+     "code": "6.011",
+     "retired": true,
+     "line": 24363,
+     "message": "6.011 no longer exists: renumbered — did you mean 6.3010 (was 6.011)? [in retired course 6.453, last offered spring 2020]",
+     "fix": "6.3010"
+    },
+    {
+     "course": "6.482",
+     "code": "6.0001",
+     "retired": true,
+     "line": 24427,
+     "message": "6.0001 no longer exists: renumbered — did you mean 6.100A (was 6.0001)? [in retired course 6.482, last offered fall 2021]",
+     "fix": "6.100A"
+    },
+    {
+     "course": "6.632",
+     "code": "6.013",
+     "retired": true,
+     "line": 24851,
+     "message": "6.013 no longer exists: renumbered — did you mean 6.2300 (was 6.013)? (another alternative still works) [in retired course 6.632, last offered spring 2022]",
+     "fix": "6.2300"
+    },
+    {
+     "course": "6.632",
+     "code": "6.630",
+     "retired": true,
+     "line": 24851,
+     "message": "6.630 no longer exists: renumbered — did you mean 6.6300 (was 6.630)? (another alternative still works) [in retired course 6.632, last offered spring 2022]",
+     "fix": "6.6300"
+    },
+    {
+     "course": "6.690",
+     "code": "6.002",
+     "retired": true,
+     "line": 24972,
+     "message": "6.002 no longer exists: renumbered — did you mean 6.2000 (was 6.002)? [in retired course 6.690, last offered spring 2022]",
+     "fix": "6.2000"
+    },
+    {
+     "course": "6.690",
+     "code": "6.013",
+     "retired": true,
+     "line": 24972,
+     "message": "6.013 no longer exists: renumbered — did you mean 6.2300 (was 6.013)? [in retired course 6.690, last offered spring 2022]",
+     "fix": "6.2300"
+    },
+    {
+     "course": "6.717",
+     "code": "6.003",
+     "retired": true,
+     "line": 25023,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? (another alternative still works) [in retired course 6.717, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "6.774",
+     "code": "6.152",
+     "retired": true,
+     "line": 25201,
+     "message": "6.152 no longer exists: renumbered — did you mean 6.2600 (was 6.152)? [in retired course 6.774, last offered spring 2022]",
+     "fix": "6.2600"
+    },
+    {
+     "course": "6.777",
+     "code": "6.003",
+     "retired": true,
+     "line": 25212,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? (another alternative still works) [in retired course 6.777, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "6.801",
+     "code": "6.003",
+     "retired": true,
+     "line": 25298,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? [in retired course 6.801, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "6.803",
+     "code": "6.034",
+     "retired": true,
+     "line": 25304,
+     "message": "6.034 no longer exists: renumbered — did you mean 6.4100 (was 6.034)? [in retired course 6.803, last offered spring 2022]",
+     "fix": "6.4100"
+    },
+    {
+     "course": "6.809",
+     "code": "6.009",
+     "retired": true,
+     "line": 25310,
+     "message": "6.009 no longer exists: renumbered — did you mean 6.1010 (was 6.009)? [in retired course 6.809, last offered spring 2021]",
+     "fix": "6.1010"
+    },
+    {
+     "course": "6.833",
+     "code": "6.034",
+     "retired": true,
+     "line": 25373,
+     "message": "6.034 no longer exists: renumbered — did you mean 6.4100 (was 6.034)? [in retired course 6.833, last offered spring 2022]",
+     "fix": "6.4100"
+    },
+    {
+     "course": "6.866",
+     "code": "6.003",
+     "retired": true,
+     "line": 25458,
+     "message": "6.003 no longer exists: renumbered — did you mean 6.3000 (was 6.003)? [in retired course 6.866, last offered spring 2022]",
+     "fix": "6.3000"
+    },
+    {
+     "course": "6.872",
+     "code": "6.034",
+     "retired": true,
+     "line": 25493,
+     "message": "6.034 no longer exists: renumbered — did you mean 6.4100 (was 6.034)? [in retired course 6.872, last offered spring 2021]",
+     "fix": "6.4100"
+    },
+    {
+     "course": "6.872",
+     "code": "6.036",
+     "retired": true,
+     "line": 25493,
+     "message": "6.036 no longer exists: renumbered — did you mean 6.3900 (was 6.036)? [in retired course 6.872, last offered spring 2021]",
+     "fix": "6.3900"
+    },
+    {
+     "course": "HST.950",
+     "code": "6.034",
+     "retired": true,
+     "line": 31656,
+     "message": "6.034 no longer exists: renumbered — did you mean 6.4100 (was 6.034)? [in retired course HST.950, last offered spring 2021]",
+     "fix": "6.4100"
+    },
+    {
+     "course": "HST.950",
+     "code": "6.036",
+     "retired": true,
+     "line": 31656,
+     "message": "6.036 no longer exists: renumbered — did you mean 6.3900 (was 6.036)? [in retired course HST.950, last offered spring 2021]",
+     "fix": "6.3900"
+    },
+    {
+     "course": "SWE.007",
+     "code": "6.912",
+     "retired": true,
+     "line": 34050,
+     "message": "6.912 no longer exists: renumbered — did you mean 6.9120 (was 6.912)? [in retired course SWE.007, last offered spring 2022]",
+     "fix": "6.9120"
+    },
+    {
+     "course": "SWE.008",
+     "code": "6.911",
+     "retired": true,
+     "line": 34056,
+     "message": "6.911 no longer exists: renumbered — did you mean 6.9110 (was 6.911)? [in retired course SWE.008, last offered spring 2022]",
+     "fix": "6.9110"
+    },
+    {
+     "course": "SWE.009",
+     "code": "6.911",
+     "retired": true,
+     "line": 34062,
+     "message": "6.911 no longer exists: renumbered — did you mean 6.9110 (was 6.911)? (another alternative still works) [in retired course SWE.009, last offered spring 2022]",
+     "fix": "6.9110"
+    },
+    {
+     "course": "SWE.009",
+     "code": "6.912",
+     "retired": true,
+     "line": 34062,
+     "message": "6.912 no longer exists: renumbered — did you mean 6.9120 (was 6.912)? (another alternative still works) [in retired course SWE.009, last offered spring 2022]",
+     "fix": "6.9120"
+    },
+    {
+     "course": "SWE.016",
+     "code": "6.911",
+     "retired": true,
+     "line": 34086,
+     "message": "6.911 no longer exists: renumbered — did you mean 6.9110 (was 6.911)? [in retired course SWE.016, last offered spring 2022]",
+     "fix": "6.9110"
+    },
+    {
+     "course": "SWE.016",
+     "code": "6.912",
+     "retired": true,
+     "line": 34086,
+     "message": "6.912 no longer exists: renumbered — did you mean 6.9120 (was 6.912)? [in retired course SWE.016, last offered spring 2022]",
+     "fix": "6.9120"
+    }
+   ]
+  },
+  "deadAlternative": {
+   "occurrences": 6,
+   "courses": 6,
+   "activeCourses": 6,
+   "retiredCourses": 0,
+   "distinctCodes": 1,
+   "list": [
+    {
+     "course": "CC.110",
+     "code": "CC.A10",
+     "line": 29040,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    },
+    {
+     "course": "CC.1802",
+     "code": "CC.A10",
+     "line": 29074,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    },
+    {
+     "course": "CC.1803",
+     "code": "CC.A10",
+     "line": 29079,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    },
+    {
+     "course": "CC.5111",
+     "code": "CC.A10",
+     "line": 29113,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    },
+    {
+     "course": "CC.801",
+     "code": "CC.A10",
+     "line": 29124,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    },
+    {
+     "course": "CC.8012",
+     "code": "CC.A10",
+     "line": 29129,
+     "message": "CC.A10 is not in the catalog; this alternative is dead (the requirement is still satisfiable without it)"
+    }
+   ]
+  },
+  "blocking": {
+   "occurrences": 0,
+   "courses": 0,
+   "activeCourses": 0,
+   "retiredCourses": 0,
+   "list": []
+  },
+  "placeholder": {
+   "occurrences": 0,
+   "courses": 0,
+   "distinctCodes": 0,
+   "codes": []
+  }
+ },
+ "selfRequisites": {
+  "occurrences": 1,
+  "courses": 1,
+  "activeCourses": 1,
+  "retiredCourses": 0,
+  "list": [
+   {
+    "course": "21G.451",
+    "line": 15239,
+    "message": "21G.451 lists itself as a prerequisite"
+   }
+  ]
+ },
+ "cycles": {
+  "count": 2,
+  "list": [
+   {
+    "course": "1.C01",
+    "cycle": [
+     "1.C01",
+     "6.C01"
+    ],
+    "viaCorequisite": true,
+    "message": "requisite cycle: 1.C01 needs 6.C01; 6.C01 with 1.C01 (a prerequisite and a corequisite point at each other)"
+   },
+   {
+    "course": "1.C51",
+    "cycle": [
+     "1.C51",
+     "6.C51"
+    ],
+    "viaCorequisite": true,
+    "message": "requisite cycle: 1.C51 needs 6.C51; 6.C51 with 1.C51 (a prerequisite and a corequisite point at each other)"
+   }
+  ]
+ },
+ "unreachable": {
+  "active": 23,
+  "retired": 20,
+  "activeByRootCause": {
+   "cycle": 23
+  },
+  "activeTopBlockingAtoms": [
+   [
+    "6.C51",
+    7
+   ],
+   [
+    "1.C01",
+    6
+   ],
+   [
+    "6.C01",
+    6
+   ],
+   [
+    "1.C51",
+    4
+   ]
+  ],
+  "list": [
+   {
+    "course": "1.024",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": [
+      "6.402"
+     ]
+    }
+   },
+   {
+    "course": "1.224",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": [
+      "6.482"
+     ]
+    }
+   },
+   {
+    "course": "1.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "6.C01",
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "1.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C51",
+     "chain": [
+      "6.C51",
+      "1.C51"
+     ]
+    }
+   },
+   {
+    "course": "10.402",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "10.602",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "10.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "6.C01",
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "10.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C51",
+     "chain": [
+      "6.C51",
+      "1.C51"
+     ]
+    }
+   },
+   {
+    "course": "15.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "15.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "18.0002",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "2.161",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": [
+      "6.402"
+     ]
+    }
+   },
+   {
+    "course": "2.169",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": [
+      "6.482"
+     ]
+    }
+   },
+   {
+    "course": "2.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "2.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "20.301",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "20.401",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "20.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "6.C01",
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "20.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C51",
+     "chain": [
+      "6.C51",
+      "1.C51"
+     ]
+    }
+   },
+   {
+    "course": "22.042",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "22.42",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "22.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "22.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "3.100",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "3.322",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "3.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "3.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "6.169",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.002",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.3930",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "6.C01",
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "6.3932",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "6.C01",
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "6.402",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.453",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.011",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.482",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.0001",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.690",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.002",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.774",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.152",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.833",
+    "retired": true,
+    "blocker": {
+     "kind": "unknown",
+     "code": "6.034",
+     "chain": []
+    }
+   },
+   {
+    "course": "6.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C01",
+     "chain": [
+      "1.C01"
+     ]
+    }
+   },
+   {
+    "course": "6.C011",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "6.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "1.C51",
+     "chain": [
+      "1.C51"
+     ]
+    }
+   },
+   {
+    "course": "6.C511",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "7.C01",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C01",
+     "chain": [
+      "6.C01"
+     ]
+    }
+   },
+   {
+    "course": "7.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   },
+   {
+    "course": "SCM.C51",
+    "retired": false,
+    "blocker": {
+     "kind": "cycle",
+     "code": "6.C51",
+     "chain": [
+      "6.C51"
+     ]
+    }
+   }
+  ]
+ },
+ "gatedByPermissionOrProse": 1940,
+ "redundantAlternatives": {
+  "occurrences": 0,
+  "courses": 0,
+  "activeCourses": 0,
+  "retiredCourses": 0,
+  "list": []
+ },
+ "duplicateOperands": {
+  "occurrences": 1,
+  "courses": 1,
+  "activeCourses": 1,
+  "retiredCourses": 0,
+  "list": [
+   {
+    "course": "18.655",
+    "line": 11516,
+    "message": "18.100A appears twice in the same 'or'"
+   }
+  ]
+ },
+ "neverOfferedRequired": {
+  "occurrences": 0,
+  "courses": 0,
+  "activeCourses": 0,
+  "retiredCourses": 0,
+  "list": []
+ },
+ "retiredRequiredByActive": {
+  "occurrences": 85,
+  "courses": 68,
+  "activeCourses": 68,
+  "retiredCourses": 0,
+  "distinctCodes": 17,
+  "list": [
+   {
+    "course": "1.066",
+    "code": "5.60",
+    "line": 252,
+    "message": "1.066 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "1.208",
+    "code": "15.093",
+    "line": 553,
+    "message": "1.208 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "1.233",
+    "code": "15.093",
+    "line": 573,
+    "message": "1.233 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "10.22",
+    "code": "5.60",
+    "line": 1358,
+    "message": "10.22 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "10.31",
+    "code": "5.61",
+    "line": 1422,
+    "message": "10.31 requires 5.61, which was last offered spring 2022"
+   },
+   {
+    "course": "10.390",
+    "code": "2.051",
+    "line": 1491,
+    "message": "10.390 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "10.390",
+    "code": "2.06",
+    "line": 1491,
+    "message": "10.390 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "10.392",
+    "code": "2.051",
+    "line": 1501,
+    "message": "10.392 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "10.392",
+    "code": "2.06",
+    "line": 1501,
+    "message": "10.392 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "10.441",
+    "code": "3.012",
+    "line": 1547,
+    "message": "10.441 requires 3.012, which was last offered spring 2021"
+   },
+   {
+    "course": "10.441",
+    "code": "5.60",
+    "line": 1547,
+    "message": "10.441 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "10.466",
+    "code": "5.60",
+    "line": 1567,
+    "message": "10.466 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "10.51",
+    "code": "5.61",
+    "line": 1647,
+    "message": "10.51 requires 5.61, which was last offered spring 2022"
+   },
+   {
+    "course": "10.566",
+    "code": "5.60",
+    "line": 1784,
+    "message": "10.566 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "10.571",
+    "code": "5.60",
+    "line": 1799,
+    "message": "10.571 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "10.571",
+    "code": "5.61",
+    "line": 1799,
+    "message": "10.571 requires 5.61, which was last offered spring 2022"
+   },
+   {
+    "course": "10.625",
+    "code": "2.051",
+    "line": 1864,
+    "message": "10.625 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "10.625",
+    "code": "2.06",
+    "line": 1864,
+    "message": "10.625 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "12.117A",
+    "code": "12.007",
+    "line": 4215,
+    "message": "12.117A requires 12.007, which was last offered spring 2025"
+   },
+   {
+    "course": "12.306",
+    "code": "5.60",
+    "line": 4333,
+    "message": "12.306 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.306",
+    "code": "5.61",
+    "line": 4333,
+    "message": "12.306 requires 5.61, which was last offered spring 2022"
+   },
+   {
+    "course": "12.330",
+    "code": "5.60",
+    "line": 4379,
+    "message": "12.330 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.348",
+    "code": "5.60",
+    "line": 4414,
+    "message": "12.348 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.480",
+    "code": "5.60",
+    "line": 4692,
+    "message": "12.480 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.743",
+    "code": "5.60",
+    "line": 5094,
+    "message": "12.743 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.806",
+    "code": "5.60",
+    "line": 5215,
+    "message": "12.806 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "12.806",
+    "code": "5.61",
+    "line": 5215,
+    "message": "12.806 requires 5.61, which was last offered spring 2022"
+   },
+   {
+    "course": "14.12",
+    "code": "6.041B",
+    "line": 5665,
+    "message": "14.12 requires 6.041B, which was last offered fall 2018"
+   },
+   {
+    "course": "15.026",
+    "code": "5.60",
+    "line": 6446,
+    "message": "15.026 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "15.083",
+    "code": "15.093",
+    "line": 6613,
+    "message": "15.083 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "15.095",
+    "code": "15.093",
+    "line": 6657,
+    "message": "15.095 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "15.840",
+    "code": "15.810",
+    "line": 8368,
+    "message": "15.840 requires 15.810, which was last offered spring 2018"
+   },
+   {
+    "course": "15.841",
+    "code": "15.810",
+    "line": 8373,
+    "message": "15.841 requires 15.810, which was last offered spring 2018"
+   },
+   {
+    "course": "15.842",
+    "code": "15.810",
+    "line": 8378,
+    "message": "15.842 requires 15.810, which was last offered spring 2018"
+   },
+   {
+    "course": "15.843",
+    "code": "15.810",
+    "line": 8383,
+    "message": "15.843 requires 15.810, which was last offered spring 2018"
+   },
+   {
+    "course": "16.223",
+    "code": "3.032",
+    "line": 9058,
+    "message": "16.223 requires 3.032, which was last offered spring 2023"
+   },
+   {
+    "course": "16.763",
+    "code": "15.093",
+    "line": 9484,
+    "message": "16.763 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "18.456",
+    "code": "15.093",
+    "line": 11462,
+    "message": "18.456 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "2.008",
+    "code": "2.051",
+    "line": 11949,
+    "message": "2.008 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.009",
+    "code": "2.051",
+    "line": 11954,
+    "message": "2.009 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.013",
+    "code": "2.051",
+    "line": 11976,
+    "message": "2.013 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.014",
+    "code": "2.051",
+    "line": 11981,
+    "message": "2.014 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.076",
+    "code": "3.032",
+    "line": 12099,
+    "message": "2.076 requires 3.032, which was last offered spring 2023"
+   },
+   {
+    "course": "2.20",
+    "code": "2.06",
+    "line": 12380,
+    "message": "2.20 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.25",
+    "code": "2.06",
+    "line": 12400,
+    "message": "2.25 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.28",
+    "code": "2.051",
+    "line": 12415,
+    "message": "2.28 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.28",
+    "code": "2.06",
+    "line": 12415,
+    "message": "2.28 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.29",
+    "code": "2.06",
+    "line": 12420,
+    "message": "2.29 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.500",
+    "code": "2.051",
+    "line": 12483,
+    "message": "2.500 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.500",
+    "code": "2.06",
+    "line": 12483,
+    "message": "2.500 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.57",
+    "code": "2.051",
+    "line": 12503,
+    "message": "2.57 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.570",
+    "code": "2.051",
+    "line": 12508,
+    "message": "2.570 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.60",
+    "code": "2.051",
+    "line": 12523,
+    "message": "2.60 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.60",
+    "code": "2.06",
+    "line": 12523,
+    "message": "2.60 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.62",
+    "code": "2.051",
+    "line": 12548,
+    "message": "2.62 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.62",
+    "code": "2.06",
+    "line": 12548,
+    "message": "2.62 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.625",
+    "code": "2.051",
+    "line": 12553,
+    "message": "2.625 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.625",
+    "code": "2.06",
+    "line": 12553,
+    "message": "2.625 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.675",
+    "code": "6.777",
+    "line": 12624,
+    "message": "2.675 requires 6.777, which was last offered spring 2022"
+   },
+   {
+    "course": "2.676",
+    "code": "2.051",
+    "line": 12630,
+    "message": "2.676 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.676",
+    "code": "2.06",
+    "line": 12630,
+    "message": "2.676 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "2.690",
+    "code": "3.012",
+    "line": 12691,
+    "message": "2.690 requires 3.012, which was last offered spring 2021"
+   },
+   {
+    "course": "2.72",
+    "code": "2.051",
+    "line": 12770,
+    "message": "2.72 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.733",
+    "code": "2.051",
+    "line": 12808,
+    "message": "2.733 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "2.734",
+    "code": "2.051",
+    "line": 12813,
+    "message": "2.734 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "20.315",
+    "code": "5.60",
+    "line": 13614,
+    "message": "20.315 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "20.361",
+    "code": "3.012",
+    "line": 13651,
+    "message": "20.361 requires 3.012, which was last offered spring 2021"
+   },
+   {
+    "course": "20.361",
+    "code": "5.60",
+    "line": 13651,
+    "message": "20.361 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "20.365",
+    "code": "5.60",
+    "line": 13661,
+    "message": "20.365 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "21G.406",
+    "code": "21G.414",
+    "line": 15150,
+    "message": "21G.406 requires 21G.414, which was last offered spring 2026"
+   },
+   {
+    "course": "21G.407",
+    "code": "21G.414",
+    "line": 15155,
+    "message": "21G.407 requires 21G.414, which was last offered spring 2026"
+   },
+   {
+    "course": "22.40",
+    "code": "2.051",
+    "line": 19548,
+    "message": "22.40 requires 2.051, which was last offered spring 2023"
+   },
+   {
+    "course": "22.40",
+    "code": "2.06",
+    "line": 19548,
+    "message": "22.40 requires 2.06, which was last offered spring 2023"
+   },
+   {
+    "course": "3.017",
+    "code": "16.66",
+    "line": 20652,
+    "message": "3.017 requires 16.66, which was last offered spring 2024"
+   },
+   {
+    "course": "3.017",
+    "code": "3.016B",
+    "line": 20652,
+    "message": "3.017 requires 3.016B, which was last offered spring 2020"
+   },
+   {
+    "course": "3.156",
+    "code": "3.016B",
+    "line": 20944,
+    "message": "3.156 requires 3.016B, which was last offered spring 2020"
+   },
+   {
+    "course": "5.931",
+    "code": "5.60",
+    "line": 23611,
+    "message": "5.931 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "6.6280",
+    "code": "6.690",
+    "line": 24833,
+    "message": "6.6280 requires 6.690, which was last offered spring 2022"
+   },
+   {
+    "course": "6.7230",
+    "code": "15.093",
+    "line": 25055,
+    "message": "6.7230 requires 15.093, which was last offered spring 2024"
+   },
+   {
+    "course": "7.37",
+    "code": "3.012",
+    "line": 26976,
+    "message": "7.37 requires 3.012, which was last offered spring 2021"
+   },
+   {
+    "course": "7.37",
+    "code": "5.60",
+    "line": 26976,
+    "message": "7.37 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "7.71",
+    "code": "5.60",
+    "line": 27284,
+    "message": "7.71 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "8.292",
+    "code": "5.60",
+    "line": 27718,
+    "message": "8.292 requires 5.60, which was last offered spring 2024"
+   },
+   {
+    "course": "CMS.992",
+    "code": "CMS.950",
+    "line": 30153,
+    "message": "CMS.992 requires CMS.950, which was last offered spring 2025"
+   },
+   {
+    "course": "HST.240",
+    "code": "HST.035",
+    "line": 31318,
+    "message": "HST.240 requires HST.035, which was last offered spring 2024"
+   }
+  ]
+ },
+ "duplicates": {
+  "occurrences": 0,
+  "courses": 0,
+  "activeCourses": 0,
+  "retiredCourses": 0,
+  "list": []
+ },
+ "diagnosticTotals": {
+  "error": 26,
+  "warning": 94,
+  "info": 1999
+ }
+}
