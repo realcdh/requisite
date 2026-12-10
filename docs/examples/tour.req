@@ -1,5 +1,6 @@
 # Requisite in 60 seconds.
-# Every course below is copied from MIT's public FireRoad catalog, requirements unchanged.
+# Every course below is copied from MIT's public FireRoad catalog. Two requirements are
+# shortened for the excerpt and say so; catalogs/mit.req has every course in full.
 # Run:  node bin/req.js check examples/tour.req
 catalog "MIT (tour excerpt)"
 
@@ -50,6 +51,7 @@ course 18.600 "Probability and Random Variables"
   units 12
 
 # `and` binds tighter than `or`; the formatter always parenthesises mixed operators.
+# (Excerpt: the full catalog also accepts 6.3800 or 18.05 in the innermost group.)
 course 6.1210 "Introduction to Algorithms"
   needs 6.100A and (6.1200 or (6.120A and (6.3700 or 18.600)))
   offered fall spring
