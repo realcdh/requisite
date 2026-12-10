@@ -272,7 +272,7 @@ function renderPlan() {
   if (r.added.length) notes.push(`<div><b>Extra courses chosen</b> (cheapest alternatives, shared prerequisites counted once): ${r.added.map(esc).join(', ')}</div>`);
   if (r.permissionNeeded.length) notes.push(`<div><b>Needs instructor permission:</b> ${r.permissionNeeded.map(esc).join(', ')}</div>`);
   if (r.by) notes.push(`<div><b>Deadline ${termName(r.by)}:</b> <span class="pill ${r.deadlineMet ? 'ok' : 'bad'}">${r.deadlineMet ? 'met' : 'missed'}</span>${r.finish ? ` finishes ${termName(r.finish)}` : ''}</div>`);
-  for (const p of r.problems) notes.push(`<div class="sev error">✗ ${esc(p.reason)}</div>`);
+  for (const p of r.problems) notes.push(`<div class="sev error">E260 ✗ ${esc(p.reason)}</div>`);
   out.innerHTML = `<table class="plan-table"><thead><tr><th>Term</th><th>Courses</th><th>Load</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="muted">Nothing to schedule.</td></tr>'}</tbody></table><div class="plan-notes">${notes.join('')}</div>`;
 }
 

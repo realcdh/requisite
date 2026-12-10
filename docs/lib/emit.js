@@ -86,8 +86,8 @@ export function planMarkdown(r) {
   out.push('');
   if (r.added.length) out.push(`Extra courses chosen: ${r.added.join(', ')}`);
   if (r.permissionNeeded.length) out.push(`Needs instructor permission: ${r.permissionNeeded.join(', ')}`);
-  if (r.by) out.push(`Deadline ${termName(r.by)}: ${r.deadlineMet ? 'met' : 'MISSED'}${r.finish ? ` (finishes ${termName(r.finish)})` : ''}`);
-  for (const p of r.problems) out.push(`Problem: ${p.reason}`);
+  if (r.by) out.push(`${r.deadlineMet ? '' : 'W261 '}Deadline ${termName(r.by)}: ${r.deadlineMet ? 'met' : 'MISSED'}${r.finish ? ` (finishes ${termName(r.finish)})` : ''}`);
+  for (const p of r.problems) out.push(`E260 plan cannot be completed: ${p.reason}`);
   return out.join('\n') + '\n';
 }
 
