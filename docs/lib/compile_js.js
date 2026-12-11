@@ -107,14 +107,15 @@ export function compileJS(m, opts = {}) {
   lines.push('  const r = RANK[g];');
   lines.push('  return r === undefined || r >= RANK[m];');
   lines.push('}');
-  lines.push(`const UNITS = new Map(${J([...unitCodes].filter((c) => m.courses.has(c) && m.courses.get(c).units).map((c) => [c, m.courses.get(c).units]))});`);
-  lines.push('function uu(t, k, co, xs) {');
-  lines.push('  const s = new Set();');
-  lines.push('  for (const [ok, cs] of xs) if (ok) for (const c of cs) if (t.has(c) || (co && k.has(c))) s.add(c);');
-  lines.push('  let u = 0;');
-  lines.push('  for (const c of s) u += UNITS.get(c) || 0;');
-  lines.push('  return u;');
-  lines.push('}');
+  if (unitCodes.size) lines.push(`const UNITS = new Map(${J([...unitCodes].filter((c) => m.courses.has(c) && m.courses.get(c).units).map((c) => [c, m.courses.get(c).units]))});`);
+  if (unitCodes.size) lines.push(
+    'function uu(t, k, co, xs) {',
+    '  const s = new Set();',
+    '  for (const [ok, cs] of xs) if (ok) for (const c of cs) if (t.has(c) || (co && k.has(c))) s.add(c);',
+    '  let u = 0;',
+    '  for (const c of s) u += UNITS.get(c) || 0;',
+    '  return u;',
+    '}');
   lines.push('');
   lines.push(...groupFns);
   lines.push('');
@@ -130,6 +131,8 @@ export function compileJS(m, opts = {}) {
   lines.push('  if (f) return f(taken, concurrent, permitted);');
   lines.push('  return FREE.has(code);');
   lines.push('}');
+  // ponytail: degree tables only when the program declares degrees, so a plain catalog compiles to the same module as before
+  if (degreeEntries.length) {
   lines.push('const DEGREES = new Map([');
   lines.push(...degreeEntries);
   lines.push(']);');
@@ -140,6 +143,7 @@ export function compileJS(m, opts = {}) {
   lines.push('  const lines = d.lines.map(([title, f, need, unit]) => { const [met, have] = f(taken, EMPTY, false); return { title, met, have, need, unit }; });');
   lines.push('  return { degree: code, title: d.title, met: lines.every((l) => l.met), linesMet: lines.filter((l) => l.met).length, lines };');
   lines.push('}');
+  }
   lines.push('export default canTake;');
   return lines.join('\n') + '\n';
 }
