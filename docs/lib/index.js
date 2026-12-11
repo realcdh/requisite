@@ -3,9 +3,9 @@
 import { parse } from './parser.js';
 import { check, CODES } from './check.js';
 import { print, printExpr, stripSpans } from './printer.js';
-import { canTake, reach, unlock, solvePlan, runAsk, residual } from './interp.js';
+import { canTake, reach, unlock, solvePlan, runAsk, residual, audit } from './interp.js';
 import { compileJS, loadCompiled } from './compile_js.js';
-import { toJSON, toDOT, planMarkdown, formatAnswer } from './emit.js';
+import { toJSON, toDOT, planMarkdown, formatAnswer, auditReport } from './emit.js';
 import { simplify } from './simplify.js';
 import { buildModel } from './model.js';
 
@@ -77,6 +77,6 @@ export function formatDiagnostic(d, sourceOf) {
 }
 
 export {
-  parse, check, CODES, print, printExpr, stripSpans, canTake, reach, unlock, solvePlan, runAsk, residual,
-  compileJS, loadCompiled, toJSON, toDOT, planMarkdown, formatAnswer, simplify, buildModel,
+  parse, check, CODES, print, printExpr, stripSpans, canTake, reach, unlock, solvePlan, runAsk, residual, audit,
+  compileJS, loadCompiled, toJSON, toDOT, planMarkdown, formatAnswer, auditReport, simplify, buildModel,
 };

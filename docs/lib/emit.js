@@ -19,7 +19,11 @@ export function toJSON(m) {
     return o;
   });
   const groups = [...m.groups.values()].map((g) => ({ name: g.name, expr: stripSpans(g.expr) }));
-  return { requisite: IR_VERSION, catalog: m.catalog, groups, courses };
+  const out = { requisite: IR_VERSION, catalog: m.catalog, groups, courses };
+  if (m.degrees && m.degrees.size) {
+    out.degrees = [...m.degrees.values()].map((d) => ({ code: d.code, title: d.title, lines: d.lines.map((l) => ({ title: l.title, expr: stripSpans(l.expr) })) }));
+  }
+  return out;
 }
 
 const q = (s) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
@@ -44,9 +48,10 @@ export function toDOT(m, opts = {}) {
   let n = 0;
   const seen = new Set();
   const emitExpr = (e, target, dashed) => {
-    if (e.kind === 'and' || e.kind === 'or') {
+    if (e.kind === 'and' || e.kind === 'or' || e.kind === 'nof' || e.kind === 'units') {
       const id = `op${n++}`;
-      lines.push(`  ${id} [label=${q(e.kind.toUpperCase())}, shape=${e.kind === 'and' ? 'box' : 'ellipse'}, style=filled, fillcolor=${e.kind === 'and' ? '"#e8eefc"' : '"#fdf0e0"'}];`);
+      const label = e.kind === 'nof' ? `${e.n} OF` : e.kind === 'units' ? `${e.n} UNITS` : e.kind.toUpperCase();
+      lines.push(`  ${id} [label=${q(label)}, shape=${e.kind === 'and' ? 'box' : 'ellipse'}, style=filled, fillcolor=${e.kind === 'and' ? '"#e8eefc"' : '"#fdf0e0"'}];`);
       lines.push(`  ${id} -> ${q(target)}${dashed ? ' [style=dashed]' : ''};`);
       for (const c of e.items) emitExpr(c, id, false);
       return;
@@ -91,10 +96,43 @@ export function planMarkdown(r) {
   return out.join('\n') + '\n';
 }
 
+/** Print an expression with long option lists cut to `max` entries (for reports). */
+export function shortExpr(e, max = 8) {
+  const cut = (x) => {
+    if (!x.items) return x;
+    const items = x.items.slice(0, max).map(cut);
+    if (x.items.length > max) items.push({ kind: 'note', text: `${x.items.length - max} more` });
+    return { ...x, items };
+  };
+  return printExpr(cut(e)).replace(/note "(\d+ more)"/g, '… $1');
+}
+
+/** Degree audit report: one line per requirement. */
+export function auditReport(r, given = []) {
+  const out = [`degree ${r.degree}${r.title ? ` "${r.title}"` : ''}${given.length ? ` given ${given.join(', ')}` : ''}`];
+  r.lines.forEach((l, i) => {
+    const name = l.title != null ? l.title : `line ${i + 1}`;
+    const progress = l.unit ? ` (${l.have}/${l.need} ${l.unit})` : '';
+    let more = '';
+    if (!l.met && l.missing) {
+      const x = l.missing;
+      const list = (items) => items.slice(0, 8).map((c) => (c.items && c.kind !== 'nof' && c.kind !== 'units' ? `(${shortExpr(c)})` : shortExpr(c))).join(', ')
+        + (items.length > 8 ? `, … ${items.length - 8} more` : '');
+      more = x.kind === 'nof' ? ` — ${x.n} more of: ${list(x.items)}`
+        : x.kind === 'units' ? ` — ${x.n} more units from: ${list(x.items)}`
+          : ` — still needs ${shortExpr(x)}`;
+    }
+    out.push(`  [${l.met ? 'x' : ' '}] ${name}${progress}${more}`);
+  });
+  out.push(`${r.linesMet} of ${r.lines.length} requirement lines met${r.met ? ' — degree complete' : ''}`);
+  return out.join('\n');
+}
+
 /** One-line human answer for an `ask`. */
 export function formatAnswer(a, res) {
   const given = a.given.length ? ` given ${a.given.map((g) => g.grade ? `${g.code} grade ${g.grade}` : g.code).join(', ')}` : '';
   if (res.error) return `ask ${a.op} ${a.code}${given}: ${res.error}`;
+  if (a.op === 'audit') return auditReport(res, a.given.map((g) => g.grade ? `${g.code} grade ${g.grade}` : g.code));
   if (a.op === 'can') {
     if (res.answer) return `can ${a.code}${given}? yes`;
     const parts = [];

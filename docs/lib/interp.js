@@ -11,6 +11,10 @@
 //   credit X         X in taken (transfer / exam credit placeholder)
 //   permission, note permitted
 //   course clause `with E`: E holds where every plain ref also accepts concurrent courses
+//   N of (E1, ..., Ek)        at least N of the options hold (each option counts once)
+//   units N from (E1, ..., Ek) the held courses mentioned by the options that hold (groups
+//                              expanded, each course once) have at least N units in total;
+//                              a course without a `units` clause counts 0
 
 import { referencedCourses, termKey, SEASON_INDEX, walk } from './model.js';
 
@@ -48,8 +52,40 @@ export function evalReq(m, e, ctx) {
     }
     case 'credit': return ctx.relaxed ? true : hasGrade(ctx.taken, e.name, e.grade);
     case 'permission': case 'note': return !!ctx.permitted;
+    case 'nof': return countHeld(m, e, ctx) >= e.n;
+    case 'units': return unitsHeld(m, e, ctx) >= e.n;
     default: throw new Error(`evalReq: unknown node ${e.kind}`);
   }
+}
+
+/** Number of options of an `N of` that hold. */
+export function countHeld(m, e, ctx) {
+  let n = 0;
+  for (const c of e.items) if (evalReq(m, c, ctx)) n++;
+  return n;
+}
+
+/** Courses an option mentions, as a list (memoised per node; the compiler emits the same list). */
+const mentionsMemo = new WeakMap();
+export function mentions(m, e) {
+  let byModel = mentionsMemo.get(e);
+  if (!byModel) mentionsMemo.set(e, (byModel = new WeakMap()));
+  if (!byModel.has(m)) byModel.set(m, [...referencedCourses(m, e)]);
+  return byModel.get(m);
+}
+
+/** Units of a `units N from`: distinct held courses mentioned by the options that hold. */
+export function unitsHeld(m, e, ctx) {
+  const seen = new Set();
+  for (const c of e.items) {
+    if (!evalReq(m, c, ctx)) continue;
+    for (const code of mentions(m, c)) {
+      if (ctx.taken.has(code) || (ctx.co && (ctx.coAll || ctx.conc.has(code)))) seen.add(code);
+    }
+  }
+  let u = 0;
+  for (const code of seen) { const d = m.courses.get(code); u += (d && d.units) || 0; }
+  return u;
 }
 
 /** Can `code` be taken now, given history `taken` and courses `concurrent` in the same term? */
@@ -122,7 +158,44 @@ export function residual(m, e, ctx) {
     return items.length === 1 ? items[0] : { kind: 'and', items };
   }
   if (e.kind === 'or') return { kind: 'or', items: e.items.map((c) => residual(m, c, ctx) || c) };
+  // still missing: (N - held) of the options that do not hold yet; units: the missing units
+  if (e.kind === 'nof') {
+    const open = e.items.filter((c) => !evalReq(m, c, ctx));
+    return { kind: 'nof', n: e.n - (e.items.length - open.length), items: open.map((c) => residual(m, c, ctx) || c) };
+  }
+  if (e.kind === 'units') {
+    const open = e.items.filter((c) => !evalReq(m, c, ctx));
+    return { kind: 'units', n: e.n - unitsHeld(m, e, ctx), items: open.length ? open : e.items };
+  }
   return e;
+}
+
+// --------------------------------------------------------------------------------------------
+// Degree audit
+// --------------------------------------------------------------------------------------------
+
+/**
+ * Progress of one requirement line: met, and for a top-level `N of` / `units N from` how many
+ * options (subjects) or units are held against how many are needed. `missing` is the residual.
+ */
+export function auditLine(m, line, taken) {
+  const ctx = { taken, conc: EMPTY, permitted: false, co: false };
+  const e = line.expr;
+  const met = evalReq(m, e, ctx);
+  const out = { title: line.title, met };
+  if (e.kind === 'nof') Object.assign(out, { have: countHeld(m, e, ctx), need: e.n, unit: 'subjects' });
+  else if (e.kind === 'units') Object.assign(out, { have: unitsHeld(m, e, ctx), need: e.n, unit: 'units' });
+  else Object.assign(out, { have: null, need: null, unit: null });
+  if (!met) out.missing = residual(m, e, ctx);
+  return out;
+}
+
+/** Audit a degree against a history (Set of codes or Map code -> grade). */
+export function audit(m, code, taken) {
+  const d = m.degrees.get(code);
+  if (!d) return null;
+  const lines = d.lines.map((l) => auditLine(m, l, taken));
+  return { degree: code, title: d.title, met: lines.every((l) => l.met), linesMet: lines.filter((l) => l.met).length, lines };
 }
 
 // --------------------------------------------------------------------------------------------
@@ -173,6 +246,17 @@ export function chooseCourses(m, have, wants) {
         for (const c of e.items) { const r = est(c, stack); if (!best || r.cost < best.cost) best = r; }
         return best;
       }
+      case 'nof': case 'units': {
+        // cheapest options first, until the count (or the units) is reached
+        const rs = e.items.map((c) => ({ c, r: est(c, stack) })).sort((a, b) => a.r.cost - b.r.cost);
+        const set = new Set(); let extra = 0, got = 0;
+        for (const { c, r } of rs) {
+          if (got >= e.n) break;
+          for (const x of r.set) set.add(x); extra += r.cost - r.set.size;
+          got += e.kind === 'nof' ? 1 : mentions(m, c).reduce((s, x) => s + ((m.courses.get(x) || {}).units || 0), 0);
+        }
+        return got >= e.n ? { set, cost: set.size + extra } : { set, cost: BIG };
+      }
     }
     throw new Error(e.kind);
   }
@@ -214,8 +298,21 @@ export function chooseCourses(m, have, wants) {
         for (const c of e.items) { const k = marginal(est(c, new Set())); if (k < bestCost) { best = c; bestCost = k; } }
         commit(best, owner, stack); return;
       }
+      case 'nof': case 'units': {
+        // commit the cheapest open options one by one until the requirement holds
+        const open = [...e.items];
+        for (;;) {
+          const done = new Set([...haveSet, ...chosen]);
+          if (evalReq(m, e, { taken: done, conc: done, permitted: false, co: false })) return;
+          if (!open.length) { impossible.push({ code: owner, reason: `${printCount(e)} cannot be met`, why: owner }); return; }
+          let bi = 0, bestCost = Infinity;
+          open.forEach((c, i) => { const k = marginal(est(c, new Set())); if (k < bestCost) { bi = i; bestCost = k; } });
+          commit(open.splice(bi, 1)[0], owner, stack);
+        }
+      }
     }
   }
+  const printCount = (e) => (e.kind === 'nof' ? `${e.n} of (${e.items.length} options)` : `units ${e.n} from (${e.items.length} options)`);
   for (const w of wants) commitCourse(w, null);
   return { chosen, permissionFor, impossible };
 }
@@ -322,6 +419,10 @@ export function solvePlan(m, plan, opts = {}) {
 /** Run an `ask` declaration. */
 export function runAsk(m, ask) {
   const taken = new Map(ask.given.map((g) => [g.code, g.grade || null]));
+  if (ask.op === 'audit') {
+    const r = audit(m, ask.code, taken);
+    return r ? { op: 'audit', code: ask.code, answer: r.met, ...r } : { op: 'audit', code: ask.code, error: `degree ${ask.code} is not declared` };
+  }
   const course = m.courses.get(ask.code);
   if (!course) return { op: ask.op, code: ask.code, error: `${ask.code} is not in the catalog` };
   if (ask.op === 'can') {

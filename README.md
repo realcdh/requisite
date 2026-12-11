@@ -1,6 +1,6 @@
 # Requisite
 
-**Course prerequisites as code.** Requisite (`.req`) is a small declarative language for university course requirements — prerequisites, corequisites, renumbered courses, offering terms, grades — with a checker that finds real defects in real catalogs, an interpreter that answers "can I take this?", a planner that schedules a degree path, and a compiler to a standalone JavaScript module.
+**Course prerequisites as code.** Requisite (`.req`) is a small declarative language for university course requirements — prerequisites, corequisites, renumbered courses, offering terms, grades, and degree requirements (`2 of (…)`, `units 36 from (…)`) — with a checker that finds real defects in real catalogs, an interpreter that answers "can I take this?" and "what is left for this degree?", a planner that schedules a path to wanted courses, and a compiler to a standalone JavaScript module.
 
 Catalogs today are prose ("Prereq: 6.041 or 18.600; Coreq: 1.C01, 2.C01, …"). Nobody can type-check prose. Requisite turns it into a program, and the program shows what the prose hides:
 
@@ -9,6 +9,8 @@ Catalogs today are prose ("Prereq: 6.041 or 18.600; Coreq: 1.C01, 2.C01, …"). 
 * **6.C01** must be taken *together with* 1.C01 (or one of six sibling modules), but every one of those modules needs 6.C01 *first*. Without instructor permission, nobody can take any of them (23 subjects).
 
 All three were found by `req check` on the full MIT catalog generated from public data, and all three were still present in MIT's official Subject Listing when we checked (`results/official_check.json`).
+
+The same checker runs on degree requirements. MIT's 6-3 and 6-4 elective lists in FireRoad (fetched 2026-12-12) name 6.5890, 6.5490, 6.4580 and 6.7370, and 6-3 also 5.5430 and "6.C01.6.S052"; none of them is a subject in the catalog, and FireRoad's own course lookup answers 404 for all six (`results/degrees.json`).
 
 Playground: **https://realcdh.github.io/requisite/** (static page in `docs/`, runs the same compiler in the browser).
 
@@ -76,6 +78,41 @@ true
 
 Every example in `examples/` is canonical (`req fmt --check` passes) except `errors_demo.req`, which deliberately contains one instance of every diagnostic, including syntax errors.
 
+## Degree requirements
+
+A `degree` is a list of `require` lines. Two expression forms count: `N of (A, B, …)` holds when at least N options hold, and `units N from (A, B, …)` holds when the courses the holding options name add up to N units (each course's `units` clause). Options may be courses, groups or any requirement. `examples/degree.req` (an excerpt of MIT 6-3, written by hand against the full catalog):
+
+```req
+group CS.MATH = 18.05 or 18.06 or 18.C06 or 6.3700 or 6.3800 or 6.C06
+
+degree 6-3 "Computer Science and Engineering (excerpt)"
+  require "Programming Skills" (6.100A or 6.100L) and (6.1903 or 6.1904)
+  require "Discrete Math" 6.1200
+  require "Math" CS.MATH
+  require "Foundation" 6.1010 and 6.1210 and 6.1910
+  require "Communication-Intensive" 2 of (6.1800, 6.1850, 6.2040, 6.2050, 6.4590, 6.8301)
+  require "Electives" units 36 from (6.1020, 6.1040, 6.1060, 6.1100, 6.1220, 6.1400, 6.3720, 6.3900)
+```
+
+```
+$ node bin/req.js audit examples/degree.req --given 6.100A,6.1903,6.1200,18.06,6.1010,6.1800,6.3900
+degree 6-3 "Computer Science and Engineering (excerpt)" given 6.100A, 6.1903, 6.1200, 18.06, 6.1010, 6.1800, 6.3900
+  [x] Programming Skills
+  [x] Discrete Math
+  [x] Math
+  [ ] Foundation — still needs 6.1210 and 6.1910
+  [ ] Communication-Intensive (1/2 subjects) — 1 more of: 6.1850, 6.2040, 6.2050, 6.4590, 6.8301
+  [ ] Electives (12/36 units) — 24 more units from: 6.1020, 6.1040, 6.1060, 6.1100, 6.1220, 6.1400, 6.3720
+3 of 6 requirement lines met
+```
+
+The same report is available in a file as `ask audit 6-3 given …` and in the playground's Ask tab. Real lists imported from FireRoad are in `catalogs/degrees/` (MIT 6-3, 6-4 and 12); `req check catalogs/degrees/major6-4.req` reports, for example:
+
+```
+catalogs/degrees/major6-4.req:14:7: warning W277: 3 courses appear in more than one option of '5 of' (6.4110, 6.4400, 6.7201); one course can count for each of those options
+catalogs/degrees/major6-4.req:36:11: warning W271: MIT.major6-4 "Electives": 6.5890 is not in the catalog; the other options can still meet the requirement
+```
+
 ## Install and run
 
 Node ≥ 18. No dependencies, no build step.
@@ -95,7 +132,7 @@ The playground is plain static files: `python3 -m http.server --directory docs` 
 
 ```ebnf
 file         = { decl } ;
-decl         = "catalog" STRING | "use" STRING | group | course | plan | ask ;
+decl         = "catalog" STRING | "use" STRING | group | course | plan | ask | degree ;
 group        = "group" CODE "=" expr ;
 course       = "course" CODE [ STRING ] { courseClause } ;
 courseClause = "needs" expr
@@ -110,11 +147,15 @@ planClause   = "start" season NUMBER
              | "want" CODE { "," CODE } [ "by" season NUMBER ]
              | "load" NUMBER [ "units" ]                (* courses per term, or units per term *)
              | "terms" season { season } ;              (* which terms the student enrols in *)
-ask          = "ask" ( "can" | "unlock" | "path" ) CODE [ "given" item { "," item } ] ;
+degree       = "degree" CODE [ STRING ] { "require" [ STRING ] expr } ;   (* one line per requirement *)
+ask          = "ask" ( "can" | "unlock" | "path" | "audit" ) CODE [ "given" item { "," item } ] ;
 item         = CODE [ "grade" GRADE ] ;
 expr         = term { "or" term } ;                     (* and binds tighter than or *)
 term         = factor { "and" factor } ;
-factor       = "(" expr ")" | atom ;
+factor       = "(" expr ")" | count | atom ;
+count        = NUMBER "of" options                      (* at least N of the options hold *)
+             | "units" NUMBER "from" options ;          (* the options' courses add up to N units *)
+options      = "(" expr { "," expr } ")" ;
 atom         = CODE [ "grade" GRADE ]                   (* a course, or a group if declared as one *)
              | "with" CODE                              (* inline corequisite *)
              | "credit" CODE [ "grade" GRADE ]          (* transfer/AP placeholder, e.g. MATH-1X51 *)
@@ -127,15 +168,18 @@ NUMBER = digits [ "." digits ]      STRING = '"' … '"' (one line, \" escapes)
 GRADE  = A | B | C | D | S | T | U | V | P      comment = "#" to end of line
 ```
 
-Layout is free-form: clauses are recognised by keyword, so a declaration may span any number of lines. The parser recovers at the next line that starts a clause or declaration, so one run reports every syntax error.
+Layout is free-form: clauses are recognised by keyword, so a declaration may span any number of lines. Counts are expressions, so they also work inside `needs`, `with` and groups (`needs 6.1210 and 2 of (6.3900, 6.4100, 6.4110)`). The parser recovers at the next line that starts a clause or declaration, so one run reports every syntax error.
 
 ### Semantics
 
 * **Evaluation.** A requirement is evaluated against a history: the set of courses taken (optionally with letter grades), the courses being taken this term, and whether instructor permission was granted. `CODE grade C` passes if the recorded grade is C or better, or unknown; pass/fail grades always pass. `with X` is satisfied by X taken earlier *or* this term. `note "…"` and `credit X` are false unless granted (the planner treats them as needing a human).
 * **Groups** are named requirements, expanded by reference; a group that refers to itself is an error and evaluates to false.
+* **`N of (E1, …, Ek)`** holds when at least N of the options hold. Options are counted, not distinct courses: a course that appears in two options can fill both (the checker warns, W277).
+* **`units N from (E1, …, Ek)`** takes the options that hold, collects the taken courses they name (groups expanded, each course once) and holds when their `units` add up to N or more. A course without a `units` clause counts 0.
+* **Audit.** `req audit` / `ask audit D given …` evaluates each `require` line of degree D against the history alone (no same-term courses, no permission) and reports whether it is met; for a line whose top level is `N of` it reports how many options hold, for `units N from` how many units, and for every unmet line the residual requirement: what is still missing (`1 more of: …`, `24 more units from: …`). The history is taken at face value; whether each course was takeable is `req plan`'s job.
 * **Reachability** (used by E221 and the planner) is a fixpoint: starting from an empty history, repeatedly add every course whose requirement holds, letting mutually corequisite courses enter in the same term. A course that never enters is unreachable.
 * **Planning** picks the cheapest set of extra courses that makes every wanted course reachable (cheapest `or` branch, shared prerequisites counted once, permission costs extra), then list-schedules them term by term, longest downstream chain first, respecting `offered`, `load`, `terms`, corequisite partners and the `by` deadline. It is a greedy heuristic, not an optimal solver.
-* **Compilation** emits an ES module with one function per requirement and per group; it exports `canTake(code, taken, concurrent?, permitted?)`, `catalog` and `courseCount`, and imports nothing. The interpreter and the compiled module are tested against each other (below).
+* **Compilation** emits an ES module with one function per requirement and per group; it exports `canTake(code, taken, concurrent?, permitted?)`, `audit(degree, taken)`, `degrees`, `catalog` and `courseCount`, and imports nothing. `N of` compiles to a sum of 0/1 terms, `units N from` to a call of a small helper over a units table. The interpreter and the compiled module are tested against each other (below).
 
 All diagnostics are listed with real examples in **[ERRORS.md](ERRORS.md)**.
 
@@ -146,12 +190,14 @@ req check <file> [--all] [--info] [--json] [--max N]     diagnostics; exit 1 on 
 req fmt <file...> [--write | --check]                    canonical formatting (comments kept)
 req plan <file> [--name NAME] [--json]                   schedule a `plan` block
 req ask <file> ["can CODE given A, B"]                   run the file's `ask` lines, or one query
+req audit <file> [--degree CODE] [--given A,B,...] [--json]   degree progress; exit 1 while incomplete
 req compile <file> --target js|json|dot [--focus CODE] [-o OUT]
 req import mit <courses_all.json> [-o catalogs/mit.req]  FireRoad JSON -> .req
 req import gt <dir> [-o catalogs/gt.req] [--terms 202502,...]   gt-scheduler JSON -> .req
+req import fireroad-reqs <list.json> [-o catalogs/degrees/<key>.req] [--fetched DATE]   FireRoad requirements list -> degree
 ```
 
-`--all` also reports diagnostics inside files pulled in by `use`; `--info` shows notes (I222, retired courses). Exit status: 0 clean, 1 errors (or an unschedulable plan), 2 usage/I/O.
+`--all` also reports diagnostics inside files pulled in by `use`; `--info` shows notes (I222, I274, retired courses). Exit status: 0 clean, 1 errors (or an unschedulable plan, or an incomplete degree for `audit`), 2 usage/I/O. `--given` takes `CODE` or `CODE:GRADE` items.
 
 ## Evaluation
 
@@ -163,7 +209,7 @@ node bin/req.js import mit data/raw/mit/courses_all.json
 node bin/req.js import gt data/raw/gt
 node scripts/eval.js                              # or REQ_MIT_JSON=… REQ_GT_DIR=… node scripts/eval.js
 node scripts/official_check.js                    # 9 polite requests to MIT's Subject Listing
-npm test                                          # 64 tests
+npm test                                          # 86 tests
 ```
 
 | What | MIT (FireRoad) | Georgia Tech (gt-scheduler) |
@@ -203,6 +249,34 @@ Georgia Tech caveat: "unknown" means "not listed in any of the six terms importe
 | all-AND | 1,419 / 4,119 (34.5 %) | 847 / 1,473 (57.5 %) |
 | all-OR | 164 (4.0 %) | 60 (4.1 %) |
 
+**Degree requirements.** FireRoad publishes MIT's degree requirements as JSON trees (https://fireroad.mit.edu/requirements/list_reqs/, 162 lists: majors, minors, masters, GIRs). `importers/fireroad_reqs.js` turns one list into a `degree`; `scripts/degrees_eval.js` checks the three committed lists and, in one program, all 162 lists against `catalogs/mit.req`, and writes `results/degrees.json` (URL, fetch date and SHA-256 of every list).
+
+```sh
+sh scripts/fetch_data.sh                          # also fetches the 162 lists (~0.9 MB) into data/raw/fireroad_reqs/
+node bin/req.js import fireroad-reqs data/raw/fireroad_reqs/major6-3.json --fetched 2026-12-12   # likewise major6-4, major12
+node scripts/degrees_eval.js --lookup             # --lookup: asks FireRoad's course lookup about each missing number
+```
+
+Lists fetched 2026-12-12; catalog `catalogs/mit.req` as committed (7,249 courses). "Unreachable" and "permission only" are the E221 and I222 sets.
+
+| | 6-3 Computer Science and Engineering | 6-4 AI and Decision Making | 12 Earth, Atmospheric and Planetary Sciences | all 162 lists |
+|---|---|---|---|---|
+| requirement lines (`N of` / `units` lines) | 9 (3 / 0) | 5 (3 / 0) | 6 (2 / 2) | 496 |
+| distinct subject names referenced | 201 | 197 | 97 | 2,155 |
+| not in the catalog | 5 numbers + 1 malformed (`6.C01.6.S052`) | 4 | 0 | 83 numbers, 7 attribute names (CI-H, HASS-A, GIR.LAB …), 1 malformed |
+| renumbered (old number used) | 0 | 0 | 0 | 23 (e.g. 6.036 → 6.3900) |
+| retired (FireRoad `is_historical`) | 3 (6.4100, 6.7201, 6.9030) | 3 | 2 | 169 |
+| unreachable (E221) | 4 (6.C01 family) | 5 (+ 6.3930) | 2 (1.C01, 6.C01) | 19 |
+| permission only (I222) | 7 | 8 | 4 | 244 |
+| lines that cannot be met (E270 / E273) | 0 / 0 | 0 / 0 | 0 / 0 | 8 / 0 (all 8: attribute names) |
+| lines met only with permission or prose (I274) | 0 | 0 | 0 | 109 |
+| W271 / W272 / W277 / W231 / W230 | 14 / 9 / 1 / 2 / 1 | 4 / 7 / 1 / 1 / 0 | 0 / 3 / 0 / 0 / 0 | 285 / 428 / 13 / 28 / 3 |
+| approximate translations | 3 | 2 | 0 | 108 in 68 lists |
+
+The six names missing from 6-3 (6.5890, 6.5490, 6.4580, 6.7370, 5.5430, 6.C01.6.S052) all got HTTP 404 from `https://fireroad.mit.edu/courses/lookup/<code>` on 2026-12-12, so they are missing from FireRoad's own course data too, not only from our snapshot. Every one of them is a dead option (W271): the lines can still be met. The all-lists numbers are counts over 162 lists of very different kinds, including two versions of some programs (e.g. `major6-3` and `major6-3new`); they are reported, not interpreted.
+
+The importer is exact for plain `all`/`any` nodes, "N subjects" over plain options and "N units". It approximates (and lists in the file header and in `results/degrees.json`) FireRoad counts over nested categories ("2 subjects from at least 1 category"), "at most N" bounds, and counts over prose items. A first version also counted prose items such as "78 units" as one option; that produced 4 E275 and 4 E276 errors that were artefacts of the translation, so the importer now drops such counts. The one W230 in 6-3 is also an artefact: "2 subjects from a different track" cannot say "different", so the second track line is implied by the first.
+
 Honest notes on method (also in `results/coverage.json`): the grammar's `grade` and `credit` atoms and decimal `units` were added after inspecting the Georgia Tech data; the first GT import produced 18 E110 errors on `units 1.5` before decimals were allowed. The MIT parser was written against the FireRoad format after inspecting it. The random histories, programs and seeds are in `scripts/lib/gen.js` (seed 20261210).
 
 ## Playground
@@ -212,22 +286,25 @@ Honest notes on method (also in `results/coverage.json`): the grammar's `grade` 
 * editor with highlighting, line numbers, squiggles, live checking as you type (the full MIT catalog re-checks in under 0.1 s on a laptop);
 * diagnostics list with click-to-jump, F8 for next problem and one-click quick fixes;
 * Plan tab (term table), Graph tab (requirement tree as SVG, click a course to refocus), Compiled JS tab with download and a "verify against interpreter" button, Ask tab (REPL with history);
-* examples: the tour, a plan over the full MIT catalog, both full catalogs, the error gallery, a GT sample with grades and credit placeholders.
+* examples: the tour, a plan over the full MIT catalog, a degree audit (`ask audit` in the Ask tab), both full catalogs, the error gallery, a GT sample with grades and credit placeholders.
 
 Shortcuts: Ctrl/⌘+Enter check · F8 next problem · Shift+Alt+F format · Tab indents.
 
 ## Limits
 
-* The planner is greedy: it finds a valid schedule, not the shortest one, and it ignores time-slot clashes, credit-hour minimums and degree audits.
+* The planner is greedy: it finds a valid schedule, not the shortest one, and it ignores time-slot clashes and credit-hour minimums. It plans towards wanted courses, not towards a degree: `audit` reports degree progress but nothing schedules the missing lines.
+* `N of` counts options, not distinct subjects, so one course listed in two options can fill both (W277 points these out). FireRoad counts distinct subjects; it also has "from at least D categories", "at most N" and prose items that stand for several subjects, which the importer translates approximately (listed per file).
+* Audits take the history at face value: no check that each course was takeable when it was taken, no double-counting rules between lines (a course may satisfy several lines), no grade or pass/fail policies beyond the `grade` atom.
 * `note "…"` conditions ("junior standing", "based on previous coursework") are opaque; the checker counts them as needing a human.
 * Grade semantics are letter-order only (A > B > C > D); +/− and institution-specific scales are not modelled.
-* The two importers cover MIT FireRoad and gt-scheduler. Other catalogs need a new importer (the two here are 106 and 167 lines).
+* The importers cover MIT FireRoad courses, MIT FireRoad requirements lists and gt-scheduler. Other catalogs need a new importer (the three here are 167, 105 and 106 lines). The generated MIT catalog has no groups for HASS/CI attributes, so degree lines that name them (the GIRs list) report E270.
 * Catalog data changes daily; the numbers above are for the snapshot whose hashes are in `results/coverage.json`.
 * No LSP server yet; the playground is the editor integration.
 
 ## Data and licences
 
 * **MIT** subject data from the FireRoad API, https://fireroad.mit.edu/courses/all?full=true (public, no login), maintained by MIT students; derived from MIT's Subject Listing & Schedule. Official spot check against https://student.mit.edu/catalog/.
+* **MIT degree requirements** from the FireRoad requirements API, https://fireroad.mit.edu/requirements/list_reqs/ and `https://fireroad.mit.edu/requirements/get_json/<key>/` (public, no login), fetched 2026-12-12; `catalogs/degrees/*.req` are generated from three of these lists.
 * **Georgia Tech** course data from gt-scheduler's public crawler output, https://gt-scheduler.github.io/crawler-v2/ (terms 202502–202702), derived from Georgia Tech's Banner course catalog.
 * `catalogs/*.req` are derived works (course codes, titles and requirement structure) generated by the importers here; they are included so the checker and playground work offline. Raw downloads are not committed (`data/raw/` is gitignored); `scripts/fetch_data.sh` re-creates them. All rights in the underlying course information remain with the universities.
 * Code: MIT licence (`LICENSE`).

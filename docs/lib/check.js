@@ -1,8 +1,8 @@
 // Requisite checker: name resolution and catalog diagnostics.
 // Diagnostic codes are stable; ERRORS.md documents each with a real catalog example.
 
-import { buildModel, walk, referencedCourses } from './model.js';
-import { reach, evalReq } from './interp.js';
+import { buildModel, walk, referencedCourses, isCompound } from './model.js';
+import { reach, evalReq, unitsHeld, mentions } from './interp.js';
 import { simplify } from './simplify.js';
 import { printExpr } from './printer.js';
 
@@ -26,7 +26,23 @@ export const CODES = {
   E250: 'unknown course in plan or ask',
   E260: 'plan cannot be completed',
   W261: 'plan misses its deadline',
+  E270: 'unknown course in a degree requirement (blocking)',
+  W271: 'dead option in a degree requirement',
+  W272: 'degree requires a retired or never-offered course',
+  E273: 'degree requirement cannot be met from an empty history',
+  I274: 'degree requirement needs permission or a prose condition',
+  E275: '`N of` asks for more options than it lists',
+  E276: '`units N from` cannot reach N units',
+  W277: 'one course counts for several options of an `N of`',
 };
+
+/** Visit every node of an expression (compound nodes too). */
+const EMPTY = new Set();
+function nodes(e, fn) {
+  if (!e) return;
+  fn(e);
+  if (isCompound(e)) for (const c of e.items) nodes(c, fn);
+}
 
 const dept = (code) => code.split(/[.\-]/)[0];
 
@@ -227,6 +243,10 @@ export function check(decls, opts = {}) {
         if (e.name === owner) return { kind: 'self', code: e.name, span: e.span, rel };
         return { kind: 'via', code: e.name, span: e.span, rel, cause: explainCourse(e.name, stack) };
       }
+      case 'nof': case 'units': {
+        for (const x of e.items) { const r = explainExpr(x, owner, ctx, stack, rel); if (r) return r; }
+        return { kind: 'other', span: e.span };
+      }
       default: return { kind: 'other', span: e.span };
     }
   };
@@ -266,8 +286,9 @@ export function check(decls, opts = {}) {
   }
 
   // ---- simplification: redundant alternatives ----
-  for (const d of owners) {
-    for (const [, e] of exprsOf(d)) {
+  const lineExprs = (d) => d.lines.map((l) => ['require', l.expr]);
+  for (const d of [...owners, ...m.degrees.values()]) {
+    for (const [, e] of (d.kind === 'degree' ? lineExprs(d) : exprsOf(d))) {
       const { findings } = simplify(e);
       for (const f of findings) {
         const show = (x) => (x.kind === 'and' || x.kind === 'or' ? `(${printExpr(x)})` : printExpr(x));
@@ -308,6 +329,98 @@ export function check(decls, opts = {}) {
     }
   }
 
+  // ---- counts: `N of` and `units N from`, anywhere ----
+  const everything = { taken: allCourses, conc: allCourses, permitted: true, relaxed: true, co: true, coAll: true };
+  for (const d of [...owners, ...m.degrees.values()]) {
+    const subject = d.code || d.name;
+    for (const [, e] of (d.kind === 'degree' ? lineExprs(d) : exprsOf(d))) {
+      nodes(e, (x) => {
+        if (x.kind === 'nof' && x.n > x.items.length) {
+          add({ code: 'E275', severity: 'error', file: d.file, span: x.span, subject,
+            message: `'${x.n} of' lists only ${x.items.length} option${x.items.length > 1 ? 's' : ''}; it can never be met`,
+            hint: `lower the count to at most ${x.items.length}, or add the missing options` });
+        }
+        // a prose option (no course in it) has unknown units: no bound
+        if (x.kind === 'units' && x.items.every((c) => mentions(m, c).length)) {
+          const max = unitsHeld(m, x, everything);
+          if (max < x.n) {
+            const noUnits = new Set();
+            for (const c of x.items) for (const code of mentions(m, c)) if (!m.courses.has(code) || !m.courses.get(code).units) noUnits.add(code);
+            add({ code: 'E276', severity: 'error', file: d.file, span: x.span, subject,
+              message: `'units ${x.n} from' can reach at most ${max} units, even taking every option`
+                + (noUnits.size ? ` (${noUnits.size} option course${noUnits.size > 1 ? 's have' : ' has'} no units or no declaration: ${[...noUnits].slice(0, 5).join(', ')}${noUnits.size > 5 ? ', …' : ''})` : ''),
+              hint: 'lower the units, or add options' });
+          }
+        }
+        if (x.kind === 'nof') {
+          const count = new Map(); // course -> number of distinct options that mention it
+          const seenOpt = new Set();
+          for (const c of x.items) {
+            const k = printExpr(c);
+            if (seenOpt.has(k)) continue; // an exact repeat is W231
+            seenOpt.add(k);
+            for (const code of mentions(m, c)) count.set(code, (count.get(code) || 0) + 1);
+          }
+          const shared = [...count].filter(([, n]) => n > 1).map(([c]) => c);
+          if (shared.length) {
+            add({ code: 'W277', severity: 'warning', file: d.file, span: x.span, subject, shared,
+              message: `${shared.length} course${shared.length > 1 ? 's' : ''} appear${shared.length > 1 ? '' : 's'} in more than one option of '${x.n} of' (${shared.slice(0, 5).join(', ')}${shared.length > 5 ? ', …' : ''}); one course can count for each of those options`,
+              hint: 'if a course may count only once, make the options disjoint' });
+          }
+        }
+      });
+    }
+  }
+
+  // ---- degrees ----
+  // live check for degree lines: every catalog course held; prose conditions (note) count as met,
+  // since a person judges them (e.g. FireRoad's "One subject of at least 6 units in Course 10")
+  const degreeLive = { ...liveCtx, permitted: true };
+  for (const d of m.degrees.values()) {
+    d.lines.forEach((l, i) => {
+      const label = l.title != null ? `"${l.title}"` : `line ${i + 1}`;
+      walk(l.expr, (a) => {
+        if (a.kind !== 'ref' && a.kind !== 'co') return;
+        if (m.groups.has(a.name)) return;
+        const c = m.courses.get(a.name);
+        if (c) {
+          const why = c.retired ? `was last offered ${c.retired.season} ${c.retired.year}` : c.offered && c.offered.length === 0 ? 'is never offered' : null;
+          if (why) add({ code: 'W272', severity: 'warning', file: d.file, span: a.span, subject: d.code, target: a.name,
+            message: `${d.code} ${label} lists ${a.name}, which ${why}`, line: label });
+          return;
+        }
+        const blocking = !evalReq(m, substitute(l.expr, a, false), degreeLive);
+        const renamed = m.was.get(a.name);
+        const near = renamed ? renamed[0] : nearest(m, a.name);
+        add({
+          code: blocking ? 'E270' : 'W271', severity: blocking ? 'error' : 'warning', file: d.file, span: a.span, subject: d.code, target: a.name,
+          message: `${d.code} ${label}: ${a.name} is not in the catalog`
+            + (renamed ? ` (renumbered: did you mean ${near} (was ${a.name})?)` : '')
+            + (blocking ? '; the requirement cannot be met without it' : '; the other options can still meet the requirement'),
+          hint: near && !renamed ? `did you mean ${near}?` : undefined,
+          fix: near ? { file: d.file, span: nameSpan(a), replacement: near, title: `Replace ${a.name} with ${near}` } : undefined,
+          renamed: !!renamed, blocking, line: label,
+        });
+      });
+      // reachability: the line holds if every catalog course were taken (else E270 already explains why);
+      // does it hold with only the courses reachable from an empty history?
+      if (!evalReq(m, l.expr, degreeLive)) return;
+      const strictCtx = { taken: strict, conc: EMPTY, permitted: false, co: false };
+      if (evalReq(m, l.expr, strictCtx)) return;
+      const viaPermission = evalReq(m, l.expr, { taken: relaxed, conc: EMPTY, permitted: true, relaxed: true, co: false });
+      const listed = [...referencedCourses(m, l.expr)].filter((x) => m.courses.has(x));
+      const blockers = listed.filter((x) => !(viaPermission ? strict : relaxed).has(x));
+      const show = `${blockers.slice(0, 5).join(', ')}${blockers.length > 5 ? ', …' : ''}`;
+      add({
+        code: viaPermission ? 'I274' : 'E273', severity: viaPermission ? 'info' : 'error', file: d.file, span: l.span, subject: d.code,
+        message: `${d.code} ${label} ` + (viaPermission
+          ? `can only be met with instructor permission, a prose condition or placeholder credit (permission-gated: ${show})`
+          : `cannot be met from an empty history, even with permission (unreachable, see E221: ${show})`),
+        blockers, line: label,
+      });
+    });
+  }
+
   // ---- plans and asks ----
   const unknownIn = (code, span, file, what) => {
     if (m.courses.has(code)) return;
@@ -323,7 +436,9 @@ export function check(decls, opts = {}) {
     for (const w of p.want) unknownIn(w.code, w.span, p.file, 'wanted course');
   }
   for (const a of m.asks) {
-    unknownIn(a.code, a.codeSpan, a.file, 'course');
+    if (a.op === 'audit') {
+      if (!m.degrees.has(a.code)) add({ code: 'E250', severity: 'error', file: a.file, span: a.codeSpan, subject: a.code, message: `degree ${a.code} is not declared` });
+    } else unknownIn(a.code, a.codeSpan, a.file, 'course');
     for (const g of a.given) unknownIn(g.code, g.span, a.file, 'course');
   }
 
@@ -356,7 +471,7 @@ function nameSpan(a) {
 /** Replace one atom (by identity) with a constant true/false leaf. */
 function substitute(e, atom, val) {
   if (e === atom) return val ? { kind: 'and', items: [] } : { kind: 'or', items: [] };
-  if (e.kind === 'and' || e.kind === 'or') return { ...e, items: e.items.map((c) => substitute(c, atom, val)) };
+  if (isCompound(e)) return { ...e, items: e.items.map((c) => substitute(c, atom, val)) };
   return e;
 }
 
@@ -371,7 +486,7 @@ function dropFix(e, atom) {
   return { span, replacement: '', title: `Delete ${printExpr(atom)}` };
 }
 function findParent(e, atom) {
-  if (e.kind !== 'and' && e.kind !== 'or') return null;
+  if (!isCompound(e)) return null;
   if (e.items.includes(atom)) return e;
   for (const c of e.items) { const r = findParent(c, atom); if (r) return r; }
   return null;

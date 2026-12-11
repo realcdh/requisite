@@ -36,14 +36,26 @@ function randomText(r) {
   return s;
 }
 
-/** Random requirement expression (every and/or has at least two operands). */
-export function randomExpr(r, depth = 3, codes = null) {
+/**
+ * Random requirement expression (every and/or has at least two operands).
+ * counts: also generate `N of (...)` and `units N from (...)` (off by default, so the seeded
+ * streams used by the original tests and results/ are unchanged).
+ */
+export function randomExpr(r, depth = 3, codes = null, counts = false) {
   const code = () => (codes ? r.pick(codes) : randomCode(r));
+  if (counts && depth > 0 && r.chance(0.25)) {
+    const k = 1 + r.int(4);
+    const items = [];
+    for (let i = 0; i < k; i++) items.push(randomExpr(r, depth - 1, codes, counts));
+    return r.chance(0.5)
+      ? { kind: 'nof', n: 1 + r.int(k + 1), items } // sometimes more than k: never satisfiable
+      : { kind: 'units', n: r.chance(0.1) ? 1.5 : r.int(40), items };
+  }
   if (depth > 0 && r.chance(0.45)) {
     const kind = r.chance(0.5) ? 'and' : 'or';
     const n = 2 + r.int(3);
     const items = [];
-    for (let i = 0; i < n; i++) items.push(randomExpr(r, depth - 1, codes));
+    for (let i = 0; i < n; i++) items.push(randomExpr(r, depth - 1, codes, counts));
     return { kind, items };
   }
   const x = r();
@@ -55,6 +67,14 @@ export function randomExpr(r, depth = 3, codes = null) {
 }
 
 const SEASONS = ['fall', 'spring', 'iap', 'summer'];
+
+/** Random degree declaration (lines use counts). */
+export function randomDegree(r, codes = null) {
+  const lines = [];
+  const n = 1 + r.int(4);
+  for (let i = 0; i < n; i++) lines.push({ title: r.chance(0.8) ? randomText(r) : null, expr: randomExpr(r, 3, codes, true) });
+  return { kind: 'degree', code: codes ? `D.${r.int(1000)}` : randomCode(r), title: r.chance(0.8) ? randomText(r) : null, lines };
+}
 
 /** Random declaration list (a whole program) for print -> parse round trips. */
 export function randomProgram(r) {

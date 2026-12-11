@@ -2,7 +2,7 @@
 //
 // Grammar (EBNF, see README for the annotated version):
 //   file      = { decl } ;
-//   decl      = "catalog" STRING | "use" STRING | group | course | plan | ask ;
+//   decl      = "catalog" STRING | "use" STRING | group | course | plan | ask | degree ;
 //   group     = "group" CODE "=" expr ;
 //   course    = "course" CODE [ STRING ] { courseClause } ;
 //   courseClause = "needs" expr | "with" expr | "offered" ( season { season } | "none" )
@@ -10,20 +10,24 @@
 //   plan      = "plan" STRING { planClause } ;
 //   planClause = "start" season NUMBER | "have" item { "," item } | "want" CODE { "," CODE } [ "by" season NUMBER ]
 //              | "load" NUMBER [ "units" ] | "terms" season { season } ;
-//   ask       = "ask" ( "can" | "unlock" | "path" ) CODE [ "given" item { "," item } ] ;
+//   degree    = "degree" CODE [ STRING ] { "require" [ STRING ] expr } ;
+//   ask       = "ask" ( "can" | "unlock" | "path" | "audit" ) CODE [ "given" item { "," item } ] ;
 //   item      = CODE [ "grade" GRADE ] ;
 //   expr      = term { "or" term } ;            (* and binds tighter than or *)
 //   term      = factor { "and" factor } ;
-//   factor    = "(" expr ")" | atom ;
+//   factor    = "(" expr ")" | count | atom ;
+//   count     = NUMBER "of" options | "units" NUMBER "from" options ;
+//   options   = "(" expr { "," expr } ")" ;
 //   atom      = CODE [ "grade" GRADE ] | "with" CODE | "credit" CODE [ "grade" GRADE ]
 //             | "permission" | "note" STRING ;
 //   season    = "fall" | "spring" | "iap" | "summer" ;
 
 import { lex, SEASONS } from './lexer.js';
 
-const DECL_WORDS = new Set(['catalog', 'use', 'group', 'course', 'plan', 'ask']);
+const DECL_WORDS = new Set(['catalog', 'use', 'group', 'course', 'plan', 'ask', 'degree']);
 const COURSE_CLAUSES = new Set(['needs', 'with', 'offered', 'units', 'was', 'retired']);
 const PLAN_CLAUSES = new Set(['start', 'have', 'want', 'load', 'terms']);
+const DEGREE_CLAUSES = new Set(['require']);
 export const GRADES = new Set(['A', 'B', 'C', 'D', 'S', 'T', 'U', 'V', 'P']);
 
 class ParseError extends Error {
@@ -130,8 +134,37 @@ export function parse(src, file = '<input>') {
     while (atWord('and')) { next(); items.push(parseFactor()); }
     return { kind: 'and', items, span: span(items[0].span, items[items.length - 1].span) };
   }
+  // options = "(" expr { "," expr } ")"  (used by `N of` and `units N from`)
+  function parseOptions(what) {
+    const o = peek();
+    if (!(o.type === 'punct' && o.value === '(')) throw err(`expected '(' and a list of options after ${what}, found ${describe(o)}`, o);
+    next();
+    const items = [parseExpr()];
+    while (peek().type === 'punct' && peek().value === ',') { next(); items.push(parseExpr()); }
+    const c = peek();
+    if (!(c.type === 'punct' && c.value === ')')) {
+      throw err(`expected ',' or ')' in the option list opened at line ${o.start.line}:${o.start.col}, found ${describe(c)}`, c,
+        c.type === 'code' ? "separate options with ','" : undefined);
+    }
+    next();
+    return { items, close: c };
+  }
   function parseFactor() {
     const t = peek();
+    if (t.type === 'number' && isWord(peek(1), 'of')) {
+      next(); next();
+      const { items, close } = parseOptions(`'${t.value} of'`);
+      return { kind: 'nof', n: Number(t.value), items, span: span(t, close) };
+    }
+    if (isWord(t, 'units')) {
+      next();
+      const u = peek();
+      // fractional units lex like a code (1.5), as in the course `units` clause
+      const nTok = u.type === 'code' && /^\d+\.\d+$/.test(u.value) ? next() : expectNumber('a number of units after `units`');
+      expectWord('from');
+      const { items, close } = parseOptions(`'units ${nTok.value} from'`);
+      return { kind: 'units', n: Number(nTok.value), items, span: span(t, close) };
+    }
     if (t.type === 'punct' && t.value === '(') {
       next();
       const e = parseExpr();
@@ -178,7 +211,10 @@ export function parse(src, file = '<input>') {
     } else if (t.type === 'punct' && t.value === ',') {
       hint = "use 'and' / 'or' between requirements, not ','";
     }
-    throw err(`expected a requirement (course code, group, permission, note, credit or '('), found ${describe(t)}`, t, hint);
+    else if (t.type === 'number') {
+      hint = `a count needs 'of' and a list: ${t.value} of (A, B, C)`;
+    }
+    throw err(`expected a requirement (course code, group, permission, note, credit, 'N of', 'units N from' or '('), found ${describe(t)}`, t, hint);
   }
 
   // ---------------- recovery ----------------
@@ -337,13 +373,39 @@ export function parse(src, file = '<input>') {
     return node;
   }
 
+  function parseDegree(kw) {
+    const code = expectCode('a degree code after `degree`, e.g. 6-3');
+    const node = { kind: 'degree', code: code.value, title: null, lines: [], codeSpan: span(code, code), span: span(kw, code), clauses: [], file };
+    if (peek().type === 'string') { const s = next(); node.title = s.value; node.span = span(kw, s); }
+    node.headSpan = node.span;
+    try { clauseTerminated(DEGREE_CLAUSES); } catch (e) { report(e); syncTo(DEGREE_CLAUSES); }
+    while (atWord('require')) {
+      const ck = next();
+      try {
+        const title = peek().type === 'string' ? next().value : null;
+        const expr = parseExpr();
+        const cl = { name: `require#${node.lines.length}`, span: span(ck, expr.span) };
+        node.lines.push({ title, expr, span: cl.span });
+        node.clauses.push(cl);
+        node.span = span(node.span, cl.span);
+        clauseTerminated(DEGREE_CLAUSES);
+      } catch (e) {
+        if (!(e instanceof ParseError)) throw e;
+        report(e);
+        node.clauses.push({ name: 'require', span: span(ck, ck), broken: true });
+        syncTo(DEGREE_CLAUSES);
+      }
+    }
+    return node;
+  }
+
   function parseAsk(kw) {
     const verb = peek();
-    if (!(verb.type === 'word' && ['can', 'unlock', 'path'].includes(verb.value))) {
-      throw err(`expected 'can', 'unlock' or 'path' after 'ask', found ${describe(verb)}`, verb);
+    if (!(verb.type === 'word' && ['can', 'unlock', 'path', 'audit'].includes(verb.value))) {
+      throw err(`expected 'can', 'unlock', 'path' or 'audit' after 'ask', found ${describe(verb)}`, verb);
     }
     next();
-    const code = expectCode();
+    const code = expectCode(verb.value === 'audit' ? 'a degree code' : 'a course code');
     const node = { kind: 'ask', op: verb.value, code: code.value, codeSpan: span(code, code), given: [], span: span(kw, code), file };
     if (atWord('given')) {
       const g = next();
@@ -363,8 +425,10 @@ export function parse(src, file = '<input>') {
         let hint;
         if (t.type === 'word' && (COURSE_CLAUSES.has(t.value) || PLAN_CLAUSES.has(t.value))) {
           hint = `'${t.value}' must follow a 'course' (or 'plan') header`;
+        } else if (t.type === 'word' && DEGREE_CLAUSES.has(t.value)) {
+          hint = `'${t.value}' must follow a 'degree' header`;
         }
-        throw err(`expected a declaration (catalog, use, group, course, plan or ask), found ${describe(t)}`, t, hint);
+        throw err(`expected a declaration (catalog, use, group, course, plan, degree or ask), found ${describe(t)}`, t, hint);
       }
       next();
       switch (t.value) {
@@ -386,6 +450,7 @@ export function parse(src, file = '<input>') {
         case 'course': decls.push(parseCourse(t)); break;
         case 'plan': decls.push(parsePlan(t)); break;
         case 'ask': decls.push(parseAsk(t)); break;
+        case 'degree': decls.push(parseDegree(t)); break;
       }
     } catch (e) {
       if (!(e instanceof ParseError)) throw e;

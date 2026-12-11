@@ -55,9 +55,9 @@ const resolver = (p, from) => {
 };
 
 // ------------------------------------------------------------------ highlighting
-const DECL = new Set(['catalog', 'use', 'group', 'course', 'plan', 'ask']);
-const CLAUSE = new Set(['needs', 'with', 'offered', 'units', 'was', 'retired', 'start', 'have', 'want', 'by', 'load', 'terms', 'can', 'given', 'unlock', 'path']);
-const OPS = new Set(['and', 'or']);
+const DECL = new Set(['catalog', 'use', 'group', 'course', 'plan', 'ask', 'degree']);
+const CLAUSE = new Set(['needs', 'with', 'offered', 'units', 'was', 'retired', 'start', 'have', 'want', 'by', 'load', 'terms', 'can', 'given', 'unlock', 'path', 'audit', 'require']);
+const OPS = new Set(['and', 'or', 'of', 'from']);
 const ATOMS = new Set(['permission', 'note', 'credit', 'grade', 'none']);
 const SEASONS = new Set(['fall', 'spring', 'iap', 'summer']);
 const lineCache = new Map();
