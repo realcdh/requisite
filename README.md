@@ -82,7 +82,7 @@ Node ≥ 18. No dependencies, no build step.
 
 ```sh
 git clone https://github.com/realcdh/requisite && cd requisite
-node bin/req.js check catalogs/mit.req          # 7,249 MIT courses, ~50 ms
+node bin/req.js check catalogs/mit.req          # 7,249 MIT courses, well under a second
 npm test                                        # node --test tests/*.test.js
 npm link                                        # optional: puts `req` on your PATH
 ```
@@ -209,7 +209,7 @@ Honest notes on method (also in `results/coverage.json`): the grammar's `grade` 
 
 `docs/` is a static page (no framework, no CDN) that imports `src/` unchanged:
 
-* editor with highlighting, line numbers, squiggles, live checking as you type (the full MIT catalog re-checks in ~50 ms);
+* editor with highlighting, line numbers, squiggles, live checking as you type (the full MIT catalog re-checks in under 0.1 s on a laptop);
 * diagnostics list with click-to-jump, F8 for next problem and one-click quick fixes;
 * Plan tab (term table), Graph tab (requirement tree as SVG, click a course to refocus), Compiled JS tab with download and a "verify against interpreter" button, Ask tab (REPL with history);
 * examples: the tour, a plan over the full MIT catalog, both full catalogs, the error gallery, a GT sample with grades and credit placeholders.
