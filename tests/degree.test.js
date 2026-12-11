@@ -186,7 +186,7 @@ test('differential: random catalogs with counts in needs, with and degree lines 
 
 test('differential: examples/degree.req and the imported MIT lists x 100 histories', async () => {
   const r = rng(20261212);
-  for (const f of ['examples/degree.req', 'catalogs/degrees/major6-3.req', 'catalogs/degrees/major12.req']) {
+  for (const f of ['examples/degree.req', 'catalogs/degrees/major6-3.req', 'catalogs/degrees/major6-4.req', 'catalogs/degrees/major12.req']) {
     const file = path.join(ROOT, f);
     const resolve = (p, from) => { const x = path.resolve(path.dirname(from), p); return { file: x, text: fs.readFileSync(x, 'utf8') }; };
     const m = analyze(fs.readFileSync(file, 'utf8'), file, resolve).model;
