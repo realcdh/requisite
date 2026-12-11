@@ -20,6 +20,18 @@ function operandSet(e, op) {
 const isSubset = (a, b) => { for (const x of a) if (!b.has(x)) return false; return true; };
 
 export function simplify(e, findings = []) {
+  if (e && (e.kind === 'nof' || e.kind === 'units')) {
+    // options are counted, so nothing is removed; a repeated option is still reported (W231)
+    const items = e.items.map((c) => simplify(c, findings).expr);
+    const seen = new Map();
+    const op = e.kind === 'nof' ? `${e.n} of` : `units ${e.n} from`;
+    for (const c of items) {
+      const k = key(c);
+      if (seen.has(k)) findings.push({ kind: 'duplicate', op, removed: c, by: seen.get(k) });
+      else seen.set(k, c);
+    }
+    return { expr: { ...e, items }, findings };
+  }
   if (!e || (e.kind !== 'and' && e.kind !== 'or')) return { expr: e, findings };
   const op = e.kind, dual = op === 'and' ? 'or' : 'and';
   // simplify children, flatten same-operator children

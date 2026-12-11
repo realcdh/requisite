@@ -8,6 +8,7 @@ export function buildModel(decls) {
     was: new Map(), // old code -> [current codes]
     plans: [],
     asks: [],
+    degrees: new Map(), // code -> degree decl
     duplicates: [], // {decl, first}
     badGroups: new Set(), // groups that take part in a group cycle (evaluate to false)
     order: [], // course codes in declaration order
@@ -25,6 +26,12 @@ export function buildModel(decls) {
         const first = m.groups.get(d.name) || m.courses.get(d.name);
         if (first) { m.duplicates.push({ decl: d, first }); break; }
         m.groups.set(d.name, d);
+        break;
+      }
+      case 'degree': {
+        const first = m.degrees.get(d.code);
+        if (first) { m.duplicates.push({ decl: d, first }); break; }
+        m.degrees.set(d.code, d);
         break;
       }
       case 'plan': m.plans.push(d); break;
@@ -58,10 +65,13 @@ export function buildModel(decls) {
   return m;
 }
 
+/** Node kinds with child expressions: and, or, `N of (...)` (nof) and `units N from (...)` (units). */
+export const isCompound = (e) => e.kind === 'and' || e.kind === 'or' || e.kind === 'nof' || e.kind === 'units';
+
 /** Visit every atom (leaf) of an expression. */
 export function walk(e, fn) {
   if (!e) return;
-  if (e.kind === 'and' || e.kind === 'or') { for (const c of e.items) walk(c, fn); return; }
+  if (isCompound(e)) { for (const c of e.items) walk(c, fn); return; }
   fn(e);
 }
 

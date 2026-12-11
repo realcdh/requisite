@@ -3,15 +3,17 @@
 
 export const KEYWORDS = new Set([
   // declarations
-  'catalog', 'use', 'group', 'course', 'plan', 'ask',
+  'catalog', 'use', 'group', 'course', 'plan', 'ask', 'degree',
+  // degree clauses
+  'require',
   // course clauses
   'needs', 'with', 'offered', 'units', 'was', 'retired',
   // plan clauses
   'start', 'have', 'want', 'by', 'load', 'terms',
   // ask verbs
-  'can', 'given', 'unlock', 'path',
+  'can', 'given', 'unlock', 'path', 'audit',
   // expression words
-  'and', 'or', 'permission', 'note', 'credit', 'grade', 'none',
+  'and', 'or', 'permission', 'note', 'credit', 'grade', 'none', 'of', 'from',
   // seasons
   'fall', 'spring', 'iap', 'summer',
 ]);

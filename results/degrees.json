@@ -1,0 +1,2743 @@
+{
+ "catalog": {
+  "file": "catalogs/mit.req",
+  "sha256": "a4553d320695a8fbbd1fa7ad9a8608e26a646183f9f6eef692057ceae803ea12",
+  "courses": 7249,
+  "note": "generated from FireRoad courses/all (hash of that input in results/coverage.json)"
+ },
+ "index": {
+  "url": "https://fireroad.mit.edu/requirements/list_reqs/",
+  "sha256": "c2aec2783f2901660ba15672fa285d212d3f7b2d3baa0abbe60512756e2ae252",
+  "lists": 162
+ },
+ "method": [
+  "Each FireRoad list is imported with importers/fireroad_reqs.js; each child of the list root is one `require` line.",
+  "All lists are checked together with catalogs/mit.req in one program; per-list numbers count the diagnostics whose subject is that degree.",
+  "unreachable / permissionOnly use the same fixpoint as E221 / I222: not reachable from an empty history even with permission / only with permission or prose.",
+  "retired = FireRoad is_historical (the catalog marks it `retired`); missingFromCatalog = not declared and not a former number of a declared course."
+ ],
+ "degrees": [
+  {
+   "key": "major6-3",
+   "code": "MIT.major6-3",
+   "title": "Bachelor of Science in Computer Science and Engineering (New)",
+   "url": "https://fireroad.mit.edu/requirements/get_json/major6-3/",
+   "sha256": "a08d44c5be69cadc5abd7172fbd6f885e802882364d8d87cb01d2e39aaecd088",
+   "bytes": 20105,
+   "requirementLines": 9,
+   "countLines": {
+    "nof": 3,
+    "units": 0
+   },
+   "approximations": [
+    {
+     "path": "Electives > Subjects from Two Tracks > 2 Additional Subjects from a CS Track",
+     "why": "read as \"all 2 subjects from one of the 6 categories\""
+    },
+    {
+     "path": "Electives > Subjects from Two Tracks > 2 Additional Subjects from a Different AI+D, CS, or EE Track",
+     "why": "read as \"all 2 subjects from one of the 19 categories\""
+    },
+    {
+     "path": "Electives > Subjects from Two Tracks",
+     "why": "4 subjects counted over all 120 subjects below, and every category"
+    }
+   ],
+   "proseLeaves": 0,
+   "referencedSubjects": 201,
+   "referencedGroups": [],
+   "inCatalog": 195,
+   "missingFromCatalog": [
+    "5.5430",
+    "6.4580",
+    "6.5490",
+    "6.5890",
+    "6.7370"
+   ],
+   "missingAttributes": [],
+   "malformed": [
+    "6.C01.6.S052"
+   ],
+   "renumbered": [],
+   "retired": [
+    {
+     "code": "6.4100",
+     "lastOffered": "spring 2026"
+    },
+    {
+     "code": "6.7201",
+     "lastOffered": "spring 2024"
+    },
+    {
+     "code": "6.9030",
+     "lastOffered": "spring 2026"
+    }
+   ],
+   "neverOffered": [],
+   "unreachable": [
+    "6.C01",
+    "6.C011",
+    "6.C51",
+    "6.C511"
+   ],
+   "permissionOnly": [
+    "6.4530",
+    "6.4590",
+    "6.5850",
+    "6.S079",
+    "6.S899",
+    "6.UAR",
+    "9.660"
+   ],
+   "linesUnmeetable": {
+    "E270": [],
+    "E273": [],
+    "I274": []
+   },
+   "diagnostics": {
+    "W272": 9,
+    "W271": 14,
+    "W230": 1,
+    "W277": 1,
+    "W231": 2
+   },
+   "file": "catalogs/degrees/major6-3.req",
+   "fetched": "2026-12-12",
+   "fireroadLookup": {
+    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
+    "date": "2026-12-12",
+    "status": {
+     "5.5430": 404,
+     "6.4580": 404,
+     "6.5490": 404,
+     "6.5890": 404,
+     "6.7370": 404,
+     "6.C01.6.S052": 404
+    }
+   }
+  },
+  {
+   "key": "major6-4",
+   "code": "MIT.major6-4",
+   "title": "Bachelor of Science in Artificial Intelligence and Decision Making",
+   "url": "https://fireroad.mit.edu/requirements/get_json/major6-4/",
+   "sha256": "ff3e442868fa0e077c0ce8b26d2358e768b8c12890dc372f074bf0c76e2187e4",
+   "bytes": 8833,
+   "requirementLines": 5,
+   "countLines": {
+    "nof": 3,
+    "units": 0
+   },
+   "approximations": [
+    {
+     "path": "Centers",
+     "why": "5 subjects counted over all 20 subjects below, from 5 categories"
+    },
+    {
+     "path": "Electives > You must take an Application CI-M and either another Application CI-M or an AI+D_AUS > AI+D_AUS/Application CI-M",
+     "why": "2 subjects counted over all 17 subjects below"
+    }
+   ],
+   "proseLeaves": 1,
+   "referencedSubjects": 197,
+   "referencedGroups": [],
+   "inCatalog": 193,
+   "missingFromCatalog": [
+    "6.4580",
+    "6.5490",
+    "6.5890",
+    "6.7370"
+   ],
+   "missingAttributes": [],
+   "malformed": [],
+   "renumbered": [],
+   "retired": [
+    {
+     "code": "6.4100",
+     "lastOffered": "spring 2026"
+    },
+    {
+     "code": "6.7201",
+     "lastOffered": "spring 2024"
+    },
+    {
+     "code": "6.9030",
+     "lastOffered": "spring 2026"
+    }
+   ],
+   "neverOffered": [],
+   "unreachable": [
+    "6.3930",
+    "6.C01",
+    "6.C011",
+    "6.C51",
+    "6.C511"
+   ],
+   "permissionOnly": [
+    "6.4530",
+    "6.4590",
+    "6.5850",
+    "6.S079",
+    "6.S084",
+    "6.S899",
+    "6.UAR",
+    "9.660"
+   ],
+   "linesUnmeetable": {
+    "E270": [],
+    "E273": [],
+    "I274": []
+   },
+   "diagnostics": {
+    "W272": 7,
+    "W277": 1,
+    "W271": 4,
+    "W231": 1
+   },
+   "file": "catalogs/degrees/major6-4.req",
+   "fetched": "2026-12-12",
+   "fireroadLookup": {
+    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
+    "date": "2026-12-12",
+    "status": {
+     "6.4580": 404,
+     "6.5490": 404,
+     "6.5890": 404,
+     "6.7370": 404
+    }
+   }
+  },
+  {
+   "key": "major12",
+   "code": "MIT.major12",
+   "title": "Bachelor of Science in Earth, Atmospheric, and Planetary Sciences",
+   "url": "https://fireroad.mit.edu/requirements/get_json/major12/",
+   "sha256": "54538d740d984253b9bf9f1075d699be5a0b0150a821c33a361522e7d3e592c8",
+   "bytes": 6047,
+   "requirementLines": 6,
+   "countLines": {
+    "nof": 2,
+    "units": 2
+   },
+   "approximations": [],
+   "proseLeaves": 0,
+   "referencedSubjects": 97,
+   "referencedGroups": [],
+   "inCatalog": 97,
+   "missingFromCatalog": [],
+   "missingAttributes": [],
+   "malformed": [],
+   "renumbered": [],
+   "retired": [
+    {
+     "code": "12.007",
+     "lastOffered": "spring 2025"
+    },
+    {
+     "code": "12.386",
+     "lastOffered": "spring 2026"
+    }
+   ],
+   "neverOffered": [],
+   "unreachable": [
+    "1.C01",
+    "6.C01"
+   ],
+   "permissionOnly": [
+    "12.372",
+    "12.373",
+    "12.377",
+    "12.43"
+   ],
+   "linesUnmeetable": {
+    "E270": [],
+    "E273": [],
+    "I274": []
+   },
+   "diagnostics": {
+    "W272": 3
+   },
+   "file": "catalogs/degrees/major12.req",
+   "fetched": "2026-12-12",
+   "fireroadLookup": {
+    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
+    "date": "2026-12-12",
+    "status": {}
+   }
+  }
+ ],
+ "allLists": {
+  "lists": 162,
+  "requirementLines": 496,
+  "listsWithApproximations": 68,
+  "approximateTranslations": 108,
+  "distinctSubjects": 2155,
+  "missingFromCatalog": [
+   "14.351",
+   "14.352",
+   "24.04J",
+   "24.06J",
+   "24.08J",
+   "24.137J",
+   "24.235J",
+   "24.240J",
+   "5.5430",
+   "6.2212",
+   "6.242",
+   "6.243",
+   "6.253",
+   "6.264",
+   "6.266",
+   "6.2690",
+   "6.2692",
+   "6.32",
+   "6.331",
+   "6.342",
+   "6.376",
+   "6.4142",
+   "6.4450",
+   "6.4580",
+   "6.4870",
+   "6.4890",
+   "6.5370",
+   "6.5380",
+   "6.5390",
+   "6.541",
+   "6.5480",
+   "6.5490",
+   "6.551",
+   "6.5690",
+   "6.582",
+   "6.5880",
+   "6.5890",
+   "6.5990",
+   "6.6030",
+   "6.6270",
+   "6.6290",
+   "6.638",
+   "6.64",
+   "6.6440",
+   "6.6540",
+   "6.6550",
+   "6.6610",
+   "6.673",
+   "6.691",
+   "6.7050",
+   "6.7060",
+   "6.72",
+   "6.73",
+   "6.7370",
+   "6.7380",
+   "6.7390",
+   "6.7490",
+   "6.763",
+   "6.772",
+   "6.789",
+   "6.8150",
+   "6.8160",
+   "6.8170",
+   "6.8180",
+   "6.8190",
+   "6.82",
+   "6.821",
+   "6.83",
+   "6.8390",
+   "6.8391",
+   "6.84",
+   "6.8480",
+   "6.8580",
+   "6.8590",
+   "6.86",
+   "6.8731",
+   "6.8820",
+   "6.8880",
+   "6.8890",
+   "6.9090",
+   "6.S08",
+   "7.032",
+   "7.033"
+  ],
+  "missingAttributes": [
+   "CI-H",
+   "CI-HW",
+   "GIR.LAB",
+   "GIR.REST",
+   "HASS-A",
+   "HASS-H",
+   "HASS-S"
+  ],
+  "malformed": [
+   "6.C01.6.S052"
+  ],
+  "renumbered": [
+   "18.061 -> 18.C06",
+   "24.07 -> 24.233",
+   "24.221 -> 24.121",
+   "6.0001 -> 6.100A",
+   "6.0002 -> 6.100B",
+   "6.008 -> 6.3800",
+   "6.021 -> 6.4810",
+   "6.022 -> 6.4820",
+   "6.034 -> 6.4100",
+   "6.036 -> 6.3900",
+   "6.041 -> 6.3700",
+   "6.042 -> 6.1200",
+   "6.061 -> 6.2200",
+   "6.131 -> 6.2220",
+   "6.152 -> 6.2600",
+   "6.701 -> 6.2530",
+   "6.802 -> 6.8711",
+   "6.805 -> 6.4590",
+   "6.811 -> 6.4530",
+   "6.867 -> 6.7900",
+   "6.911 -> 6.9110",
+   "6.912 -> 6.9120",
+   "6.915 -> 6.9150"
+  ],
+  "retiredDistinct": 169,
+  "unreachable": [
+   "1.C01",
+   "1.C51",
+   "10.C01",
+   "2.C01",
+   "2.C51",
+   "20.C01",
+   "22.C01",
+   "22.C51",
+   "3.C01",
+   "3.C51",
+   "6.3930",
+   "6.402",
+   "6.453",
+   "6.C01",
+   "6.C011",
+   "6.C51",
+   "6.C511",
+   "7.C01",
+   "SCM.C51"
+  ],
+  "permissionOnlyDistinct": 244,
+  "diagnostics": {
+   "E270": 8,
+   "W271": 285,
+   "I274": 109,
+   "W272": 428,
+   "W231": 28,
+   "W277": 13,
+   "W230": 3
+  },
+  "perList": [
+   {
+    "key": "girs",
+    "sha256": "843354ef5808967d2c5a399e16aa644a28b96101838a15817c16d7bd4abeaeda",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 7,
+    "diagnostics": {
+     "E270": 6,
+     "W271": 1
+    }
+   },
+   {
+    "key": "major1-12",
+    "sha256": "19c6f3677d58cfc1d8c213e155af2e4590d77b03a0473b4e04c1e029be269136",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 2,
+    "permissionOnly": 9,
+    "diagnostics": {}
+   },
+   {
+    "key": "major1",
+    "sha256": "302213e34ef85450fc8ad07839cf41625f903c8a7e573ddf24aee188a71ade9a",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "I274": 3
+    }
+   },
+   {
+    "key": "major10-ENG",
+    "sha256": "fd52ffddc69bb505e94f365813936d6483de0e807a23d42609bad6b8546adab2",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 12,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 16,
+     "I274": 1
+    }
+   },
+   {
+    "key": "major10",
+    "sha256": "a85587b96896eabc3ff92f8d93e1e81d3fab84c7c7ed4ad9b213e8c188cbfe06",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "I274": 2
+    }
+   },
+   {
+    "key": "major10b",
+    "sha256": "49f44a65d0e0757b1dd2cba12903d3cc68a0d5ae7aaadbf0b70f6bc040f643f9",
+    "lines": 4,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major10c",
+    "sha256": "1993327b6160bc01d68713e2e85071e09dbe40995a4d4bde42cbcaa3aec24e13",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major11-6",
+    "sha256": "c241b258db4d4986e9f40e316c4f27ad76d885025586dba5d1bb4cf7c58cd10c",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 5,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major11",
+    "sha256": "03c9481683a7804a62378eca2ced85bcb415d6608a907f1173538e01c2e00fd4",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "major12",
+    "sha256": "54538d740d984253b9bf9f1075d699be5a0b0150a821c33a361522e7d3e592c8",
+    "lines": 6,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 2,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 3
+    }
+   },
+   {
+    "key": "major14-1",
+    "sha256": "488207f69641151d3485199d90d60c881d6f3b40d35b2e9798ff5584e7b42e76",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "major14-2",
+    "sha256": "c3fa1514443806bb12fa8fa10c02e97d21ce76dd8ebc765a084555160eb3fe30",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major15-1",
+    "sha256": "19c7da77f9a200355af7cc7c4969c5e7953788792c33a70a6e214fed9896f779",
+    "lines": 4,
+    "approximate": 5,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major15-1old",
+    "sha256": "12749e4b1b20610c340e34b897010f72a226eaadfe57a7cabe5838246eeca629",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "major15-2",
+    "sha256": "b97d9070e243499fde359a4c1f160444bf57dc489084821c777cdcdccfe42c08",
+    "lines": 3,
+    "approximate": 3,
+    "missing": 0,
+    "renumbered": 2,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W272": 6,
+     "W271": 4
+    }
+   },
+   {
+    "key": "major15-2old",
+    "sha256": "89f8eb23d7152a6156485e0e05b41312d9111d4bbc0a24220c99de3e2fcda263",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 2,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 7,
+     "W271": 4
+    }
+   },
+   {
+    "key": "major15-3",
+    "sha256": "20ef653633627478c72e3e1d90a285b7f564de8db532cc614c27b4c7e0b477d7",
+    "lines": 3,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major15-3old",
+    "sha256": "fcf7b3e25eb2d3641161c72f01142b1937816e5300a862ccb5052cc48e7b016e",
+    "lines": 2,
+    "approximate": 4,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 4
+    }
+   },
+   {
+    "key": "major16-ENG",
+    "sha256": "05aa7d711aa3f58840803efd156d81f4e42fdd209011bc16b8dbd8d2571bc597",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 1
+    }
+   },
+   {
+    "key": "major16",
+    "sha256": "0d735b63c7bdc1d6b377e2ed717ae3dfd6fe1c00da50192c4ad2741bbe2fa126",
+    "lines": 4,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {}
+   },
+   {
+    "key": "major17",
+    "sha256": "6b6f5bf13253fcf9f81ee0bfe5b016b8b20ebd211b829476384b51caedf84435",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 11,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 11
+    }
+   },
+   {
+    "key": "major18am",
+    "sha256": "bab2aaf1b36968d61bbc43dc499c03e6ea6ca66acee44de0c5c2c45b97234a45",
+    "lines": 3,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1,
+     "W231": 4
+    }
+   },
+   {
+    "key": "major18c",
+    "sha256": "7fec1fade2e8c4b6a4c0c7e000fbe5271136c4a881a59773d9cabd57f14281d2",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major18gm",
+    "sha256": "80b01c82d8dfd1c6dabc1e04ce1849c7f20615c671fe542a094b12c8e75189d2",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major18pm",
+    "sha256": "9621b8f211449f9d13467531ead8cf6de1cdcbaf3256450f932e2d28ce9cb1ea",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major2",
+    "sha256": "c91175ea87c0df92883b462a0406719caf56db98fe4456e7cb02165ef0767d60",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 2,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major20",
+    "sha256": "5dd195f03f9df56be75820b9011efde81486841e02684b57680bc84d26e45e48",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 1,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 16,
+    "diagnostics": {
+     "W272": 5,
+     "W271": 1
+    }
+   },
+   {
+    "key": "major21L",
+    "sha256": "5393422cf664c79f087ebd29462cb5d18f59ccdcca090761e59ce4e53759be70",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 19,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 3
+    }
+   },
+   {
+    "key": "major21M-1",
+    "sha256": "27b0e2702df2c0587538c1a2e204452ef5ebe0e79c779f769975fdb2e2aa551b",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "I274": 2
+    }
+   },
+   {
+    "key": "major21M-2",
+    "sha256": "2e123332e58a588d341bf4b8bd4b04982886f87fb860e466025694acd1254a59",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major21S",
+    "sha256": "ba26993876dd40021eb46c00dddb35084586cddc39608f79bf99eb5b3a17e01b",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 7,
+    "unreachable": 0,
+    "permissionOnly": 9,
+    "diagnostics": {
+     "I274": 2,
+     "W231": 1,
+     "W272": 7
+    }
+   },
+   {
+    "key": "major21WCre",
+    "sha256": "a7ee142614d9d4d87d4ce1102766483090d2bbd1e02791fba164d1f3b62140a4",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major21WDig",
+    "sha256": "a2889fd6fb0c6e33d2b3aed4af44fafd959160b9d87499ea1c5584e2fb617a5c",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "major21WSci",
+    "sha256": "857ee817d8384722ec6e11ac9641151d575e1e8f7dd5228dc0801612051ef60c",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major21a",
+    "sha256": "fcd88d7ec12c932dcdd543b3d4240905c435b4b7536bdedaa380f3f4846a54bf",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 2
+    }
+   },
+   {
+    "key": "major21e",
+    "sha256": "3d3c988be7ed33e70b3a878153c8b2d925e22649b1dab108c321f6b224a5c080",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 7,
+    "unreachable": 0,
+    "permissionOnly": 10,
+    "diagnostics": {
+     "I274": 1,
+     "W231": 1,
+     "W272": 7
+    }
+   },
+   {
+    "key": "major21h",
+    "sha256": "d49d8d5f22d4e796efa57abe29f5d277ff6128050246e88d964b180af73fc082",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 3
+    }
+   },
+   {
+    "key": "major21w",
+    "sha256": "3f44b54d5d56cbe07e5a711bebaaea31de6fe2b1ad650027de9aa7d26425c9d0",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major22-ENG",
+    "sha256": "c747570b8cc41c8d28dec0cc5655e287d6aa830edd65694267909bb07a1d0d3a",
+    "lines": 6,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major22",
+    "sha256": "50124f39041e1253badd301f343272ce41872a7e63702b01dd767df6fa0267e1",
+    "lines": 7,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 2,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major24-1",
+    "sha256": "9c7b539e19203fae4f4c601ff0c583acc07531815c06175948af1e996799cc25",
+    "lines": 9,
+    "approximate": 1,
+    "missing": 6,
+    "renumbered": 1,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 17,
+    "diagnostics": {
+     "W271": 8,
+     "I274": 3
+    }
+   },
+   {
+    "key": "major24-2Ling",
+    "sha256": "ac8ff174d6eedfc15efb80886fb4f241761ed54e5e55e71bd751ba7ef401e2c2",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "major24-2Phil",
+    "sha256": "9ff51c7e4592f19fc143387feb99ce56a3a012aa71883cbb961d841895693812",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "I274": 3,
+     "W272": 3,
+     "W271": 1
+    }
+   },
+   {
+    "key": "major2a",
+    "sha256": "f2096aec0f578ee30aaf0f41d5f37c68e95b90a7d0d688ce2583bdae6fe16510",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major2oe",
+    "sha256": "4c9a966d046879544292aea41d9a47d01d654250dd31cd4c3d61dab2cc958c5b",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "major3-preFA20",
+    "sha256": "15e0cc12072061490c8f97a9d3b125bb94e880ceca3c0901b7b710cf62c0efb0",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 2,
+    "retired": 8,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 10,
+     "W271": 2
+    }
+   },
+   {
+    "key": "major3",
+    "sha256": "54993c643e03841e41b782def259126a89ef2d2e2a14557054d21df6c429679b",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "major3a",
+    "sha256": "6c684811a26ba7713bbe63c391b3903ad480f334103a26c2564032c6599fe054",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major3c",
+    "sha256": "8d074e86dab2abad1b2c7dde21c9f36d91573325959ce33d4967588c5ed3c650",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "major4",
+    "sha256": "5e6db3b3cbe440d78b23f50ddefa4544f7e33718b779a51a266c797be2b7c313",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major4b",
+    "sha256": "ee7d49971670f6c79fc67ce00219f44934799ddd5782bcf5b4019749ff21c564",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major5-7",
+    "sha256": "a96d28f44b32c5d72cf2f114be19ad3961e192810c7b3d3760d67426985e9bd6",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 2,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major5-flex",
+    "sha256": "727f04addc0a4dbc1d616bb8a630c4586caa77d50138ac7c375bcbaa16cbafe2",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major5",
+    "sha256": "db9144090359fcc65ff0468a02042402189d21f9a6e937258f2451c7e1538b23",
+    "lines": 6,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major6-1-8-flex",
+    "sha256": "25ba3e9e2a9372c1c0b22ea18580aaa15135f1279070c0dafb8e497ce48abbb4",
+    "lines": 8,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 3,
+    "unreachable": 7,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "W271": 2,
+     "W272": 7,
+     "W277": 1
+    }
+   },
+   {
+    "key": "major6-1",
+    "sha256": "f50d054a39547c9cd7d5165d1f5bd787188b8bd0bfb27cb30edef667df1c1777",
+    "lines": 6,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 3,
+    "unreachable": 7,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W271": 2,
+     "W272": 7,
+     "W277": 1
+    }
+   },
+   {
+    "key": "major6-14",
+    "sha256": "51362796803cc0a4186ff6515afeb0d0a28292eb46d474ffb96899ff52cfff68",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 2,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "major6-2",
+    "sha256": "48dc253f07f95ea99f1442556d89b69c9dad3bbe4e75ded1024858e077632187",
+    "lines": 6,
+    "approximate": 2,
+    "missing": 5,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 5,
+    "permissionOnly": 7,
+    "diagnostics": {
+     "W271": 15,
+     "W272": 9,
+     "W277": 3,
+     "W231": 2
+    }
+   },
+   {
+    "key": "major6-2new",
+    "sha256": "a9220833ccefd229ca389132c948ae3861a456979662c698a210120ae83d4ea0",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 22,
+    "renumbered": 0,
+    "retired": 11,
+    "unreachable": 1,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 18,
+     "W271": 27,
+     "W231": 1
+    }
+   },
+   {
+    "key": "major6-3",
+    "sha256": "a08d44c5be69cadc5abd7172fbd6f885e802882364d8d87cb01d2e39aaecd088",
+    "lines": 9,
+    "approximate": 3,
+    "missing": 5,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 4,
+    "permissionOnly": 7,
+    "diagnostics": {
+     "W272": 9,
+     "W271": 14,
+     "W230": 1,
+     "W277": 1,
+     "W231": 2
+    }
+   },
+   {
+    "key": "major6-3new",
+    "sha256": "b6d221234f1d72005631ed261994847f62f5d5a80734f156e9d323cd195f553f",
+    "lines": 4,
+    "approximate": 1,
+    "missing": 11,
+    "renumbered": 0,
+    "retired": 9,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "W272": 12,
+     "I274": 1,
+     "W271": 12,
+     "W231": 1
+    }
+   },
+   {
+    "key": "major6-4",
+    "sha256": "ff3e442868fa0e077c0ce8b26d2358e768b8c12890dc372f074bf0c76e2187e4",
+    "lines": 5,
+    "approximate": 2,
+    "missing": 4,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 5,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "W272": 7,
+     "W277": 1,
+     "W271": 4,
+     "W231": 1
+    }
+   },
+   {
+    "key": "major6-5",
+    "sha256": "87d8fe55d46dba961bd463a40840539977db7d28b025880b081f122ba41acccc",
+    "lines": 6,
+    "approximate": 2,
+    "missing": 5,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 4,
+    "permissionOnly": 7,
+    "diagnostics": {
+     "W271": 15,
+     "W272": 9,
+     "W277": 3,
+     "W231": 2
+    }
+   },
+   {
+    "key": "major6-7",
+    "sha256": "3576cb31e1964cfc80b0b788604a810c9a6d7e4b7069247ade63b34fd087b468",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 2,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 2,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W271": 6,
+     "W272": 2,
+     "W231": 1
+    }
+   },
+   {
+    "key": "major6-9",
+    "sha256": "239c8225afbae990079f4677a9c775930f9476d1cc14510c7a94df582672a0f0",
+    "lines": 7,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "major7",
+    "sha256": "67a1342d080ffe394c712bdc811793631c66d76439eb8c9fefd53c8800cb8eda",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 2,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "major7a",
+    "sha256": "915535b8d46d3e4ef8d6f661aab2ce4db4e97bc55f283509aedf05269631a35a",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 12,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 13,
+     "W271": 1
+    }
+   },
+   {
+    "key": "major8",
+    "sha256": "189a0f0d5cf553afba3edb8a72a211b3448703e53e7670c2c100cf67446a8e10",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major8flex",
+    "sha256": "5e8f5952766357301ea4fd4066d261de15cd91b466f04064840d18e06480b353",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "major9",
+    "sha256": "d97a8a346e2bb39428d833f9476823c46777d9015c32fb60afb849789008dd29",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "W230": 1,
+     "W272": 6
+    }
+   },
+   {
+    "key": "majorAADS",
+    "sha256": "5ce09977576f68450efd33d4a36d1f298ac73153dee3137a734298e4a508254c",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 8,
+    "unreachable": 0,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 16
+    }
+   },
+   {
+    "key": "majorAFADS",
+    "sha256": "0cf2710fd3f00407537e9498b0342e493218a7f62832a65615c1ca768bbcc4ef",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 3
+    }
+   },
+   {
+    "key": "majorAMS",
+    "sha256": "a33fefbc3fe5d6eabe0562cf73850de62fd9026f659bfc893ad912abf2c3a4be",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "majorAS",
+    "sha256": "4ae0c5a05db9ba5b3c19842cf9184e3633fe4d396ea59265d21148d48bb59235",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 9,
+     "W277": 1
+    }
+   },
+   {
+    "key": "majorCMS",
+    "sha256": "c90402233db0c12aa15850ac60c62b6d652e97d58a14eecc1dbcd3918ca5e707",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "majorFrench",
+    "sha256": "c149abe23dc51895a094b2f70ff66f68ff3b175e9bd8ca027d334ab6eb37caa0",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "majorGerman",
+    "sha256": "44ccc2280bfbab0306cc1a13fb1e892d60f60e8951c6e9c30b42fe9c7a87d265",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "majorLALS",
+    "sha256": "89d56207e0609971054a8857fa7ca67e4e6597083a6666723c147e356fd50c22",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 11,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 2
+    }
+   },
+   {
+    "key": "majorRES",
+    "sha256": "23f919697ab47d3e250d798bfd932d1966ce0ddb622a1aaf49774105afae48e4",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "I274": 1,
+     "W231": 2
+    }
+   },
+   {
+    "key": "majorSTS",
+    "sha256": "245af594aa518dfe25029ed29440f94d50dab5bb5d1ae69f2d34c72ec6620c52",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 11,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "W272": 11,
+     "I274": 1
+    }
+   },
+   {
+    "key": "majorSpanish",
+    "sha256": "d669dc5adc207de20875261ef949da194d076d236dea70da47adb6bca535f11c",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 12,
+    "diagnostics": {
+     "I274": 2,
+     "W272": 3
+    }
+   },
+   {
+    "key": "majorWGS",
+    "sha256": "cc2106a30a87a93851267783e4b23e071e6ec29442017765d4f1fba5041d599b",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 10
+    }
+   },
+   {
+    "key": "master1CT",
+    "sha256": "00726ba3ae4cfcc3a776c87488073b6a93982334be2e9dbbe7024c3b58134074",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 2,
+    "permissionOnly": 19,
+    "diagnostics": {
+     "I274": 2
+    }
+   },
+   {
+    "key": "master6-9P",
+    "sha256": "5641fa28a4cf8ab58749386e6ef54e7f4f27d1ae5f4d2a721a792bf37eb85cc6",
+    "lines": 3,
+    "approximate": 4,
+    "missing": 24,
+    "renumbered": 0,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 14,
+    "diagnostics": {
+     "W272": 8,
+     "W271": 48
+    }
+   },
+   {
+    "key": "master6-P",
+    "sha256": "0b752ead49c29c3a3679f27bab79d386ae518093b682a9a0d59989ecdaad82ae",
+    "lines": 5,
+    "approximate": 8,
+    "missing": 57,
+    "renumbered": 0,
+    "retired": 14,
+    "unreachable": 8,
+    "permissionOnly": 11,
+    "diagnostics": {
+     "W272": 22,
+     "W271": 87,
+     "W231": 3
+    }
+   },
+   {
+    "key": "masterBAn",
+    "sha256": "937209278fee0a83ac88377d2f04261c535b56660888cb0652bd26a75d98d7ad",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 6,
+     "W271": 2
+    }
+   },
+   {
+    "key": "meng6-14",
+    "sha256": "d326f523b37a6cad5c3c01b4e8f940b9848ec2e2a57bcbcd18d5b9e27832b2d8",
+    "lines": 4,
+    "approximate": 3,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 2,
+     "W271": 1
+    }
+   },
+   {
+    "key": "mfin",
+    "sha256": "a009492970e530af4ebd7f8a57831dc0266e6dce1e03c92cc4fb13de60729292",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 2,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 9,
+    "diagnostics": {
+     "W272": 1,
+     "W271": 2,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor11",
+    "sha256": "86023bfc38854f37fe84fdd396f00a880daa757eba3b3b5d9daa0197cba4c8fc",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor11Int",
+    "sha256": "b81cdd27b8e152fd365164175cf2afcb8b5b1c2e0811d476df483986b08f0535",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor12",
+    "sha256": "c2162f250f5281b26fcf45d48f9db40254806a7a951f05f0147f26b16b7e19b9",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 3,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor14",
+    "sha256": "48b7e84b4c8e03e141c6a354af527dcbd049a28f3031e2dc0498fb39c2a82fe9",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W271": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor15-1old",
+    "sha256": "c1de1f5ded714749346a1ed8376f8868134833a97ad5f6f716c2ca8f0d3502c8",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor15-2old",
+    "sha256": "caf82d40b7dd5efa592b6b8db8af396f425f731e3ff9ff3ce2d7398dd6a2c584",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 2,
+    "retired": 6,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "W272": 11,
+     "W271": 4
+    }
+   },
+   {
+    "key": "minor15-3old",
+    "sha256": "13d7525d122d88b862c7c87428a732b8f0b843f9753295dd97ad2b3b65ec4919",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor15BA",
+    "sha256": "ccc2464fb7137e221b3471ad65d33c7cfa6fb7faa10fb626c203bc83ee80d2f7",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 5,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "minor15F",
+    "sha256": "f4b36fea589bc885500dcb438bd4f4af2b7788e7f3166c8c0d11af519d0d064d",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor15Mgmt",
+    "sha256": "411ff6debc44e31d2237aa8ed8dc78f0eb5ccda985d80f561868bdbe5895e853",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor17",
+    "sha256": "f2e6602a5e096a3d04a72b1d5e5351eb81790ac0fe89734fc4ba1caf3b6aac02",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor18",
+    "sha256": "4712880798804c3037ccda1daa2898d029eac2a17e28f01558e6e4023a9bb5a7",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor1ce",
+    "sha256": "dadfba738280224e6f4e9ef536875859368d3bcaf57e4b8321475003128fae9a",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor1ces",
+    "sha256": "39e2869b6a7a68eeb3463cdc5fcfcbabe39e489867a41d2e98f4642c78777e58",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor1ees",
+    "sha256": "ca52bc44e7b9f3c62f36bb19dee00b6d6b7b85273543cae59fa8e597693615a3",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 3
+    }
+   },
+   {
+    "key": "minor2",
+    "sha256": "54bc135903d135fdcb78c178c8c5507d08912eb7751d521992bb9f6065456580",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor20",
+    "sha256": "88537dddf6868b19ec425aadc2d3c7d13b6c146fb43fb11ec3722935677007b3",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 5
+    }
+   },
+   {
+    "key": "minor21A",
+    "sha256": "d46b5af5fb5cf91e0b1181fd1c44df62c948fcc3e3348c2e49906a47c6281177",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor21H",
+    "sha256": "7cba3d4fa6473ccc066c9773398a33043b77d2b19fcf0ead349aae837e3bfe76",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 2
+    }
+   },
+   {
+    "key": "minor21L",
+    "sha256": "6fea08b84df99d1b1b1da6bd51fbee1384cefde7550c9e5d5118306343a0ca3a",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 19,
+    "diagnostics": {
+     "W272": 2,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor21M-2",
+    "sha256": "897cb181bb175065afff0e5e88dca2297503f6d37f6c5226f17852614740aa6c",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor21W",
+    "sha256": "5bd1d3006d58cd4a5f3b6c2618b3828b404a64fd9ddcfdd97a7626321949dbbc",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 2,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor21m",
+    "sha256": "2a1735d5fcb290f5dc0981afe5d37aa6cdd6c4e399a9fa28a0a87734ffb38a26",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 8,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor21mtech",
+    "sha256": "7e389d54c324e3e99fb7d7f78cd1176ec51c409c227129fb04ae032f0581eae1",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 9,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor22",
+    "sha256": "02340aad0aa544f3c6226b75fba68469bb93af9c89206f2d4048cdf70f8efb64",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor24-1",
+    "sha256": "a75055779a6c6c512a2260e7dad4246ae721d0ba047af3acf97024ccd18e24d9",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W271": 1,
+     "I274": 2
+    }
+   },
+   {
+    "key": "minor24-2",
+    "sha256": "274c4f7d1974c46f1ec9ff0c4e7dd82efa30f1a8f906da423f9afb247a2205b4",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor3",
+    "sha256": "2142844c753d403686ed928d0c46286731ee232c5240c058afc6c02f23b90d50",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor3c",
+    "sha256": "ce680cc4eb161efb34c029e9a9b0be3c9c856b3146c86d90b3bd7a2c84d93cd3",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "minor5",
+    "sha256": "8ca0e7179e84c68fb7c914f2ddcb5f22d2594ef3f0853775c196ee410b9abe5c",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "minor6",
+    "sha256": "70f3a9839aad02a9d46c24e70276f4ae28273a8767b198bb697cfb026e4f471b",
+    "lines": 4,
+    "approximate": 2,
+    "missing": 3,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 2,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W271": 3,
+     "W272": 1
+    }
+   },
+   {
+    "key": "minor7",
+    "sha256": "948bbaaa50d70637c1d3a204eff7c2efe3c82a45a06f7b496a3d4ee8d65588e8",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 7,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 7
+    }
+   },
+   {
+    "key": "minor8",
+    "sha256": "beb5cf665b213301f8cd1880f8d04ba9c470f490249b9a939b85f1d63c3ff999",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minor9",
+    "sha256": "ff0d0d9da8d4c861a4a989deb3508d0026476a07513a73081ad9233a7808b5f6",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 3
+    }
+   },
+   {
+    "key": "minorAADS",
+    "sha256": "9df20204fcc5beeab5d403e1d3c235723ccc47f3862d7ed16431dda01cea7e92",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 4
+    }
+   },
+   {
+    "key": "minorACT",
+    "sha256": "19e433c1a9e3fa485ded505dc87ff9211bbd3d3c7e1bd9827f93776fad03902a",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minorAIS",
+    "sha256": "e1a65181ecdd5e419d61b6c98d466d5d2c4ff032db41bddb593454bea3293642",
+    "lines": 4,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 4
+    }
+   },
+   {
+    "key": "minorAMS",
+    "sha256": "75d364c4d9cccdba61d38160018ec637418f7e02ca66a8e987ecf182dd47d57b",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "minorAfADS",
+    "sha256": "1a60ddde6622111eec4b2e5fa45a7d74c27a1a6fee3b3c5864b2541aed905811",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 6,
+     "W277": 1
+    }
+   },
+   {
+    "key": "minorAmerican",
+    "sha256": "d0e8f53aaf5b19fd5171d8d61fd769fb9a0929a88d00a78dc7c16a2e2df24aca",
+    "lines": 1,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "W272": 6,
+     "W277": 1
+    }
+   },
+   {
+    "key": "minorArchitecture",
+    "sha256": "f11978ad4afad90df16348a667e04ce6972821a5e4b76a2f918fb8d8d980d4c3",
+    "lines": 2,
+    "approximate": 6,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 7,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 7
+    }
+   },
+   {
+    "key": "minorAstro",
+    "sha256": "8c0bb5df2a9d86733a22c7165ee536aed7a58b09e32c2a6db29024c536c441d7",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minorAtChem",
+    "sha256": "b954fae3aa812b53646d5456aeedcc70defde80c4201a7577031897c51700ccb",
+    "lines": 1,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "minorBME",
+    "sha256": "b8314a247f913248c34dedf709bb5cd0e7c0bcfceb7005bb23a63922fc12953f",
+    "lines": 2,
+    "approximate": 2,
+    "missing": 0,
+    "renumbered": 5,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W271": 5,
+     "W272": 4
+    }
+   },
+   {
+    "key": "minorCMS",
+    "sha256": "3017cf9e063a3403759f8996e88dd7f0fe05765016a951a33df35964a37cbf39",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 1
+    }
+   },
+   {
+    "key": "minorChinese",
+    "sha256": "df896dd8b34400830a91f0f22c7a65731c40b43db98efeba7bc456b580cf9911",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 6
+    }
+   },
+   {
+    "key": "minorDesign",
+    "sha256": "b2f878dfc162a51354bc9e5e4a0ab9477288efd2a0a8b4f66561416c027a4fde",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 6,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 6
+    }
+   },
+   {
+    "key": "minorEI",
+    "sha256": "1e4da352ea4c8c82ba050f0dec4bea7c00598b3240ba86aeb27727390738f89c",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 4,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 4,
+     "I274": 1,
+     "W271": 4
+    }
+   },
+   {
+    "key": "minorES",
+    "sha256": "e772ba817e7caf35bb7768a12125c30a0cb45f98234c4e717f8ea4b41e8cbfc4",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 10,
+    "diagnostics": {
+     "W271": 1,
+     "W272": 1
+    }
+   },
+   {
+    "key": "minorEnergy",
+    "sha256": "3e4979b381deeb38b7b90e81ced012fe2e7a4bc868efe1c11c06d80db6548b0b",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 4,
+    "retired": 4,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {
+     "W272": 4,
+     "W271": 4
+    }
+   },
+   {
+    "key": "minorFrench",
+    "sha256": "f1a697bdf5219c319fa5cacab47a2c6660cb7791d54179158b72dc18b18281da",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 8,
+    "diagnostics": {}
+   },
+   {
+    "key": "minorGerman",
+    "sha256": "66d20173bc9379e2164c5fb329a49f5ca8f3bf1dfe06858a95d07ee082fdf351",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "minorHistAAD",
+    "sha256": "616d15089604f82565b78587f27868de5a7df19df709d63a65100b8808da4e71",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "minorIDev",
+    "sha256": "1cc49ef55a4f4b24c010503688da8f4f39fd57cdebc8049eb5d3aa9dadd8536d",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 4,
+    "diagnostics": {}
+   },
+   {
+    "key": "minorJapanese",
+    "sha256": "c63ba28787b830be31d3c87f9c6a3a9b5ec942f6e13a5d7f626292440a84e749",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "minorLALS",
+    "sha256": "2a55567f98b14f2364339e54e391711d7343ca9caecb2fdd94fdbe004097890c",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 6,
+    "diagnostics": {
+     "W272": 2
+    }
+   },
+   {
+    "key": "minorMES",
+    "sha256": "961f57cdef3ef8ef10edbf789d3d942b19d1579ec9e5248d9f8cd56de0b0a047",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1,
+     "W272": 2
+    }
+   },
+   {
+    "key": "minorPSM",
+    "sha256": "fe874e34432608d23a091fa776a3258b4a04095d643d06ab13a086f3137e0b97",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 6,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 8
+    }
+   },
+   {
+    "key": "minorPublicPol",
+    "sha256": "71888807d7144bbd98f65e6517406dcef1fb598963472d8ab6658c4dea33c645",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 1,
+     "W231": 7
+    }
+   },
+   {
+    "key": "minorRussian",
+    "sha256": "cfb26061c3d5a240c820243bc31b19770a0623d05d4e6ed9739470cb2f515f17",
+    "lines": 2,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {}
+   },
+   {
+    "key": "minorSDS",
+    "sha256": "7047344a686c074e70b26b892d4dd32e7509fb4aa3a80e83c40d4b7b1612c080",
+    "lines": 5,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 1,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W271": 1
+    }
+   },
+   {
+    "key": "minorSTS",
+    "sha256": "9abcf712266cad4fc3a41f05841a06c84a10deaaa18f919befdf17201c7bfb8e",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 11,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "W272": 11
+    }
+   },
+   {
+    "key": "minorSpanish",
+    "sha256": "0dce8d3fd062f733846556d5f11a1d837c964512318245c6db59de36b02bbdc2",
+    "lines": 1,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 10,
+    "diagnostics": {
+     "W272": 3
+    }
+   },
+   {
+    "key": "minorWGS",
+    "sha256": "0e4a5cde803cbc490d63446645d2d0b1c3f26ab794071d4823aee505fffdca87",
+    "lines": 3,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 2,
+    "diagnostics": {
+     "W272": 5
+    }
+   },
+   {
+    "key": "neetAAM",
+    "sha256": "55ad1ccf2cc045bc844281b973d1d5323b8002f70f7cc40041d257c19100f6cb",
+    "lines": 5,
+    "approximate": 1,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 3,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "W272": 3,
+     "I274": 1,
+     "W230": 1
+    }
+   },
+   {
+    "key": "neetAM",
+    "sha256": "57d4760aa647abae8e604203b33d3e8b7d46c17b7b6e754bbd4ab758d5aa99c9",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1
+    }
+   },
+   {
+    "key": "neetCES",
+    "sha256": "a543a2e4dfaf8e8467dfcb7b8e5fc7d50c39f9213cc1cebfe228f0fc537a8014",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 1,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "W272": 1,
+     "I274": 2
+    }
+   },
+   {
+    "key": "neetDC",
+    "sha256": "d278e9e7d4c65899496dd856c1faae3f1510eaff52bc9bb18dc40a98fc505148",
+    "lines": 4,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 3,
+    "diagnostics": {
+     "I274": 1
+    }
+   },
+   {
+    "key": "neetLM-CB",
+    "sha256": "68868a6f60852da43de56d20002344acb160f277f01c2eca45cf2acb162b2690",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 2,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 3,
+     "W271": 2
+    }
+   },
+   {
+    "key": "neetLM-IE",
+    "sha256": "2d860764367513e5c54816828947f44af9134a6161c79fb15b9af58cd6f8f99a",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 1,
+    "diagnostics": {
+     "I274": 3
+    }
+   },
+   {
+    "key": "neetLM-MDE",
+    "sha256": "950051579b1bac4b06687d3c9ef3c2186dd44cce0c111e3a7ddd32bfb206005c",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 2,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 3,
+     "W272": 2
+    }
+   },
+   {
+    "key": "neetLM-SB",
+    "sha256": "358f2893022caa8642405d90e4382e4f23d1d286645847f0ae1c942d5418b895",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 3
+    }
+   },
+   {
+    "key": "neetLM-TE",
+    "sha256": "5cbf5edc18b6eba6c1d42168b27bef169cc26475170e0a967d9be2dc87d8bd4f",
+    "lines": 3,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 0,
+    "unreachable": 0,
+    "permissionOnly": 0,
+    "diagnostics": {
+     "I274": 3
+    }
+   },
+   {
+    "key": "prehealth",
+    "sha256": "e3aed75e9fd0c79f9f4af7239d62c9a41dc8d58716a6be28121c103decc8e4d5",
+    "lines": 2,
+    "approximate": 0,
+    "missing": 0,
+    "renumbered": 0,
+    "retired": 5,
+    "unreachable": 0,
+    "permissionOnly": 7,
+    "diagnostics": {
+     "E270": 2
+    }
+   }
+  ]
+ }
+}

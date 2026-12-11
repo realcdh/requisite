@@ -1,0 +1,17 @@
+# Degree requirements, written by hand against the full MIT catalog: an excerpt of MIT's 6-3
+# program (Computer Science and Engineering). The full list, imported from FireRoad, is
+# catalogs/degrees/major6-3.req. The units line is illustrative: 6-3 counts subjects.
+# Run:  node bin/req.js audit examples/degree.req --given 6.100A,6.1903,6.1200,18.06
+use "../catalogs/mit.req"
+
+group CS.MATH = 18.05 or 18.06 or 18.C06 or 6.3700 or 6.3800 or 6.C06
+
+degree 6-3 "Computer Science and Engineering (excerpt)"
+  require "Programming Skills" (6.100A or 6.100L) and (6.1903 or 6.1904)
+  require "Discrete Math" 6.1200
+  require "Math" CS.MATH
+  require "Foundation" 6.1010 and 6.1210 and 6.1910
+  require "Communication-Intensive" 2 of (6.1800, 6.1850, 6.2040, 6.2050, 6.4590, 6.8301)
+  require "Electives" units 36 from (6.1020, 6.1040, 6.1060, 6.1100, 6.1220, 6.1400, 6.3720, 6.3900)
+
+ask audit 6-3 given 6.100A, 6.1903, 6.1200, 18.06, 6.1010, 6.1210, 6.1800, 6.3900

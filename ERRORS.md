@@ -7,7 +7,7 @@ Two adjustments apply everywhere:
 * **E203** is an error when the stale number blocks the requirement and a warning when another alternative still works.
 
 `req check` prints errors and warnings; add `--info` for notes, `--json` for machine-readable output.
-Examples marked *MIT* or *GT* are real lines from `catalogs/mit.req` / `catalogs/gt.req` (generated from public data, see README). Where neither catalog contains an instance, the example is a minimal program and says so. Every code also has a golden test in `tests/diagnostics.test.js`.
+Examples marked *MIT* or *GT* are real lines from `catalogs/mit.req` / `catalogs/gt.req` (generated from public data, see README); *MIT degree* examples are real lines from `catalogs/degrees/*.req` (MIT FireRoad requirements lists, fetched 2026-12-12) or from the run over all 162 FireRoad lists in `results/degrees.json`. Where neither catalog contains an instance, the example is a minimal program and says so. Every code also has a golden test in `tests/diagnostics.test.js`.
 
 | Code | Meaning |
 |---|---|
@@ -30,6 +30,14 @@ Examples marked *MIT* or *GT* are real lines from `catalogs/mit.req` / `catalogs
 | E250 | unknown course in a plan or ask |
 | E260 | plan cannot be completed (`req plan`) |
 | W261 | plan misses its deadline (`req plan`) |
+| E270 | unknown course in a degree requirement (blocking) |
+| W271 | dead option in a degree requirement |
+| W272 | degree requires a retired or never-offered course |
+| E273 | degree requirement cannot be met from an empty history |
+| I274 | degree requirement needs permission or a prose condition |
+| E275 | `N of` asks for more options than it lists |
+| E276 | `units N from` cannot reach N units |
+| W277 | one course counts for several options of an `N of` |
 
 ---
 
@@ -122,3 +130,44 @@ A `plan` or `ask` names a course that is not in the catalog. Renumbered courses 
 
 ## E260 plan cannot be completed / W261 plan misses its deadline
 Reported by `req plan` (and the Plan tab): a wanted course is unknown, unreachable, never offered, offered only in terms the plan does not use, or not schedulable within 16 terms (E260); or the schedule finishes after `by <term> <year>` (W261). `req plan` exits with status 1.
+
+## E270 unknown course in a degree requirement (blocking)
+A `require` line names a course that is not declared, and the line cannot be met without it (checked like E201: every declared course held, the unknown one not; prose `note` conditions count as met, since a person judges them). A renumbered course gets the "did you mean … (was …)" fix.
+*MIT degree:* none of the 83 subject numbers missing from the catalog blocks a line on its own (they are all dead options, W271). The 8 instances in the 162 FireRoad lists are attribute names the catalog has no group for: list `girs` (`GIR:LAB`, `HASS-A`, `HASS-S`, `HASS-H`, `CI-H`, `CI-HW`) and list `prehealth` (`CI-H`, `CI-HW`). The generated catalog only builds the `GIR.*` groups that some prerequisite uses and has no HASS/CI attributes, so this is a gap in the catalog, not in FireRoad.
+*Minimal:* `require "Core" 6.100A and 6.9998`.
+**Fix:** correct the number, or declare the course or group.
+
+## W271 dead option in a degree requirement
+An unknown course in a line that can still be met by its other options. Students are not blocked, but the list advertises a subject that does not exist.
+*MIT degree:* `catalogs/degrees/major6-3.req`, `require "Electives"` lists `6.5890`, `6.5490`, `5.5430`, `6.4580` and `6.7370`, and `"Independent Inquiry"` lists `6.C01.6.S052` (two numbers run together in FireRoad's data). None is in the catalog, and FireRoad's own course lookup answered 404 for all six on 2026-12-12 (`results/degrees.json`, `fireroadLookup`). 6-4 shares four of them.
+**Fix:** delete the option or replace it with the current number.
+
+## W272 degree requires a retired or never-offered course
+A line lists a course marked `retired` (FireRoad `is_historical`) or `offered none`. Usually an alternative still works; the warning keeps the list honest.
+*MIT degree:* 6-3 `"Communication-Intensive"` lists 6.9030, last offered spring 2026; 6-3 and 6-4 list 6.7201, last offered spring 2024.
+**Fix:** drop the option or point at its successor.
+
+## E273 degree requirement cannot be met from an empty history
+The line would hold if every catalog course were taken, but not with the courses that are reachable (E221 fixpoint, even with permission). The message lists the unreachable courses the line names.
+*No instance in the 162 MIT lists* (every line that names an E221 course, such as 6.C01, has another way to be met). Minimal: `require "Stuck" 6.1220` where 6.1220 needs an unknown course.
+**Fix:** fix the unreachable course (see its E221), or add an alternative.
+
+## I274 degree requirement needs permission or a prose condition
+The line can only be met if instructor permission, a prose condition (`note "…"`) or credit is granted, because every way to meet it goes through such a course or condition (I222 fixpoint). A note, not a defect.
+*MIT degree:* FireRoad list `major10`, `"Advanced Subjects"`: one of 10.492A, 10.492B, 10.493, 10.494A, 10.494B is required, and each `needs … and permission`. 109 lines in the 162 lists, most of them because the line contains a prose item ("One subject of at least 6 units in Chemical Engineering").
+**Fix:** none needed; the planner and the audit treat such a line as needing a person.
+
+## E275 `N of` asks for more options than it lists
+`3 of (A, B)` can never hold. Applies to `N of` anywhere (`needs`, groups, degree lines).
+*No instance in the MIT lists after import.* A first version of the FireRoad importer produced 4 of these, where FireRoad counts prose items ("Anthropology subjects", at most 8) as several subjects; the importer now drops such counts and records the line as approximate. Minimal: `require "Too many" 3 of (18.01, 6.100A)`.
+**Fix:** lower N or add options.
+
+## E276 `units N from` cannot reach N units
+Even taking every option, the distinct courses the options mention have fewer than N units in total (a course without `units` counts 0). Not checked when an option mentions no course (prose has unknown units).
+*No instance in the MIT lists after import;* the first importer version produced 4 (e.g. FireRoad `major21WSci`: "60 units" over three prose items), fixed as for E275. Minimal: `units 48 from (18.01, 6.100A)` with 12 + 6 units.
+**Fix:** lower N, add options, or add the missing `units` clauses.
+
+## W277 one course counts for several options of an `N of`
+A course is mentioned by two or more different options of the same `N of`, so one subject can fill two slots. Requisite counts options, not distinct subjects; if the program means "N different subjects", the result can be too generous.
+*MIT degree:* 6-4 `"Centers"` reads "5 subjects from at least 5 categories", and 6.4110, 6.4400 and 6.7201 each appear in two of the five categories. Also 6-3, track "Devices, Circuits, and Systems": `2 of ((6.2040 or 6.2080 or 6.2090), (6.2040 or …))`. 13 instances in the 162 lists.
+**Fix:** make the options disjoint, or accept the double count knowingly.

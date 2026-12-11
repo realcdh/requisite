@@ -3,6 +3,8 @@
 // attached to the nearest declaration or clause (leading, or trailing on the same line).
 // Invariants (tested): parse(print(ast)) equals ast modulo spans; print is idempotent.
 
+import { isCompound } from './model.js';
+
 export function quote(s) {
   return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 }
@@ -17,8 +19,40 @@ export function printExpr(e) {
     case 'and': return e.items.map((c) => (c.kind === 'and' || c.kind === 'or') ? `(${printExpr(c)})` : printExpr(c)).join(' and ');
     // mixed and/or is always parenthesised: canonical form never relies on precedence
     case 'or': return e.items.map((c) => (c.kind === 'or' || c.kind === 'and') ? `(${printExpr(c)})` : printExpr(c)).join(' or ');
+    // option lists are self-delimiting; compound options are parenthesised for readability
+    case 'nof': return `${e.n} of (${e.items.map(option).join(', ')})`;
+    case 'units': return `units ${e.n} from (${e.items.map(option).join(', ')})`;
     default: throw new Error(`printExpr: unknown node kind ${e.kind}`);
   }
+}
+
+function option(c) { return (c.kind === 'and' || c.kind === 'or') ? `(${printExpr(c)})` : printExpr(c); }
+
+/**
+ * printExpr, wrapped to `width` columns for long degree lines: breaks only between the operands
+ * of and/or and between options, continuation lines indented to `ind`. Strings are never split,
+ * so the output always parses back to the same expression.
+ */
+export function printWrapped(e, col, ind, width = 100) {
+  const flat = printExpr(e);
+  if (col + flat.length <= width || !isCompound(e)) return flat;
+  const paren = (c) => c.kind === 'and' || c.kind === 'or';
+  let head = '', sep = ` ${e.kind}`, tail = '';
+  if (e.kind === 'nof') { head = `${e.n} of (`; sep = ','; tail = ')'; }
+  if (e.kind === 'units') { head = `units ${e.n} from (`; sep = ','; tail = ')'; }
+  let out = head, cur = col + head.length;
+  const after = (text, from) => (text.includes('\n') ? text.length - text.lastIndexOf('\n') - 1 : from + text.length);
+  e.items.forEach((c, i) => {
+    const end = i === e.items.length - 1 ? tail : sep;
+    const lead = i === 0 ? '' : ' ';
+    const flatPiece = (paren(c) ? `(${printExpr(c)})` : printExpr(c)) + end;
+    if (cur + lead.length + flatPiece.length <= width) { out += lead + flatPiece; cur += lead.length + flatPiece.length; return; }
+    if (i > 0 || head) { out += '\n' + ' '.repeat(ind); cur = ind; }
+    const body = paren(c) ? `(${printWrapped(c, cur + 1, ind + 2, width)})` : printWrapped(c, cur, ind + 2, width);
+    out += body + end;
+    cur = after(body + end, cur);
+  });
+  return out;
 }
 
 const item = (it) => it.grade ? `${it.code} grade ${it.grade}` : it.code;
@@ -66,7 +100,7 @@ export function print(ast) {
   const leadingLines = (indent, list) => { for (const t of list) out.push(' '.repeat(indent) + t); };
 
   for (const d of ast.decls) {
-    const blank = prevKind !== null && (d.kind === 'course' || d.kind === 'plan' || d.kind !== prevKind);
+    const blank = prevKind !== null && (d.kind === 'course' || d.kind === 'plan' || d.kind === 'degree' || d.kind !== prevKind);
     if (blank) out.push('');
     prevKind = d.kind;
     leadingLines(0, cm.leading(d, ''));
@@ -91,6 +125,16 @@ export function print(ast) {
         if (d.was.length) clause('was', `was ${d.was.map((w) => w.code).join(', ')}`);
         if (d.retired) clause('retired', `retired ${when(d.retired)}`);
         // comments attached to clauses we did not print (should not happen) are kept
+        break;
+      }
+      case 'degree': {
+        line(0, `degree ${d.code}${d.title != null ? ' ' + quote(d.title) : ''}`, tr());
+        d.lines.forEach((l, i) => {
+          const name = `require#${i}`;
+          const head = `require ${l.title != null ? quote(l.title) + ' ' : ''}`;
+          leadingLines(2, ld(name));
+          line(2, head + printWrapped(l.expr, 2 + head.length, 6), tr(name));
+        });
         break;
       }
       case 'plan': {

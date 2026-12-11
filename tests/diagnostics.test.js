@@ -26,6 +26,14 @@ const GOLDEN = {
   W240: 'course 6.1 "a"\n  offered none\ncourse 6.2 "b"\n  needs 6.1',
   W241: 'course 6.1 "a"\n  retired spring 2019\ncourse 6.2 "b"\n  needs 6.1',
   E250: 'course 6.1 "a"\nplan "p"\n  want 6.9',
+  E270: 'course 6.1 "a"\ndegree D-1\n  require 6.1 and 6.9',
+  W271: 'course 6.1 "a"\ndegree D-1\n  require 1 of (6.1, 6.9)',
+  W272: 'course 6.1 "a"\n  retired spring 2024\ndegree D-1\n  require 6.1',
+  E273: 'course 6.1 "a"\n  needs 6.0\ndegree D-1\n  require 6.1',
+  I274: 'course 6.1 "a"\n  needs permission\ndegree D-1\n  require 6.1',
+  E275: 'course 6.1 "a"\ncourse 6.2 "b"\ndegree D-1\n  require 3 of (6.1, 6.2)',
+  E276: 'course 6.1 "a"\n  units 12\ncourse 6.2 "b"\n  units 6\ndegree D-1\n  require units 24 from (6.1, 6.2)',
+  W277: 'course 6.1 "a"\ncourse 6.2 "b"\ncourse 6.3 "c"\ndegree D-1\n  require 2 of ((6.1 or 6.2), (6.1 or 6.3))',
 };
 
 test('every documented code has a golden test', () => {

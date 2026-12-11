@@ -1,8 +1,12 @@
 // Requisite -> JavaScript compiler.
 // Emits a standalone, dependency-free ES module that exports
 //   canTake(code, taken, concurrent?, permitted?) -> boolean
+//   audit(degreeCode, taken) -> {degree, title, met, linesMet, lines: [{title, met, have, need, unit}]} | null
 // with exactly the interpreter's semantics (src/interp.js). Every requirement becomes a
-// straight-line boolean expression over `taken.has(...)`; groups become shared functions.
+// straight-line boolean expression over `taken.has(...)`; groups become shared functions;
+// `N of` becomes a sum of 0/1 terms, `units N from` a call to a small helper over a units table.
+
+import { mentions } from './interp.js';
 
 const J = JSON.stringify;
 const GRADED = new Set(['A', 'B', 'C', 'D']);
@@ -11,6 +15,16 @@ export function compileJS(m, opts = {}) {
   const groupIds = new Map();
   [...m.groups.keys()].forEach((g, i) => groupIds.set(g, i));
   const usedGroups = new Set(); // `${id}` or `${id}c`
+  const unitCodes = new Set(); // courses whose units a `units N from` needs
+  const countSum = (e, co) => '(' + e.items.map((c) => `(${gen(c, co)} ? 1 : 0)`).join(' + ') + ')';
+  const unitsCall = (e, co) => {
+    const xs = e.items.map((c) => {
+      const cs = mentions(m, c);
+      for (const x of cs) unitCodes.add(x);
+      return `[${gen(c, co)}, ${J(cs)}]`;
+    });
+    return `uu(t, k, ${co}, [${xs.join(', ')}])`;
+  };
 
   // gen(e, co): JS source for expression e. Variables: t = taken, k = concurrent, p = permitted.
   function gen(e, co) {
@@ -28,6 +42,8 @@ export function compileJS(m, opts = {}) {
       }
       case 'credit': return e.grade && GRADED.has(e.grade) ? `hg(t, ${J(e.name)}, ${J(e.grade)})` : `t.has(${J(e.name)})`;
       case 'permission': case 'note': return 'p';
+      case 'nof': return `(${countSum(e, co)} >= ${e.n})`;
+      case 'units': return `(${unitsCall(e, co)} >= ${e.n})`;
       default: throw new Error(`compileJS: unknown node ${e.kind}`);
     }
   }
@@ -48,6 +64,19 @@ export function compileJS(m, opts = {}) {
     if (c.needs) parts.push(gen(c.needs, false));
     if (c.with) parts.push(gen(c.with, true));
     entries.push(`  [${J(code)}, (t, k, p) => ${parts.join(' && ')}],`);
+  }
+  // degrees: one function per requirement line returning [met, have]
+  const degreeEntries = [];
+  for (const d of m.degrees ? m.degrees.values() : []) {
+    const ls = d.lines.map((l) => {
+      const e = l.expr;
+      let body, need = null, unit = null;
+      if (e.kind === 'nof') { body = `{ const c = ${countSum(e, false)}; return [c >= ${e.n}, c]; }`; need = e.n; unit = 'subjects'; }
+      else if (e.kind === 'units') { body = `{ const u = ${unitsCall(e, false)}; return [u >= ${e.n}, u]; }`; need = e.n; unit = 'units'; }
+      else body = `[${gen(e, false)}, null]`;
+      return `    [${J(l.title)}, (t, k, p) => ${body}, ${J(need)}, ${J(unit)}],`;
+    });
+    degreeEntries.push(`  [${J(d.code)}, { title: ${J(d.title)}, lines: [\n${ls.join('\n')}\n  ] }],`);
   }
   // groups (generated after courses so we know which variants are used; may reference each other)
   const groupFns = [];
@@ -78,6 +107,14 @@ export function compileJS(m, opts = {}) {
   lines.push('  const r = RANK[g];');
   lines.push('  return r === undefined || r >= RANK[m];');
   lines.push('}');
+  lines.push(`const UNITS = new Map(${J([...unitCodes].filter((c) => m.courses.has(c) && m.courses.get(c).units).map((c) => [c, m.courses.get(c).units]))});`);
+  lines.push('function uu(t, k, co, xs) {');
+  lines.push('  const s = new Set();');
+  lines.push('  for (const [ok, cs] of xs) if (ok) for (const c of cs) if (t.has(c) || (co && k.has(c))) s.add(c);');
+  lines.push('  let u = 0;');
+  lines.push('  for (const c of s) u += UNITS.get(c) || 0;');
+  lines.push('  return u;');
+  lines.push('}');
   lines.push('');
   lines.push(...groupFns);
   lines.push('');
@@ -92,6 +129,16 @@ export function compileJS(m, opts = {}) {
   lines.push('  const f = REQUIREMENTS.get(code);');
   lines.push('  if (f) return f(taken, concurrent, permitted);');
   lines.push('  return FREE.has(code);');
+  lines.push('}');
+  lines.push('const DEGREES = new Map([');
+  lines.push(...degreeEntries);
+  lines.push(']);');
+  lines.push('export const degrees = [...DEGREES.keys()];');
+  lines.push('export function audit(code, taken) {');
+  lines.push('  const d = DEGREES.get(code);');
+  lines.push('  if (!d) return null;');
+  lines.push('  const lines = d.lines.map(([title, f, need, unit]) => { const [met, have] = f(taken, EMPTY, false); return { title, met, have, need, unit }; });');
+  lines.push('  return { degree: code, title: d.title, met: lines.every((l) => l.met), linesMet: lines.filter((l) => l.met).length, lines };');
   lines.push('}');
   lines.push('export default canTake;');
   return lines.join('\n') + '\n';

@@ -6,9 +6,11 @@ group MATH.CALC = 18.01 or 18.01        # W231 duplicate operand
 
 course 18.01 "Calculus"
   offered fall spring
+  units 12
 
 course 6.100A "Programming in Python"
   was 6.0001
+  units 6
 
 course 6.1200 "Mathematics for CS"
   needs 6.0001 and MATH.CALC            # E203 renumbered (6.0001 is now 6.100A)
@@ -44,6 +46,16 @@ course 6.6000 "Old seminar"
   retired spring 2019
 course 6.6010 "Still on the books"
   needs 6.6000                          # W241 requires a retired course
+
+degree DEMO-1 "Degree lines"
+  require "Core" 6.100A and 6.9998                        # E270 unknown course blocks the line
+  require "Pick" 1 of (18.01, 6.9997)                     # W271 dead option
+  require "Old" 6.6000 or 6.5000                          # W272 retired / never offered
+  require "Gated" 6.4000                                  # I274 only with permission (--info)
+  require "Stuck" 6.1220                                  # E273 6.1220 is unreachable
+  require "Too many" 3 of (18.01, 6.100A)                 # E275 3 of only 2 options
+  require "Too few units" units 48 from (18.01, 6.100A)   # E276 at most 18 units
+  require "Overlap" 2 of (MATH.CALC, 18.01)               # W277 18.01 counts twice
 
 course 6.7000 "Typos"
   needs 6.100A and and 18.01            # E110 syntax error (parser recovers)

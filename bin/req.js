@@ -3,11 +3,14 @@
 //   req check <file> [--all] [--info] [--json] [--max N]
 //   req fmt <file...> [--write | --check]
 //   req plan <file> [--name NAME] [--json]
-//   req ask <file> ["can CODE given A, B" | "unlock CODE given ..." | "path CODE given ..."]
+//   req ask <file> ["can CODE given A, B" | "unlock CODE given ..." | "path CODE given ..." | "audit DEGREE given ..."]
+//   req audit <file> [--degree CODE] [--given A,B,...] [--json]
 //   req compile <file> --target js|json|dot [--focus CODE] [-o OUT]
 //   req import mit <courses_all.json> [-o catalogs/mit.req]
 //   req import gt <dir-with-term-json> [-o catalogs/gt.req] [--terms 202502,...]
-// Exit codes: 0 success; 1 errors found (diagnostics, unsolvable plan, `ask can` answered no);
+//   req import fireroad-reqs <list.json> [-o catalogs/degrees/<key>.req] [--fetched DATE]
+// Exit codes: 0 success; 1 errors found (diagnostics, unsolvable plan, `ask can` answered no,
+//             degree not complete);
 //             2 usage or I/O error.
 
 import fs from 'node:fs';
@@ -15,8 +18,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   analyze, formatDiagnostic, print, parse, solvePlan, runAsk, compileJS, toJSON, toDOT,
-  planMarkdown, formatAnswer, VERSION,
+  planMarkdown, formatAnswer, auditReport, audit, VERSION,
 } from '../src/index.js';
+import crypto from 'node:crypto';
+import { importFireRoadReqs } from '../importers/fireroad_reqs.js';
 import { importMIT } from '../importers/mit.js';
 import { importGT } from '../importers/gt.js';
 
@@ -27,9 +32,11 @@ usage:
   req fmt <file...> [--write | --check]
   req plan <file> [--name NAME] [--json]
   req ask <file> ["can CODE given A, B"]
+  req audit <file> [--degree CODE] [--given A,B,...] [--json]
   req compile <file> --target js|json|dot [--focus CODE] [-o OUT]
   req import mit <courses_all.json> [-o catalogs/mit.req]
-  req import gt <dir> [-o catalogs/gt.req] [--terms 202502,202508,...]`;
+  req import gt <dir> [-o catalogs/gt.req] [--terms 202502,202508,...]
+  req import fireroad-reqs <list.json> [-o catalogs/degrees/<key>.req] [--fetched YYYY-MM-DD]`;
 
 function parseArgs(argv) {
   const pos = [], flags = {};
@@ -39,7 +46,7 @@ function parseArgs(argv) {
     else if (a.startsWith('--')) {
       const [k, v] = a.slice(2).split('=');
       if (v !== undefined) flags[k] = v;
-      else if (['target', 'name', 'max', 'focus', 'terms', 'depth'].includes(k)) flags[k] = argv[++i];
+      else if (['target', 'name', 'max', 'focus', 'terms', 'depth', 'degree', 'given', 'fetched'].includes(k)) flags[k] = argv[++i];
       else flags[k] = true;
     } else pos.push(a);
   }
@@ -142,6 +149,26 @@ const commands = {
     process.exitCode = no ? 1 : 0;
   },
 
+  audit({ pos, flags }) {
+    if (!pos.length) die(USAGE);
+    const r = loadFile(pos[0]);
+    const errs = r.diagnostics.filter((d) => d.code.startsWith('E1'));
+    if (errs.length) { errs.slice(0, 20).forEach((d) => process.stderr.write(formatDiagnostic(d, r.sourceOf) + '\n')); die('req audit: syntax errors', 1); }
+    const codes = flags.degree ? [flags.degree] : [...r.model.degrees.keys()];
+    if (!codes.length) die(`req audit: no degree in ${pos[0]}`);
+    const given = flags.given && flags.given !== true ? String(flags.given).split(',').map((x) => x.trim()).filter(Boolean) : [];
+    const taken = new Map(given.map((g) => { const [code, grade] = g.split(/\s+grade\s+|:/); return [code, grade || null]; }));
+    for (const g of taken.keys()) if (!r.model.courses.has(g)) process.stderr.write(`req audit: warning: ${g} is not in the catalog\n`);
+    let incomplete = 0;
+    for (const code of codes) {
+      const res = audit(r.model, code, taken);
+      if (!res) die(`req audit: degree ${code} is not declared in ${pos[0]} (declared: ${[...r.model.degrees.keys()].join(', ') || 'none'})`);
+      if (!res.met) incomplete++;
+      process.stdout.write(flags.json ? JSON.stringify(res, null, 1) + '\n' : auditReport(res, given) + '\n');
+    }
+    process.exitCode = incomplete ? 1 : 0;
+  },
+
   async compile({ pos, flags }) {
     if (!pos.length || !flags.target) die(USAGE);
     const r = loadFile(pos[0], { all: true });
@@ -166,7 +193,19 @@ const commands = {
       const terms = flags.terms ? String(flags.terms).split(',') : fs.readdirSync(src).filter((f) => /^\d{6}\.json$/.test(f)).map((f) => f.slice(0, 6)).sort();
       const loaded = terms.map((t) => ({ term: t, courses: JSON.parse(readText(path.join(src, `${t}.json`))).courses }));
       res = importGT(loaded); outFile = flags.o || 'catalogs/gt.req';
-    } else die(`req import: unknown source ${kind} (mit or gt)`);
+    } else if (kind === 'fireroad-reqs') {
+      const buf = fs.readFileSync(src);
+      let data; try { data = JSON.parse(buf); } catch (e) { die(`req import: ${src} is not JSON (${e.message})`); }
+      const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+      const imp = importFireRoadReqs(data, { fetched: flags.fetched, sha256 });
+      outFile = flags.o || `catalogs/degrees/${imp.key}.req`;
+      const use = path.relative(path.dirname(outFile), 'catalogs/mit.req').split(path.sep).join('/');
+      const text = imp.header.join('\n') + '\n' + print({ decls: [{ kind: 'use', path: use }, imp.decl], comments: [] }); // canonical: passes fmt --check
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      fs.writeFileSync(outFile, text);
+      process.stdout.write(`${outFile}: degree ${imp.code}, ${imp.stats.lines} lines, ${imp.stats.subjectLeaves} subject leaves, ${imp.stats.proseLeaves} prose leaves, ${imp.approximations.length} approximate translations\n`);
+      return;
+    } else die(`req import: unknown source ${kind} (mit, gt or fireroad-reqs)`);
     const text = res.header.join('\n') + '\n\n' + print({ decls: res.decls, comments: [] });
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, text);
