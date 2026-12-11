@@ -6,7 +6,7 @@ Catalogs today are prose ("Prereq: 6.041 or 18.600; Coreq: 1.C01, 2.C01, …"). 
 
 * MIT's live catalog asks students of **20.490** for **6.041** — a number that no longer exists (it became 6.3700 in 2022).
 * **21G.451 "German I"** lists **21G.451** as its own prerequisite.
-* **6.C01** must be taken *together with* 1.C01 (or one of six sibling modules), but every one of those modules needs 6.C01 *first*. Without instructor permission, nobody can take any of them (23 subjects).
+* **6.C01** must be taken *together with* 1.C01 (or one of six sibling modules), but every one of those modules needs 6.C01 *first*. Without instructor permission, nobody can take any of them; with the similar 6.C51 family that is 23 subjects.
 
 All three were found by `req check` on the full MIT catalog generated from public data, and all three were still present in MIT's official Subject Listing when we checked (`results/official_check.json`).
 
