@@ -48,13 +48,13 @@ ask path 6.1210 given 18.01
 
 ```
 $ node bin/req.js check examples/tour.req
-examples/tour.req:62:23: warning E203: 6.041 no longer exists: renumbered — did you mean 6.3700 (was 6.041)? (another alternative still works)
+examples/tour.req:64:23: warning E203: 6.041 no longer exists: renumbered — did you mean 6.3700 (was 6.041)? (another alternative still works)
    |
-62 |   needs GIR.BIOL and (6.041 or 18.600)
+64 |   needs GIR.BIOL and (6.041 or 18.600)
    |                       ^^^^^
   fix: Replace 6.041 with 6.3700
 ...
-examples/tour.req:81:8: error E211: requisite cycle: 1.C01 needs 6.C01; 6.C01 with 1.C01 (a prerequisite and a corequisite point at each other)
+examples/tour.req:83:8: error E211: requisite cycle: 1.C01 needs 6.C01; 6.C01 with 1.C01 (a prerequisite and a corequisite point at each other)
   hint: if these are meant to be taken together, make 6.C01 a corequisite of 1.C01 (with 6.C01)
 
 $ node bin/req.js ask examples/tour.req
@@ -221,7 +221,7 @@ Shortcuts: Ctrl/⌘+Enter check · F8 next problem · Shift+Alt+F format · Tab 
 * The planner is greedy: it finds a valid schedule, not the shortest one, and it ignores time-slot clashes, credit-hour minimums and degree audits.
 * `note "…"` conditions ("junior standing", "based on previous coursework") are opaque; the checker counts them as needing a human.
 * Grade semantics are letter-order only (A > B > C > D); +/− and institution-specific scales are not modelled.
-* The two importers cover MIT FireRoad and gt-scheduler. Other catalogs need a new importer (about 150 lines each).
+* The two importers cover MIT FireRoad and gt-scheduler. Other catalogs need a new importer (the two here are 106 and 167 lines).
 * Catalog data changes daily; the numbers above are for the snapshot whose hashes are in `results/coverage.json`.
 * No LSP server yet; the playground is the editor integration.
 
