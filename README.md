@@ -10,7 +10,7 @@ Catalogs today are prose ("Prereq: 6.041 or 18.600; Coreq: 1.C01, 2.C01, …"). 
 
 All three were found by `req check` on the full MIT catalog generated from public data, and all three were still present in MIT's official Subject Listing when we checked (`results/official_check.json`).
 
-The same checker runs on degree requirements. MIT's 6-3 and 6-4 elective lists in FireRoad (fetched 2026-12-12) name 6.5890, 6.5490, 6.4580 and 6.7370, and 6-3 also 5.5430 and "6.C01.6.S052"; none of them is a subject in the catalog, and FireRoad's own course lookup answers 404 for all six (`results/degrees.json`).
+The same checker runs on degree requirements. MIT's 6-3 and 6-4 elective lists in FireRoad (fetched 2026-12-12) name 6.5890, 6.5490, 6.4580 and 6.7370, and 6-3 also 5.5430 and, in its Independent Inquiry line, "6.C01.6.S052"; none of them is a subject in the catalog, and FireRoad's own course lookup answers 404 for all six (`results/degrees.json`).
 
 Playground: **https://realcdh.github.io/requisite/** (static page in `docs/`, runs the same compiler in the browser).
 
