@@ -4,7 +4,7 @@
 
 Catalogs today are prose ("Prereq: 6.041 or 18.600; Coreq: 1.C01, 2.C01, …"). Nobody can type-check prose. Requisite turns it into a program, and the program shows what the prose hides:
 
-* MIT's live catalog asks students of **20.490** for **6.041** — a number that no longer exists (it became 6.3700 in 2022).
+* MIT's live catalog asks students of **20.490** for **6.041** — a number that no longer exists (it became 6.3700 in fall 2022; [MIT EECS subject numbering](https://www.eecs.mit.edu/academics/subject-numbering/)).
 * **21G.451 "German I"** lists **21G.451** as its own prerequisite.
 * **6.C01** must be taken *together with* 1.C01 (or one of six sibling modules), but every one of those modules needs 6.C01 *first*. Without instructor permission, nobody can take any of them; with the similar 6.C51 family that is 23 subjects.
 
@@ -266,7 +266,7 @@ Lists fetched 2026-12-12; catalog `catalogs/mit.req` as committed (7,249 courses
 | not in the catalog | 5 numbers + 1 malformed (`6.C01.6.S052`) | 4 | 0 | 83 numbers, 7 attribute names (CI-H, HASS-A, GIR.LAB …), 1 malformed |
 | renumbered (old number used) | 0 | 0 | 0 | 23 (e.g. 6.036 → 6.3900) |
 | retired (FireRoad `is_historical`) | 3 (6.4100, 6.7201, 6.9030) | 3 | 2 | 169 |
-| unreachable (E221) | 4 (6.C01 family) | 5 (+ 6.3930) | 2 (1.C01, 6.C01) | 19 |
+| unreachable (E221) | 4 (6.C01 and 6.C51 families) | 5 (+ 6.3930) | 2 (1.C01, 6.C01) | 19 |
 | permission only (I222) | 7 | 8 | 4 | 244 |
 | lines that cannot be met (E270 / E273) | 0 / 0 | 0 / 0 | 0 / 0 | 8 / 0 (all 8: attribute names) |
 | lines met only with permission or prose (I274) | 0 | 0 | 0 | 109 |
