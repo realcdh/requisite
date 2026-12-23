@@ -4,9 +4,9 @@
 //   audit(degreeCode, taken) -> {degree, title, met, linesMet, lines: [{title, met, have, need, unit}]} | null
 // with exactly the interpreter's semantics (src/interp.js). Every requirement becomes a
 // straight-line boolean expression over `taken.has(...)`; groups become shared functions;
-// `N of` becomes a sum of 0/1 terms, `units N from` a call to a small helper over a units table.
+// `N of` becomes a sum of 0/1 terms, `N distinct of` a call to a small matching helper, `units N from` a call to a small helper over a units table.
 
-import { mentions } from './interp.js';
+import { mentions, creditDistinct, slots } from './interp.js';
 
 const J = JSON.stringify;
 const GRADED = new Set(['A', 'B', 'C', 'D']);
@@ -16,13 +16,27 @@ export function compileJS(m, opts = {}) {
   [...m.groups.keys()].forEach((g, i) => groupIds.set(g, i));
   const usedGroups = new Set(); // `${id}` or `${id}c`
   const unitCodes = new Set(); // courses whose units a `units N from` needs
-  const countSum = (e, co) => '(' + e.items.map((c) => `(${gen(c, co)} ? 1 : 0)`).join(' + ') + ')';
+  let usesDistinct = false, usesUnits = false;
+  const countSum = (e, co) => (e.distinct ? distinctCall(e, co) : '(' + e.items.map((c) => `(${gen(c, co)} ? 1 : 0)`).join(' + ') + ')');
+  const distinctCall = (e, co) => {
+    usesDistinct = true;
+    return `creditDistinct([${e.items.map((c) => `[${sup(c, co)}, ${slots(c)}]`).join(', ')}])`;
+  };
+  // sup(e, co): JS source for the courses that make e hold, or null (interp.js `support`)
+  function sup(e, co) {
+    if ((e.kind === 'ref' || e.kind === 'co') && m.groups.has(e.name)) {
+      return m.badGroups.has(e.name) ? 'null' : sup(m.groups.get(e.name).expr, co || e.kind === 'co');
+    }
+    if (e.items) return `(${gen(e, co)} ? [${e.items.map((c) => `...(${sup(c, co)} || [])`).join(', ')}] : null)`;
+    return `(${gen(e, co)} ? [${e.name ? J(e.name) : '{}'}] : null)`;
+  }
   const unitsCall = (e, co) => {
     const xs = e.items.map((c) => {
       const cs = mentions(m, c);
       for (const x of cs) unitCodes.add(x);
       return `[${gen(c, co)}, ${J(cs)}]`;
     });
+    usesUnits = true;
     return `uu(t, k, ${co}, [${xs.join(', ')}])`;
   };
 
@@ -107,8 +121,9 @@ export function compileJS(m, opts = {}) {
   lines.push('  const r = RANK[g];');
   lines.push('  return r === undefined || r >= RANK[m];');
   lines.push('}');
-  if (unitCodes.size) lines.push(`const UNITS = new Map(${J([...unitCodes].filter((c) => m.courses.has(c) && m.courses.get(c).units).map((c) => [c, m.courses.get(c).units]))});`);
-  if (unitCodes.size) lines.push(
+  if (usesUnits) lines.push(`const UNITS = new Map(${J([...unitCodes].filter((c) => m.courses.has(c) && m.courses.get(c).units).map((c) => [c, m.courses.get(c).units]))});`);
+  if (usesDistinct) lines.push(creditDistinct.toString().replace(/^export /, ''));
+  if (usesUnits) lines.push(
     'function uu(t, k, co, xs) {',
     '  const s = new Set();',
     '  for (const [ok, cs] of xs) if (ok) for (const c of cs) if (t.has(c) || (co && k.has(c))) s.add(c);',

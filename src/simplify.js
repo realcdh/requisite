@@ -3,7 +3,7 @@
 // Each removal is reported, so the checker can warn about redundant alternatives (W230/W231).
 // The simplified expression is logically equivalent to the input (tested on random ASTs).
 
-import { printExpr } from './printer.js';
+import { printExpr, countHead } from './printer.js';
 
 export function key(e) {
   if (e.kind === 'and' || e.kind === 'or') {
@@ -24,7 +24,7 @@ export function simplify(e, findings = []) {
     // options are counted, so nothing is removed; a repeated option is still reported (W231)
     const items = e.items.map((c) => simplify(c, findings).expr);
     const seen = new Map();
-    const op = e.kind === 'nof' ? `${e.n} of` : `units ${e.n} from`;
+    const op = e.kind === 'nof' ? countHead(e) : `units ${e.n} from`;
     for (const c of items) {
       const k = key(c);
       if (seen.has(k)) findings.push({ kind: 'duplicate', op, removed: c, by: seen.get(k) });

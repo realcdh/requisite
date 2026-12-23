@@ -13,7 +13,7 @@ export const KEYWORDS = new Set([
   // ask verbs
   'can', 'given', 'unlock', 'path', 'audit',
   // expression words
-  'and', 'or', 'permission', 'note', 'credit', 'grade', 'none', 'of', 'from',
+  'and', 'or', 'permission', 'note', 'credit', 'grade', 'none', 'of', 'from', 'distinct',
   // seasons
   'fall', 'spring', 'iap', 'summer',
 ]);

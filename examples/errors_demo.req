@@ -55,7 +55,7 @@ degree DEMO-1 "Degree lines"
   require "Stuck" 6.1220                                  # E273 6.1220 is unreachable
   require "Too many" 3 of (18.01, 6.100A)                 # E275 3 of only 2 options
   require "Too few units" units 48 from (18.01, 6.100A)   # E276 at most 18 units
-  require "Overlap" 2 of (MATH.CALC, 18.01)               # W277 18.01 counts twice
+  require "Overlap" 2 of (MATH.CALC, 18.01)               # W277 18.01 fills both; write `2 distinct of`
 
 course 6.7000 "Typos"
   needs 6.100A and and 18.01            # E110 syntax error (parser recovers)

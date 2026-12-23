@@ -8,35 +8,35 @@
  "mit": {
   "runs": 5,
   "medianMs": {
-   "parse": 16.5,
-   "check": 30.4,
-   "compile": 2.5,
-   "total": 48.9
+   "parse": 13.3,
+   "check": 31.5,
+   "compile": 2.4,
+   "total": 46.1
   },
   "sourceBytes": 741222,
   "allRunsMs": [
-   67.2,
-   53,
-   45.6,
-   48.9,
-   44.2
+   55.8,
+   50.9,
+   45.5,
+   46.1,
+   39.5
   ]
  },
  "gt": {
   "runs": 5,
   "medianMs": {
-   "parse": 7,
-   "check": 74.1,
+   "parse": 7.4,
+   "check": 74,
    "compile": 1.2,
-   "total": 83.6
+   "total": 81.8
   },
   "sourceBytes": 392548,
   "allRunsMs": [
-   80.4,
-   98.7,
-   83.6,
-   85.3,
-   81
+   78,
+   81.4,
+   101.5,
+   84.5,
+   81.8
   ]
  }
 }

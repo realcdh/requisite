@@ -37,11 +37,11 @@
     {
      "path": "Electives > Subjects from Two Tracks > 2 Additional Subjects from a Different AI+D, CS, or EE Track",
      "why": "read as \"all 2 subjects from one of the 19 categories\""
-    },
-    {
-     "path": "Electives > Subjects from Two Tracks",
-     "why": "4 subjects counted over all 120 subjects below, and every category"
     }
+   ],
+   "readings": [
+    "Electives > Subjects from Two Tracks > 2 Additional Subjects from a Different AI+D, CS, or EE Track > Devices, Circuits, and Systems",
+    "Electives > Subjects from Two Tracks"
    ],
    "proseLeaves": 0,
    "referencedSubjects": 201,
@@ -95,26 +95,12 @@
     "I274": []
    },
    "diagnostics": {
-    "W272": 9,
-    "W271": 14,
-    "W230": 1,
-    "W277": 1,
-    "W231": 2
+    "W272": 10,
+    "W271": 15,
+    "W231": 3
    },
    "file": "catalogs/degrees/major6-3.req",
-   "fetched": "2026-12-12",
-   "fireroadLookup": {
-    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
-    "date": "2026-12-12",
-    "status": {
-     "5.5430": 404,
-     "6.4580": 404,
-     "6.5490": 404,
-     "6.5890": 404,
-     "6.7370": 404,
-     "6.C01.6.S052": 404
-    }
-   }
+   "fetched": "2026-12-12"
   },
   {
    "key": "major6-4",
@@ -128,15 +114,9 @@
     "nof": 3,
     "units": 0
    },
-   "approximations": [
-    {
-     "path": "Centers",
-     "why": "5 subjects counted over all 20 subjects below, from 5 categories"
-    },
-    {
-     "path": "Electives > You must take an Application CI-M and either another Application CI-M or an AI+D_AUS > AI+D_AUS/Application CI-M",
-     "why": "2 subjects counted over all 17 subjects below"
-    }
+   "approximations": [],
+   "readings": [
+    "Centers"
    ],
    "proseLeaves": 1,
    "referencedSubjects": 197,
@@ -189,23 +169,12 @@
     "I274": []
    },
    "diagnostics": {
-    "W272": 7,
-    "W277": 1,
+    "W272": 6,
     "W271": 4,
     "W231": 1
    },
    "file": "catalogs/degrees/major6-4.req",
-   "fetched": "2026-12-12",
-   "fireroadLookup": {
-    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
-    "date": "2026-12-12",
-    "status": {
-     "6.4580": 404,
-     "6.5490": 404,
-     "6.5890": 404,
-     "6.7370": 404
-    }
-   }
+   "fetched": "2026-12-12"
   },
   {
    "key": "major12",
@@ -220,6 +189,7 @@
     "units": 2
    },
    "approximations": [],
+   "readings": [],
    "proseLeaves": 0,
    "referencedSubjects": 97,
    "referencedGroups": [],
@@ -258,19 +228,15 @@
     "W272": 3
    },
    "file": "catalogs/degrees/major12.req",
-   "fetched": "2026-12-12",
-   "fireroadLookup": {
-    "url": "https://fireroad.mit.edu/courses/lookup/<code>",
-    "date": "2026-12-12",
-    "status": {}
-   }
+   "fetched": "2026-12-12"
   }
  ],
  "allLists": {
   "lists": 162,
   "requirementLines": 496,
-  "listsWithApproximations": 68,
-  "approximateTranslations": 108,
+  "listsWithApproximations": 36,
+  "approximateTranslations": 54,
+  "distinctReadings": 17,
   "distinctSubjects": 2155,
   "missingFromCatalog": [
    "14.351",
@@ -419,12 +385,11 @@
   "permissionOnlyDistinct": 244,
   "diagnostics": {
    "E270": 8,
-   "W271": 285,
+   "W271": 277,
    "I274": 109,
-   "W272": 428,
-   "W231": 28,
-   "W277": 13,
-   "W230": 3
+   "W272": 421,
+   "W231": 26,
+   "W230": 1
   },
   "perList": [
    {
@@ -515,7 +480,7 @@
     "key": "major10c",
     "sha256": "1993327b6160bc01d68713e2e85071e09dbe40995a4d4bde42cbcaa3aec24e13",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -593,7 +558,7 @@
     "key": "major15-1",
     "sha256": "19c7da77f9a200355af7cc7c4969c5e7953788792c33a70a6e214fed9896f779",
     "lines": 4,
-    "approximate": 5,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -607,7 +572,7 @@
     "key": "major15-1old",
     "sha256": "12749e4b1b20610c340e34b897010f72a226eaadfe57a7cabe5838246eeca629",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 1,
@@ -622,7 +587,7 @@
     "key": "major15-2",
     "sha256": "b97d9070e243499fde359a4c1f160444bf57dc489084821c777cdcdccfe42c08",
     "lines": 3,
-    "approximate": 3,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 2,
     "retired": 3,
@@ -637,7 +602,7 @@
     "key": "major15-2old",
     "sha256": "89f8eb23d7152a6156485e0e05b41312d9111d4bbc0a24220c99de3e2fcda263",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 2,
     "retired": 4,
@@ -652,7 +617,7 @@
     "key": "major15-3",
     "sha256": "20ef653633627478c72e3e1d90a285b7f564de8db532cc614c27b4c7e0b477d7",
     "lines": 3,
-    "approximate": 2,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 1,
@@ -666,14 +631,14 @@
     "key": "major15-3old",
     "sha256": "fcf7b3e25eb2d3641161c72f01142b1937816e5300a862ccb5052cc48e7b016e",
     "lines": 2,
-    "approximate": 4,
+    "approximate": 2,
     "missing": 0,
     "renumbered": 0,
     "retired": 2,
     "unreachable": 0,
     "permissionOnly": 0,
     "diagnostics": {
-     "W272": 4
+     "W272": 5
     }
    },
    {
@@ -695,7 +660,7 @@
     "key": "major16",
     "sha256": "0d735b63c7bdc1d6b377e2ed717ae3dfd6fe1c00da50192c4ad2741bbe2fa126",
     "lines": 4,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -722,7 +687,7 @@
     "key": "major18am",
     "sha256": "bab2aaf1b36968d61bbc43dc499c03e6ea6ca66acee44de0c5c2c45b97234a45",
     "lines": 3,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -737,7 +702,7 @@
     "key": "major18c",
     "sha256": "7fec1fade2e8c4b6a4c0c7e000fbe5271136c4a881a59773d9cabd57f14281d2",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -751,7 +716,7 @@
     "key": "major18gm",
     "sha256": "80b01c82d8dfd1c6dabc1e04ce1849c7f20615c671fe542a094b12c8e75189d2",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -765,7 +730,7 @@
     "key": "major18pm",
     "sha256": "9621b8f211449f9d13467531ead8cf6de1cdcbaf3256450f932e2d28ce9cb1ea",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -791,7 +756,7 @@
     "key": "major20",
     "sha256": "5dd195f03f9df56be75820b9011efde81486841e02684b57680bc84d26e45e48",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 1,
     "renumbered": 0,
     "retired": 5,
@@ -1191,8 +1156,7 @@
     "permissionOnly": 6,
     "diagnostics": {
      "W271": 2,
-     "W272": 7,
-     "W277": 1
+     "W272": 7
     }
    },
    {
@@ -1207,15 +1171,14 @@
     "permissionOnly": 5,
     "diagnostics": {
      "W271": 2,
-     "W272": 7,
-     "W277": 1
+     "W272": 7
     }
    },
    {
     "key": "major6-14",
     "sha256": "51362796803cc0a4186ff6515afeb0d0a28292eb46d474ffb96899ff52cfff68",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -1227,24 +1190,23 @@
     "key": "major6-2",
     "sha256": "48dc253f07f95ea99f1442556d89b69c9dad3bbe4e75ded1024858e077632187",
     "lines": 6,
-    "approximate": 2,
+    "approximate": 0,
     "missing": 5,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 5,
     "permissionOnly": 7,
     "diagnostics": {
-     "W271": 15,
-     "W272": 9,
-     "W277": 3,
-     "W231": 2
+     "W271": 13,
+     "W231": 2,
+     "W272": 8
     }
    },
    {
     "key": "major6-2new",
     "sha256": "a9220833ccefd229ca389132c948ae3861a456979662c698a210120ae83d4ea0",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 22,
     "renumbered": 0,
     "retired": 11,
@@ -1253,26 +1215,23 @@
     "diagnostics": {
      "I274": 1,
      "W272": 18,
-     "W271": 27,
-     "W231": 1
+     "W271": 27
     }
    },
    {
     "key": "major6-3",
     "sha256": "a08d44c5be69cadc5abd7172fbd6f885e802882364d8d87cb01d2e39aaecd088",
     "lines": 9,
-    "approximate": 3,
+    "approximate": 2,
     "missing": 5,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 4,
     "permissionOnly": 7,
     "diagnostics": {
-     "W272": 9,
-     "W271": 14,
-     "W230": 1,
-     "W277": 1,
-     "W231": 2
+     "W272": 10,
+     "W271": 15,
+     "W231": 3
     }
    },
    {
@@ -1288,23 +1247,21 @@
     "diagnostics": {
      "W272": 12,
      "I274": 1,
-     "W271": 12,
-     "W231": 1
+     "W271": 12
     }
    },
    {
     "key": "major6-4",
     "sha256": "ff3e442868fa0e077c0ce8b26d2358e768b8c12890dc372f074bf0c76e2187e4",
     "lines": 5,
-    "approximate": 2,
+    "approximate": 0,
     "missing": 4,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 5,
     "permissionOnly": 8,
     "diagnostics": {
-     "W272": 7,
-     "W277": 1,
+     "W272": 6,
      "W271": 4,
      "W231": 1
     }
@@ -1313,40 +1270,38 @@
     "key": "major6-5",
     "sha256": "87d8fe55d46dba961bd463a40840539977db7d28b025880b081f122ba41acccc",
     "lines": 6,
-    "approximate": 2,
+    "approximate": 0,
     "missing": 5,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 4,
     "permissionOnly": 7,
     "diagnostics": {
-     "W271": 15,
-     "W272": 9,
-     "W277": 3,
-     "W231": 2
+     "W271": 13,
+     "W231": 2,
+     "W272": 8
     }
    },
    {
     "key": "major6-7",
     "sha256": "3576cb31e1964cfc80b0b788604a810c9a6d7e4b7069247ade63b34fd087b468",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 2,
     "renumbered": 0,
     "retired": 1,
     "unreachable": 2,
     "permissionOnly": 1,
     "diagnostics": {
-     "W271": 6,
-     "W272": 2,
-     "W231": 1
+     "W271": 4,
+     "W272": 1
     }
    },
    {
     "key": "major6-9",
     "sha256": "239c8225afbae990079f4677a9c775930f9476d1cc14510c7a94df582672a0f0",
     "lines": 7,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 2,
@@ -1417,7 +1372,7 @@
     "key": "major9",
     "sha256": "d97a8a346e2bb39428d833f9476823c46777d9015c32fb60afb849789008dd29",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 4,
@@ -1432,7 +1387,7 @@
     "key": "majorAADS",
     "sha256": "5ce09977576f68450efd33d4a36d1f298ac73153dee3137a734298e4a508254c",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 0,
     "retired": 8,
@@ -1462,7 +1417,7 @@
     "key": "majorAMS",
     "sha256": "a33fefbc3fe5d6eabe0562cf73850de62fd9026f659bfc893ad912abf2c3a4be",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -1476,7 +1431,7 @@
     "key": "majorAS",
     "sha256": "4ae0c5a05db9ba5b3c19842cf9184e3633fe4d396ea59265d21148d48bb59235",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 4,
@@ -1484,8 +1439,7 @@
     "permissionOnly": 6,
     "diagnostics": {
      "I274": 1,
-     "W272": 9,
-     "W277": 1
+     "W272": 9
     }
    },
    {
@@ -1596,7 +1550,7 @@
     "key": "majorWGS",
     "sha256": "cc2106a30a87a93851267783e4b23e071e6ec29442017765d4f1fba5041d599b",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 5,
@@ -1664,8 +1618,8 @@
     "permissionOnly": 4,
     "diagnostics": {
      "I274": 1,
-     "W272": 6,
-     "W271": 2
+     "W272": 4,
+     "W271": 1
     }
    },
    {
@@ -1771,15 +1725,15 @@
     "key": "minor15-2old",
     "sha256": "caf82d40b7dd5efa592b6b8db8af396f425f731e3ff9ff3ce2d7398dd6a2c584",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 2,
     "retired": 6,
     "unreachable": 0,
     "permissionOnly": 6,
     "diagnostics": {
-     "W272": 11,
-     "W271": 4
+     "W272": 10,
+     "W271": 2
     }
    },
    {
@@ -1800,7 +1754,7 @@
     "key": "minor15BA",
     "sha256": "ccc2464fb7137e221b3471ad65d33c7cfa6fb7faa10fb626c203bc83ee80d2f7",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 2,
@@ -2161,7 +2115,7 @@
     "key": "minor9",
     "sha256": "ff0d0d9da8d4c861a4a989deb3508d0026476a07513a73081ad9233a7808b5f6",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 3,
@@ -2175,7 +2129,7 @@
     "key": "minorAADS",
     "sha256": "9df20204fcc5beeab5d403e1d3c235723ccc47f3862d7ed16431dda01cea7e92",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 0,
     "retired": 2,
@@ -2229,37 +2183,35 @@
     "key": "minorAfADS",
     "sha256": "1a60ddde6622111eec4b2e5fa45a7d74c27a1a6fee3b3c5864b2541aed905811",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 0,
     "permissionOnly": 2,
     "diagnostics": {
-     "W272": 6,
-     "W277": 1
+     "W272": 6
     }
    },
    {
     "key": "minorAmerican",
     "sha256": "d0e8f53aaf5b19fd5171d8d61fd769fb9a0929a88d00a78dc7c16a2e2df24aca",
     "lines": 1,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 0,
     "permissionOnly": 3,
     "diagnostics": {
-     "W272": 6,
-     "W277": 1
+     "W272": 6
     }
    },
    {
     "key": "minorArchitecture",
     "sha256": "f11978ad4afad90df16348a667e04ce6972821a5e4b76a2f918fb8d8d980d4c3",
     "lines": 2,
-    "approximate": 6,
+    "approximate": 4,
     "missing": 0,
     "renumbered": 0,
     "retired": 7,
@@ -2301,7 +2253,7 @@
     "key": "minorBME",
     "sha256": "b8314a247f913248c34dedf709bb5cd0e7c0bcfceb7005bb23a63922fc12953f",
     "lines": 2,
-    "approximate": 2,
+    "approximate": 1,
     "missing": 0,
     "renumbered": 5,
     "retired": 4,
@@ -2331,21 +2283,21 @@
     "key": "minorChinese",
     "sha256": "df896dd8b34400830a91f0f22c7a65731c40b43db98efeba7bc456b580cf9911",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 3,
     "unreachable": 0,
     "permissionOnly": 4,
     "diagnostics": {
-     "W272": 6
+     "W272": 4
     }
    },
    {
     "key": "minorDesign",
     "sha256": "b2f878dfc162a51354bc9e5e4a0ab9477288efd2a0a8b4f66561416c027a4fde",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 6,
@@ -2431,7 +2383,7 @@
     "key": "minorHistAAD",
     "sha256": "616d15089604f82565b78587f27868de5a7df19df709d63a65100b8808da4e71",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -2457,7 +2409,7 @@
     "key": "minorJapanese",
     "sha256": "c63ba28787b830be31d3c87f9c6a3a9b5ec942f6e13a5d7f626292440a84e749",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 2,
@@ -2485,7 +2437,7 @@
     "key": "minorMES",
     "sha256": "961f57cdef3ef8ef10edbf789d3d942b19d1579ec9e5248d9f8cd56de0b0a047",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 1,
@@ -2529,7 +2481,7 @@
     "key": "minorRussian",
     "sha256": "cfb26061c3d5a240c820243bc31b19770a0623d05d4e6ed9739470cb2f515f17",
     "lines": 2,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 0,
@@ -2569,7 +2521,7 @@
     "key": "minorSpanish",
     "sha256": "0dce8d3fd062f733846556d5f11a1d837c964512318245c6db59de36b02bbdc2",
     "lines": 1,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 3,
@@ -2583,7 +2535,7 @@
     "key": "minorWGS",
     "sha256": "0e4a5cde803cbc490d63446645d2d0b1c3f26ab794071d4823aee505fffdca87",
     "lines": 3,
-    "approximate": 1,
+    "approximate": 0,
     "missing": 0,
     "renumbered": 0,
     "retired": 5,
@@ -2605,8 +2557,7 @@
     "permissionOnly": 1,
     "diagnostics": {
      "W272": 3,
-     "I274": 1,
-     "W230": 1
+     "I274": 1
     }
    },
    {

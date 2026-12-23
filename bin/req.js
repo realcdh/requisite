@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Requisite command line.
-//   req check <file> [--all] [--info] [--json] [--max N]
+//   req check <file> [--all] [--info] [--json] [--max N] [--baseline OLD] [--github]
 //   req fmt <file...> [--write | --check]
 //   req plan <file> [--name NAME] [--json]
 //   req ask <file> ["can CODE given A, B" | "unlock CODE given ..." | "path CODE given ..." | "audit DEGREE given ..."]
@@ -28,7 +28,7 @@ import { importGT } from '../importers/gt.js';
 const USAGE = `Requisite ${VERSION} — course prerequisites as code
 
 usage:
-  req check <file> [--all] [--info] [--json] [--max N]
+  req check <file> [--all] [--info] [--json] [--max N] [--baseline OLD] [--github]
   req fmt <file...> [--write | --check]
   req plan <file> [--name NAME] [--json]
   req ask <file> ["can CODE given A, B"]
@@ -46,7 +46,7 @@ function parseArgs(argv) {
     else if (a.startsWith('--')) {
       const [k, v] = a.slice(2).split('=');
       if (v !== undefined) flags[k] = v;
-      else if (['target', 'name', 'max', 'focus', 'terms', 'depth', 'degree', 'given', 'fetched'].includes(k)) flags[k] = argv[++i];
+      else if (['target', 'name', 'max', 'focus', 'terms', 'depth', 'degree', 'given', 'fetched', 'baseline'].includes(k)) flags[k] = argv[++i];
       else flags[k] = true;
     } else pos.push(a);
   }
@@ -74,12 +74,33 @@ function summary(diags) {
   return `${n('error')} error(s), ${n('warning')} warning(s), ${n('info')} note(s)`;
 }
 
+// Identity of a defect across two versions of a catalog: no line numbers, so moved text is not new.
+const defectKey = (d) => `${d.code}\t${d.subject || ''}\t${d.message}`;
+
+// GitHub workflow command; the runner turns it into an annotation on the changed file.
+function annotation(d) {
+  const esc = (x) => String(x).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const prop = (x) => esc(x).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  const { start, end } = d.span;
+  const level = { error: 'error', warning: 'warning', info: 'notice' }[d.severity];
+  return `::${level} file=${prop(d.file)},line=${start.line},endLine=${end.line},col=${start.col},title=${prop(`${d.code} ${d.subject || ''}`.trim())}::${esc(d.message + (d.fix?.replacement ? `\n${d.fix.title}` : d.hint ? `\n${d.hint}` : ''))}`;
+}
+
 const commands = {
   check({ pos, flags }) {
     if (!pos.length) die(USAGE);
+    if (flags.baseline === undefined && 'baseline' in flags) die('req check: --baseline needs a file');
+    if (flags.baseline && pos.length > 1) die('req check: --baseline compares one file');
     let errors = 0;
     for (const f of pos) {
       const r = loadFile(f, { all: !!flags.all });
+      let compared = '';
+      if (flags.baseline) {
+        const old = new Set(loadFile(flags.baseline, { all: !!flags.all }).diagnostics.map(defectKey));
+        const now = new Set(r.diagnostics.map(defectKey));
+        r.diagnostics = r.diagnostics.filter((d) => !old.has(defectKey(d)));
+        compared = ` new since ${flags.baseline} (${[...now].filter((k) => old.has(k)).length} known, ${[...old].filter((k) => !now.has(k)).length} fixed)`;
+      }
       const shown = r.diagnostics.filter((d) => flags.info || d.severity !== 'info');
       errors += r.diagnostics.filter((d) => d.severity === 'error').length;
       if (flags.json) {
@@ -87,10 +108,10 @@ const commands = {
         continue;
       }
       const max = flags.max ? Number(flags.max) : Infinity;
-      shown.slice(0, max).forEach((d) => process.stdout.write(formatDiagnostic(d, r.sourceOf) + '\n\n'));
+      shown.slice(0, max).forEach((d) => process.stdout.write(flags.github ? annotation(d) + '\n' : formatDiagnostic(d, r.sourceOf) + '\n\n'));
       if (shown.length > max) process.stdout.write(`… ${shown.length - max} more (use --max)\n`);
       const courses = r.model.courses.size;
-      process.stdout.write(`${f}: ${courses} courses, ${summary(r.diagnostics)}; parse ${r.timing.parseMs.toFixed(0)} ms, check ${r.timing.checkMs.toFixed(0)} ms\n`);
+      process.stdout.write(`${f}: ${courses} courses, ${summary(r.diagnostics)}${compared}; parse ${r.timing.parseMs.toFixed(0)} ms, check ${r.timing.checkMs.toFixed(0)} ms\n`);
     }
     process.exitCode = errors ? 1 : 0;
   },

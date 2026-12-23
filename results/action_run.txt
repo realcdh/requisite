@@ -1,0 +1,25 @@
+$ # action.yml, run locally: base = the 6-3 list of 2026-12-12, change = the list of 2026-12-23
+::warning file=catalogs/degrees/major6-3.req,line=29,endLine=29,col=53,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5370 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=29,endLine=29,col=61,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5380 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=29,endLine=29,col=69,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5390 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=30,endLine=30,col=21,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5480 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=48,endLine=48,col=53,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5370 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=48,endLine=48,col=61,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5380 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=48,endLine=48,col=69,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5390 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=49,endLine=49,col=21,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5480 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=64,endLine=64,col=55,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5370 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=64,endLine=64,col=65,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5380 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=64,endLine=64,col=75,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5390 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=65,endLine=65,col=45,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5480 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=74,endLine=74,col=9,title=W230 MIT.major6-3::redundant alternative: (6.100A and 6.1010) is absorbed by 6.1010 (A or (A and B) = A)%0Asimplifies to (2 of (6.1920, 6.2050, 6.2060, 6.5890, 6.5900, 6.5930, 6.5931, 6.5940, 6.5951, 6.6040) or 2 of (14.C396, … (5983 characters)
+::warning file=catalogs/degrees/major6-3.req,line=85,endLine=85,col=9,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5370 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=85,endLine=85,col=19,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5380 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=85,endLine=85,col=29,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5390 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=85,endLine=85,col=79,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5480 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=98,endLine=98,col=49,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.5690 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=99,endLine=99,col=39,title=W271 MIT.major6-3::MIT.major6-3 "Electives": 6.6440 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=99,endLine=99,col=79,title=W272 MIT.major6-3::MIT.major6-3 "Electives" lists 6.7200, which was last offered spring 2024
+::warning file=catalogs/degrees/major6-3.req,line=109,endLine=109,col=55,title=W271 MIT.major6-3::MIT.major6-3 "AUS2": 6.5690 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=111,endLine=111,col=63,title=W271 MIT.major6-3::MIT.major6-3 "AUS2": 6.6440 is not in the catalog; the other options can still meet the requirement
+::warning file=catalogs/degrees/major6-3.req,line=112,endLine=112,col=31,title=W272 MIT.major6-3::MIT.major6-3 "AUS2" lists 6.7200, which was last offered spring 2024
+catalogs/degrees/major6-3.req: 7249 courses, 0 error(s), 23 warning(s), 0 note(s) new since requisite-base/catalogs/degrees/major6-3.req (5 known, 9 fixed); parse 35 ms, check 65 ms

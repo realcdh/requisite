@@ -27,6 +27,11 @@
  },
  "fmtExamples": [
   {
+   "file": "degree.req",
+   "idempotent": true,
+   "alreadyCanonical": true
+  },
+  {
    "file": "errors_demo.req",
    "parseErrors": 5,
    "idempotent": null,

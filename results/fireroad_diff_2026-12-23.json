@@ -1,0 +1,2370 @@
+{
+ "oracle": {
+  "source": "https://github.com/sipb/fireroad-server/tree/master/requirements",
+  "sha256": {
+   "reqlist.py": "a4f23488646402dc0a922dfdee1ef6320d7758f0f140f30d457ca45131085a1d",
+   "progress.py": "b11a2171979f02e4e16153298c3ce173bb461c05a61a55cd87f31be395d6999e"
+  }
+ },
+ "lists": 162,
+ "historiesPerList": 300,
+ "seed": 20261223,
+ "linesSkipped": 112,
+ "skippedNote": "lines with a prose leaf or a leaf that is itself an expression",
+ "runs": {
+  "asPublished": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 460,
+     "onlyRequisiteAccepts": 407
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 45,
+     "onlyRequisiteAccepts": 35
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1188,
+     "onlyRequisiteAccepts": 850
+    }
+   },
+   "examples": [
+    {
+     "line": "major10-ENG > Capstone",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "10.910"
+     ]
+    },
+    {
+     "line": "major12 > Supporting Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "1.061A",
+      "5.601",
+      "8.07",
+      "18.C20"
+     ]
+    },
+    {
+     "line": "major15-1 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "15.9001",
+      "15.900"
+     ]
+    },
+    {
+     "line": "major15-1old > Restricted Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.3700",
+      "15.417",
+      "15.8141"
+     ]
+    },
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major16 > Professional Area Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "16.004",
+      "16.06",
+      "16.90",
+      "16.30",
+      "16.35",
+      "16.410"
+     ]
+    },
+    {
+     "line": "major18am > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.424",
+      "18.704"
+     ]
+    },
+    {
+     "line": "major18gm > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.384",
+      "18.994"
+     ]
+    },
+    {
+     "line": "major18pm > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.384",
+      "18.434"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major3-preFA20 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "3.014",
+      "3.024",
+      "18.03",
+      "3.016B",
+      "3.071",
+      "3.081",
+      "3.155"
+     ]
+    },
+    {
+     "line": "major5-7 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "5.08",
+      "7.03",
+      "5.373",
+      "6.C01",
+      "9.26"
+     ]
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.C27",
+      "6.2090",
+      "6.6210",
+      "6.1600",
+      "6.1810",
+      "6.4500",
+      "6.2410",
+      "6.3900",
+      "6.4300",
+      "6.7900",
+      "6.8701",
+      "6.7260",
+      "6.8710",
+      "6.4212"
+     ]
+    },
+    {
+     "line": "major6-2new > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.2061",
+      "6.4120",
+      "18.05",
+      "6.6210",
+      "6.3900"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-3new > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.2061"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "majorAS > Restricted Electives",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.501",
+      "21M.283",
+      "17.317",
+      "WGS.150",
+      "21G.043",
+      "21H.211",
+      "21H.220",
+      "21H.320",
+      "21H.321"
+     ]
+    },
+    {
+     "line": "master6-P > Approved Advanced Graduate Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.5350",
+      "6.7340",
+      "6.8110",
+      "6.8160",
+      "1.C51",
+      "6.8150",
+      "6.S062"
+     ]
+    },
+    {
+     "line": "masterBAn > Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.034",
+      "15.068"
+     ]
+    },
+    {
+     "line": "minor15-2old > Restricted Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.456",
+      "15.772",
+      "15.8141"
+     ]
+    },
+    {
+     "line": "minor15BA > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "18.650",
+      "15.765",
+      "6.3260",
+      "18.615"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorAADS > Additional Areas",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.030",
+      "WGS.226",
+      "21A.141",
+      "21G.045"
+     ]
+    },
+    {
+     "line": "minorAfADS > Additional Areas",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.007",
+      "24.908",
+      "WGS.225",
+      "21H.165"
+     ]
+    },
+    {
+     "line": "minorAmerican > Six Subjects from at Least 2 Areas",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.006",
+      "21L.501",
+      "21M.226",
+      "21W.221",
+      "11.041",
+      "21H.319"
+     ]
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "4.411",
+      "4.610",
+      "4.671"
+     ]
+    },
+    {
+     "line": "minorBME > Core Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.0001",
+      "6.00",
+      "1.010",
+      "6.041B",
+      "7.20"
+     ]
+    },
+    {
+     "line": "minorChinese > Tier III",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.193",
+      "21G.195"
+     ]
+    },
+    {
+     "line": "minorMES > Additional Areas",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.610",
+      "4.614",
+      "17.565",
+      "21H.365"
+     ]
+    },
+    {
+     "line": "minorRussian > Areas II-IV",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.077",
+      "17.569",
+      "21H.245",
+      "21H.244"
+     ]
+    }
+   ]
+  },
+  "without every-category": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 82,
+     "onlyRequisiteAccepts": 82
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 45,
+     "onlyRequisiteAccepts": 39
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1204,
+     "onlyRequisiteAccepts": 876
+    }
+   },
+   "examples": [
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major16 > Professional Area Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "16.004",
+      "16.06",
+      "16.90",
+      "16.30",
+      "16.35",
+      "16.410"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.1210",
+      "18.06",
+      "6.2050",
+      "6.3000",
+      "6.2040",
+      "6.4510",
+      "6.6010",
+      "6.1420",
+      "6.4590",
+      "6.5081",
+      "6.5210",
+      "6.5380",
+      "6.5430",
+      "6.5630",
+      "18.C20",
+      "6.2370",
+      "6.3730",
+      "6.7800",
+      "6.9160",
+      "6.7300",
+      "6.7720",
+      "6.7910",
+      "6.8810",
+      "16.420",
+      "6.4212",
+      "6.4812",
+      "6.4832",
+      "6.5950"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "majorAS > Restricted Electives",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.501",
+      "21M.283",
+      "17.317",
+      "WGS.150",
+      "21G.043",
+      "21H.211",
+      "21H.220",
+      "21H.320",
+      "21H.321"
+     ]
+    },
+    {
+     "line": "master6-9P > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.7380",
+      "6.7710",
+      "6.6030",
+      "6.7310",
+      "6.7050",
+      "6.7730",
+      "6.7440",
+      "6.8880",
+      "6.2212",
+      "6.6400",
+      "6.6510",
+      "6.6530",
+      "6.6630",
+      "6.5410",
+      "6.8630",
+      "6.8700",
+      "6.8580",
+      "9.073",
+      "9.190",
+      "9.285",
+      "9.822",
+      "6.3700",
+      "8.044"
+     ]
+    },
+    {
+     "line": "meng6-14 > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "14.137",
+      "14.161",
+      "14.388",
+      "15.038",
+      "9.822",
+      "6.7200",
+      "6.7900",
+      "6.008",
+      "6.3800",
+      "18.781"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorAADS > Additional Areas",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.030",
+      "WGS.226",
+      "21A.141",
+      "21G.045"
+     ]
+    },
+    {
+     "line": "minorAfADS > Additional Areas",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.007",
+      "24.908",
+      "WGS.225",
+      "21H.165"
+     ]
+    },
+    {
+     "line": "minorAmerican > Six Subjects from at Least 2 Areas",
+     "kind": "distinct",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.006",
+      "21L.501",
+      "21M.226",
+      "21W.221",
+      "11.041",
+      "21H.319"
+     ]
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.024",
+      "4.301",
+      "4.322",
+      "4.341"
+     ]
+    },
+    {
+     "line": "minorMES > Additional Areas",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.610",
+      "4.614",
+      "17.565",
+      "21H.365"
+     ]
+    },
+    {
+     "line": "minorRussian > Areas II-IV",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.077",
+      "17.569",
+      "21H.245",
+      "21H.244"
+     ]
+    }
+   ]
+  },
+  "without whole-options": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 37,
+     "onlyRequisiteAccepts": 0
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 6,
+     "onlyRequisiteAccepts": 0
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1204,
+     "onlyRequisiteAccepts": 876
+    }
+   },
+   "examples": [
+    {
+     "line": "major10-ENG > Capstone",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "10.910"
+     ]
+    },
+    {
+     "line": "major12 > Supporting Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "1.061A",
+      "5.601",
+      "8.07",
+      "18.C20"
+     ]
+    },
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major3-preFA20 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "3.014",
+      "3.024",
+      "18.03",
+      "3.016B",
+      "3.071",
+      "3.081",
+      "3.155"
+     ]
+    },
+    {
+     "line": "major5-7 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "5.08",
+      "7.03",
+      "5.373",
+      "6.C01",
+      "9.26"
+     ]
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.1210",
+      "18.06",
+      "6.2050",
+      "6.3000",
+      "6.2040",
+      "6.4510",
+      "6.6010",
+      "6.1420",
+      "6.4590",
+      "6.5081",
+      "6.5210",
+      "6.5380",
+      "6.5430",
+      "6.5630",
+      "18.C20",
+      "6.2370",
+      "6.3730",
+      "6.7800",
+      "6.9160",
+      "6.7300",
+      "6.7720",
+      "6.7910",
+      "6.8810",
+      "16.420",
+      "6.4212",
+      "6.4812",
+      "6.4832",
+      "6.5950"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "master6-9P > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.7380",
+      "6.7710",
+      "6.6030",
+      "6.7310",
+      "6.7050",
+      "6.7730",
+      "6.7440",
+      "6.8880",
+      "6.2212",
+      "6.6400",
+      "6.6510",
+      "6.6530",
+      "6.6630",
+      "6.5410",
+      "6.8630",
+      "6.8700",
+      "6.8580",
+      "9.073",
+      "9.190",
+      "9.285",
+      "9.822",
+      "6.3700",
+      "8.044"
+     ]
+    },
+    {
+     "line": "master6-P > Approved Advanced Graduate Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.5350",
+      "6.7340",
+      "6.8110",
+      "6.8160",
+      "1.C51",
+      "6.8150",
+      "6.S062"
+     ]
+    },
+    {
+     "line": "meng6-14 > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "14.137",
+      "14.161",
+      "14.388",
+      "15.038",
+      "9.822",
+      "6.7200",
+      "6.7900",
+      "6.008",
+      "6.3800",
+      "18.781"
+     ]
+    },
+    {
+     "line": "minor15-2old > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "15.7611",
+      "15.8141",
+      "15.871"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.024",
+      "4.301",
+      "4.322",
+      "4.341"
+     ]
+    },
+    {
+     "line": "minorBME > Core Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.0001",
+      "6.00",
+      "1.010",
+      "6.041B",
+      "7.20"
+     ]
+    }
+   ]
+  },
+  "without at-most": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 10,
+     "onlyRequisiteAccepts": 0
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 6,
+     "onlyRequisiteAccepts": 0
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1188,
+     "onlyRequisiteAccepts": 850
+    }
+   },
+   "examples": [
+    {
+     "line": "major15-1 > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "15.9001",
+      "15.900"
+     ]
+    },
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.1210",
+      "18.06",
+      "6.2050",
+      "6.3000",
+      "6.2040",
+      "6.4510",
+      "6.6010",
+      "6.1420",
+      "6.4590",
+      "6.5081",
+      "6.5210",
+      "6.5380",
+      "6.5430",
+      "6.5630",
+      "18.C20",
+      "6.2370",
+      "6.3730",
+      "6.7800",
+      "6.9160",
+      "6.7300",
+      "6.7720",
+      "6.7910",
+      "6.8810",
+      "16.420",
+      "6.4212",
+      "6.4812",
+      "6.4832",
+      "6.5950"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "minor15BA > Restricted Electives",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "18.650",
+      "15.765",
+      "6.3260",
+      "18.615"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "4.411",
+      "4.610",
+      "4.671"
+     ]
+    }
+   ]
+  },
+  "without optional": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 325,
+     "onlyRequisiteAccepts": 325
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 6,
+     "onlyRequisiteAccepts": 0
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1204,
+     "onlyRequisiteAccepts": 876
+    }
+   },
+   "examples": [
+    {
+     "line": "major15-1old > Restricted Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.3700",
+      "15.417",
+      "15.8141"
+     ]
+    },
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major18am > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.424",
+      "18.704"
+     ]
+    },
+    {
+     "line": "major18gm > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.384",
+      "18.994"
+     ]
+    },
+    {
+     "line": "major18pm > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "18.384",
+      "18.434"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.1210",
+      "18.06",
+      "6.2050",
+      "6.3000",
+      "6.2040",
+      "6.4510",
+      "6.6010",
+      "6.1420",
+      "6.4590",
+      "6.5081",
+      "6.5210",
+      "6.5380",
+      "6.5430",
+      "6.5630",
+      "18.C20",
+      "6.2370",
+      "6.3730",
+      "6.7800",
+      "6.9160",
+      "6.7300",
+      "6.7720",
+      "6.7910",
+      "6.8810",
+      "16.420",
+      "6.4212",
+      "6.4812",
+      "6.4832",
+      "6.5950"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "master6-9P > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.7380",
+      "6.7710",
+      "6.6030",
+      "6.7310",
+      "6.7050",
+      "6.7730",
+      "6.7440",
+      "6.8880",
+      "6.2212",
+      "6.6400",
+      "6.6510",
+      "6.6530",
+      "6.6630",
+      "6.5410",
+      "6.8630",
+      "6.8700",
+      "6.8580",
+      "9.073",
+      "9.190",
+      "9.285",
+      "9.822",
+      "6.3700",
+      "8.044"
+     ]
+    },
+    {
+     "line": "masterBAn > Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.034",
+      "15.068"
+     ]
+    },
+    {
+     "line": "meng6-14 > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "14.137",
+      "14.161",
+      "14.388",
+      "15.038",
+      "9.822",
+      "6.7200",
+      "6.7900",
+      "6.008",
+      "6.3800",
+      "18.781"
+     ]
+    },
+    {
+     "line": "minor15-2old > Restricted Electives",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.456",
+      "15.772",
+      "15.8141"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.024",
+      "4.301",
+      "4.322",
+      "4.341"
+     ]
+    },
+    {
+     "line": "minorChinese > Tier III",
+     "kind": "exact",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21G.193",
+      "21G.195"
+     ]
+    }
+   ]
+  },
+  "without once": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 7,
+     "onlyRequisiteAccepts": 0
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 12,
+     "onlyRequisiteAccepts": 0
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1204,
+     "onlyRequisiteAccepts": 876
+    }
+   },
+   "examples": [
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.C27",
+      "6.2090",
+      "6.6210",
+      "6.1600",
+      "6.1810",
+      "6.4500",
+      "6.2410",
+      "6.3900",
+      "6.4300",
+      "6.7900",
+      "6.8701",
+      "6.7260",
+      "6.8710",
+      "6.4212"
+     ]
+    },
+    {
+     "line": "major6-2new > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.2061",
+      "6.4120",
+      "18.05",
+      "6.6210",
+      "6.3900"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-3new > Communication-Intensive Subjects",
+     "kind": "exact",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.2061"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "master6-9P > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.7380",
+      "6.7710",
+      "6.6030",
+      "6.7310",
+      "6.7050",
+      "6.7730",
+      "6.7440",
+      "6.8880",
+      "6.2212",
+      "6.6400",
+      "6.6510",
+      "6.6530",
+      "6.6630",
+      "6.5410",
+      "6.8630",
+      "6.8700",
+      "6.8580",
+      "9.073",
+      "9.190",
+      "9.285",
+      "9.822",
+      "6.3700",
+      "8.044"
+     ]
+    },
+    {
+     "line": "meng6-14 > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "14.137",
+      "14.161",
+      "14.388",
+      "15.038",
+      "9.822",
+      "6.7200",
+      "6.7900",
+      "6.008",
+      "6.3800",
+      "18.781"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorAfADS > Additional Areas",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "24.912",
+      "WGS.142",
+      "21A.442"
+     ]
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.024",
+      "4.301",
+      "4.322",
+      "4.341"
+     ]
+    }
+   ]
+  },
+  "asWorded": {
+   "kinds": {
+    "exact": {
+     "lines": 368,
+     "checks": 110400,
+     "differ": 0,
+     "onlyRequisiteAccepts": 0
+    },
+    "distinct": {
+     "lines": 9,
+     "checks": 2700,
+     "differ": 6,
+     "onlyRequisiteAccepts": 0
+    },
+    "approximate": {
+     "lines": 11,
+     "checks": 3300,
+     "differ": 1204,
+     "onlyRequisiteAccepts": 876
+    }
+   },
+   "examples": [
+    {
+     "line": "major15-2 > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.068",
+      "15.763",
+      "15.501",
+      "1.041",
+      "6.1200",
+      "18.06",
+      "IDS.012"
+     ]
+    },
+    {
+     "line": "major15-2old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.076",
+      "15.450",
+      "15.8731",
+      "6.042",
+      "9.66",
+      "14.12"
+     ]
+    },
+    {
+     "line": "major15-3old > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "15.501",
+      "15.0111",
+      "15.0791",
+      "6.3700",
+      "14.30",
+      "18.600",
+      "15.075",
+      "14.32",
+      "15.417",
+      "15.402",
+      "15.4371",
+      "15.4341",
+      "15.450",
+      "15.457",
+      "15.466",
+      "15.467",
+      "15.481",
+      "15.482",
+      "15.5181",
+      "15.535",
+      "15.053",
+      "15.301",
+      "15.310",
+      "15.7611",
+      "15.8141",
+      "15.9001"
+     ]
+    },
+    {
+     "line": "major21L > Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "21L.003",
+      "21L.011",
+      "21L.017",
+      "21L.040",
+      "21L.471",
+      "21L.480",
+      "21L.638",
+      "21L.325"
+     ]
+    },
+    {
+     "line": "major24-1 > Introductory Subject",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "major6-2 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.1210",
+      "18.06",
+      "6.2050",
+      "6.3000",
+      "6.2040",
+      "6.4510",
+      "6.6010",
+      "6.1420",
+      "6.4590",
+      "6.5081",
+      "6.5210",
+      "6.5380",
+      "6.5430",
+      "6.5630",
+      "18.C20",
+      "6.2370",
+      "6.3730",
+      "6.7800",
+      "6.9160",
+      "6.7300",
+      "6.7720",
+      "6.7910",
+      "6.8810",
+      "16.420",
+      "6.4212",
+      "6.4812",
+      "6.4832",
+      "6.5950"
+     ]
+    },
+    {
+     "line": "major6-3 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1903",
+      "14.C396",
+      "6.C395",
+      "6.5360",
+      "6.7411",
+      "6.4830",
+      "6.6450",
+      "6.7100",
+      "6.7830",
+      "6.4822"
+     ]
+    },
+    {
+     "line": "major6-5 > Electives",
+     "kind": "distinct",
+     "requisite": false,
+     "fireroad": true,
+     "taken": [
+      "6.1000",
+      "6.2050",
+      "6.2060",
+      "14.C896",
+      "18.404",
+      "6.1810",
+      "6.1850",
+      "6.5831",
+      "6.4300",
+      "6.2092",
+      "6.9030",
+      "6.UAR",
+      "6.7330",
+      "6.8810",
+      "6.8800"
+     ]
+    },
+    {
+     "line": "master6-9P > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "6.7380",
+      "6.7710",
+      "6.6030",
+      "6.7310",
+      "6.7050",
+      "6.7730",
+      "6.7440",
+      "6.8880",
+      "6.2212",
+      "6.6400",
+      "6.6510",
+      "6.6530",
+      "6.6630",
+      "6.5410",
+      "6.8630",
+      "6.8700",
+      "6.8580",
+      "9.073",
+      "9.190",
+      "9.285",
+      "9.822",
+      "6.3700",
+      "8.044"
+     ]
+    },
+    {
+     "line": "meng6-14 > Mathematics Restricted Electives",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "14.137",
+      "14.161",
+      "14.388",
+      "15.038",
+      "9.822",
+      "6.7200",
+      "6.7900",
+      "6.008",
+      "6.3800",
+      "18.781"
+     ]
+    },
+    {
+     "line": "minor21m > Tier I: Introduction",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Introductory Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minor6 > Basic Level",
+     "kind": "approximate",
+     "requisite": false,
+     "fireroad": true,
+     "taken": []
+    },
+    {
+     "line": "minorArchitecture > Options",
+     "kind": "approximate",
+     "requisite": true,
+     "fireroad": false,
+     "taken": [
+      "4.024",
+      "4.301",
+      "4.322",
+      "4.341"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@
 // Official-source spot check: for 10 MIT defects found by `req check`, fetch the official MIT
 // Subject Listing page (the course's FireRoad `url` field, http://student.mit.edu/catalog/m<dept><letter>.html)
 // and record whether the official text still contains the stale / self / cyclic reference.
-// Polite: one request per distinct page (at most 15), 2 s apart, browser User-Agent.
+// Polite: one request per distinct page (at most 15), 2 s apart, Node's own User-Agent.
 //   REQ_MIT_JSON=data/raw/mit/courses_all.json node scripts/official_check.js
 
 import fs from 'node:fs';
@@ -11,7 +11,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIT_JSON = process.env.REQ_MIT_JSON || path.join(ROOT, 'data/raw/mit/courses_all.json');
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const MAX_REQUESTS = 15;
 
 // The defects come from results/census_mit.json; this list fixes which 10 are checked and what to look for.
@@ -59,7 +58,7 @@ for (const k of CASES) {
     if (requests) await sleep(2000);
     requests++;
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+      const res = await fetch(url, { headers: { Accept: 'text/html' } });
       const body = res.ok ? await res.text() : null;
       pages.set(url, { status: res.status, body });
     } catch (e) {

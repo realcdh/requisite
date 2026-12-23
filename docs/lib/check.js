@@ -2,9 +2,9 @@
 // Diagnostic codes are stable; ERRORS.md documents each with a real catalog example.
 
 import { buildModel, walk, referencedCourses, isCompound } from './model.js';
-import { reach, evalReq, unitsHeld, mentions } from './interp.js';
+import { reach, evalReq, unitsHeld, countHeld, mentions } from './interp.js';
 import { simplify } from './simplify.js';
-import { printExpr } from './printer.js';
+import { printExpr, countHead } from './printer.js';
 
 export const CODES = {
   E100: 'unexpected character',
@@ -62,7 +62,8 @@ export function editDistance(a, b, max = 3) {
   return prev[b.length];
 }
 
-/** Nearest declared course in the same department (edit distance <= 2), or null. */
+/** The one nearest declared course in the same department (edit distance <= 2), or null.
+ *  A tie means the guess is noise: 6.5370 is one digit away from several real subjects. */
 const nearestMemo = new WeakMap();
 export function nearest(m, code) {
   if (!nearestMemo.has(m)) nearestMemo.set(m, new Map());
@@ -71,14 +72,14 @@ export function nearest(m, code) {
   return memo.get(code);
 }
 function nearestUncached(m, code) {
-  let best = null, bestD = 3;
+  let best = null, bestD = 3, tie = false;
   const d0 = dept(code);
   for (const c of m.order) {
     if (dept(c) !== d0) continue;
     const d = editDistance(code, c, 2);
-    if (d < bestD || (d === bestD && best && c < best)) { best = c; bestD = d; }
+    if (d < bestD) { best = c; bestD = d; tie = false; } else if (d === bestD) tie = true;
   }
-  return bestD <= 2 ? best : null;
+  return tie ? null : best;
 }
 
 /**
@@ -291,7 +292,9 @@ export function check(decls, opts = {}) {
     for (const [, e] of (d.kind === 'degree' ? lineExprs(d) : exprsOf(d))) {
       const { findings } = simplify(e);
       for (const f of findings) {
-        const show = (x) => (x.kind === 'and' || x.kind === 'or' ? `(${printExpr(x)})` : printExpr(x));
+        // long elective lists would bury the message, so anything past 120 characters is cut
+        const cut = (t) => (t.length > 120 ? `${t.slice(0, 110).replace(/\S*$/, '')}… (${t.length} characters)` : t);
+        const show = (x) => cut(x.kind === 'and' || x.kind === 'or' ? `(${printExpr(x)})` : printExpr(x));
         const removed = show(f.removed), by = show(f.by);
         if (f.kind === 'duplicate') {
           add({ code: 'W231', severity: 'warning', file: d.file, span: f.removed.span || d.span, subject: d.code || d.name,
@@ -301,7 +304,7 @@ export function check(decls, opts = {}) {
             message: f.op === 'or'
               ? `redundant alternative: ${removed} is absorbed by ${by} (A or (A and B) = A)`
               : `redundant requirement: ${removed} is implied by ${by} (A and (A or B) = A)`,
-            hint: `simplifies to ${printExpr(simplify(e).expr)}` });
+            hint: `simplifies to ${cut(printExpr(simplify(e).expr))}` });
         }
       }
     }
@@ -337,8 +340,13 @@ export function check(decls, opts = {}) {
       nodes(e, (x) => {
         if (x.kind === 'nof' && x.n > x.items.length) {
           add({ code: 'E275', severity: 'error', file: d.file, span: x.span, subject,
-            message: `'${x.n} of' lists only ${x.items.length} option${x.items.length > 1 ? 's' : ''}; it can never be met`,
+            message: `'${countHead(x)}' lists only ${x.items.length} option${x.items.length > 1 ? 's' : ''}; it can never be met`,
             hint: `lower the count to at most ${x.items.length}, or add the missing options` });
+        } else if (x.distinct) {
+          const max = countHeld(m, x, everything);
+          if (max < x.n) add({ code: 'E275', severity: 'error', file: d.file, span: x.span, subject,
+            message: `'${countHead(x)}' can credit at most ${max} option${max === 1 ? '' : 's'} to different courses; it can never be met`,
+            hint: 'lower the count, or add options with other courses' });
         }
         // a prose option (no course in it) has unknown units: no bound
         if (x.kind === 'units' && x.items.every((c) => mentions(m, c).length)) {
@@ -352,7 +360,7 @@ export function check(decls, opts = {}) {
               hint: 'lower the units, or add options' });
           }
         }
-        if (x.kind === 'nof') {
+        if (x.kind === 'nof' && !x.distinct && x.n > 1) {
           const count = new Map(); // course -> number of distinct options that mention it
           const seenOpt = new Set();
           for (const c of x.items) {
@@ -365,7 +373,8 @@ export function check(decls, opts = {}) {
           if (shared.length) {
             add({ code: 'W277', severity: 'warning', file: d.file, span: x.span, subject, shared,
               message: `${shared.length} course${shared.length > 1 ? 's' : ''} appear${shared.length > 1 ? '' : 's'} in more than one option of '${x.n} of' (${shared.slice(0, 5).join(', ')}${shared.length > 5 ? ', …' : ''}); one course can count for each of those options`,
-              hint: 'if a course may count only once, make the options disjoint' });
+              hint: `if a course may count only once, write '${x.n} distinct of'`,
+              fix: { file: d.file, span: { start: x.span.start, end: x.items[0].span.start }, replacement: `${x.n} distinct of (`, title: `Write '${x.n} distinct of'` } });
           }
         }
       });

@@ -41,12 +41,13 @@ function randomText(r) {
  * counts: also generate `N of (...)` and `units N from (...)` (off by default, so the seeded
  * streams used by the original tests and results/ are unchanged).
  */
-export function randomExpr(r, depth = 3, codes = null, counts = false) {
+export function randomExpr(r, depth = 3, codes = null, counts = false) { // counts 'distinct': also `N distinct of`
   const code = () => (codes ? r.pick(codes) : randomCode(r));
   if (counts && depth > 0 && r.chance(0.25)) {
     const k = 1 + r.int(4);
     const items = [];
     for (let i = 0; i < k; i++) items.push(randomExpr(r, depth - 1, codes, counts));
+    if (counts === 'distinct' && r.chance(0.6)) return { kind: 'nof', n: 1 + r.int(k), distinct: true, items };
     return r.chance(0.5)
       ? { kind: 'nof', n: 1 + r.int(k + 1), items } // sometimes more than k: never satisfiable
       : { kind: 'units', n: r.chance(0.1) ? 1.5 : r.int(40), items };
@@ -69,10 +70,10 @@ export function randomExpr(r, depth = 3, codes = null, counts = false) {
 const SEASONS = ['fall', 'spring', 'iap', 'summer'];
 
 /** Random degree declaration (lines use counts). */
-export function randomDegree(r, codes = null) {
+export function randomDegree(r, codes = null, counts = true) {
   const lines = [];
   const n = 1 + r.int(4);
-  for (let i = 0; i < n; i++) lines.push({ title: r.chance(0.8) ? randomText(r) : null, expr: randomExpr(r, 3, codes, true) });
+  for (let i = 0; i < n; i++) lines.push({ title: r.chance(0.8) ? randomText(r) : null, expr: randomExpr(r, 3, codes, counts) });
   return { kind: 'degree', code: codes ? `D.${r.int(1000)}` : randomCode(r), title: r.chance(0.8) ? randomText(r) : null, lines };
 }
 

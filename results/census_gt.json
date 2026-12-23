@@ -4039,29 +4039,25 @@
      "course": "AE-4040",
      "code": "AE-3021",
      "line": 126,
-     "message": "unknown course AE-3021: AE-4040 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-4040 cannot be satisfied without it"
     },
     {
      "course": "AE-4080",
      "code": "AE-3021",
      "line": 136,
-     "message": "unknown course AE-3021: AE-4080 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-4080 cannot be satisfied without it"
     },
     {
      "course": "AE-4220",
      "code": "AE-3125",
      "line": 146,
-     "message": "unknown course AE-3125: AE-4220 cannot be satisfied without it",
-     "fix": "AE-3140"
+     "message": "unknown course AE-3125: AE-4220 cannot be satisfied without it"
     },
     {
      "course": "AE-4220",
      "code": "AE-3515",
      "line": 146,
-     "message": "unknown course AE-3515: AE-4220 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-4220 cannot be satisfied without it"
     },
     {
      "course": "AE-4580",
@@ -4074,43 +4070,37 @@
      "course": "AE-6009",
      "code": "AE-3021",
      "line": 260,
-     "message": "unknown course AE-3021: AE-6009 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-6009 cannot be satisfied without it"
     },
     {
      "course": "AE-6030",
      "code": "AE-3021",
      "line": 275,
-     "message": "unknown course AE-3021: AE-6030 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-6030 cannot be satisfied without it"
     },
     {
      "course": "AE-6042",
      "code": "AE-3021",
      "line": 280,
-     "message": "unknown course AE-3021: AE-6042 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-6042 cannot be satisfied without it"
     },
     {
      "course": "AE-6060",
      "code": "AE-3021",
      "line": 290,
-     "message": "unknown course AE-3021: AE-6060 cannot be satisfied without it",
-     "fix": "AE-2011"
+     "message": "unknown course AE-3021: AE-6060 cannot be satisfied without it"
     },
     {
      "course": "AE-6100",
      "code": "AE-3122",
      "line": 300,
-     "message": "unknown course AE-3122: AE-6100 cannot be satisfied without it",
-     "fix": "AE-3140"
+     "message": "unknown course AE-3122: AE-6100 cannot be satisfied without it"
     },
     {
      "course": "AE-6170",
      "code": "AE-3122",
      "line": 315,
-     "message": "unknown course AE-3122: AE-6170 cannot be satisfied without it",
-     "fix": "AE-3140"
+     "message": "unknown course AE-3122: AE-6170 cannot be satisfied without it"
     },
     {
      "course": "AE-6230",
@@ -4123,78 +4113,67 @@
      "course": "AE-6230",
      "code": "AE-3515",
      "line": 335,
-     "message": "unknown course AE-3515: AE-6230 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-6230 cannot be satisfied without it"
     },
     {
      "course": "AE-6361",
      "code": "CS-1321",
      "line": 386,
-     "message": "unknown course CS-1321: AE-6361 cannot be satisfied without it",
-     "fix": "CS-1301"
+     "message": "unknown course CS-1321: AE-6361 cannot be satisfied without it"
     },
     {
      "course": "AE-6362",
      "code": "AE-6320",
      "line": 391,
-     "message": "unknown course AE-6320: AE-6362 cannot be satisfied without it",
-     "fix": "AE-6220"
+     "message": "unknown course AE-6320: AE-6362 cannot be satisfied without it"
     },
     {
      "course": "AE-6362",
      "code": "AE-6331",
      "line": 391,
-     "message": "unknown course AE-6331: AE-6362 cannot be satisfied without it",
-     "fix": "AE-4331"
+     "message": "unknown course AE-6331: AE-6362 cannot be satisfied without it"
     },
     {
      "course": "AE-6362",
      "code": "AE-6341",
      "line": 391,
-     "message": "unknown course AE-6341: AE-6362 cannot be satisfied without it",
-     "fix": "AE-6343"
+     "message": "unknown course AE-6341: AE-6362 cannot be satisfied without it"
     },
     {
      "course": "AE-6503",
      "code": "AE-3515",
      "line": 427,
-     "message": "unknown course AE-3515: AE-6503 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-6503 cannot be satisfied without it"
     },
     {
      "course": "AE-6503",
      "code": "AE-4070",
      "line": 427,
-     "message": "unknown course AE-4070: AE-6503 cannot be satisfied without it",
-     "fix": "AE-4040"
+     "message": "unknown course AE-4070: AE-6503 cannot be satisfied without it"
     },
     {
      "course": "AE-6505",
      "code": "AE-3515",
      "line": 432,
-     "message": "unknown course AE-3515: AE-6505 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-6505 cannot be satisfied without it"
     },
     {
      "course": "AE-6511",
      "code": "AE-3515",
      "line": 437,
-     "message": "unknown course AE-3515: AE-6511 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-6511 cannot be satisfied without it"
     },
     {
      "course": "AE-6520",
      "code": "AE-3515",
      "line": 446,
-     "message": "unknown course AE-3515: AE-6520 cannot be satisfied without it",
-     "fix": "AE-1355"
+     "message": "unknown course AE-3515: AE-6520 cannot be satisfied without it"
     },
     {
      "course": "AE-7772",
      "code": "MSE-3005",
      "line": 527,
-     "message": "unknown course MSE-3005: AE-7772 cannot be satisfied without it",
-     "fix": "MSE-3001"
+     "message": "unknown course MSE-3005: AE-7772 cannot be satisfied without it"
     },
     {
      "course": "AE-7772",
@@ -4207,15 +4186,13 @@
      "course": "AE-7772",
      "code": "ME-3201",
      "line": 527,
-     "message": "unknown course ME-3201: AE-7772 cannot be satisfied without it",
-     "fix": "ME-6201"
+     "message": "unknown course ME-3201: AE-7772 cannot be satisfied without it"
     },
     {
      "course": "AE-7775",
      "code": "ME-2211",
      "line": 537,
-     "message": "unknown course ME-2211: AE-7775 cannot be satisfied without it",
-     "fix": "ME-2016"
+     "message": "unknown course ME-2211: AE-7775 cannot be satisfied without it"
     },
     {
      "course": "AE-7775",
@@ -4228,15 +4205,13 @@
      "course": "ARCH-1017",
      "code": "ARCH-1016",
      "line": 725,
-     "message": "unknown course ARCH-1016: ARCH-1017 cannot be satisfied without it",
-     "fix": "ARCH-1017"
+     "message": "unknown course ARCH-1016: ARCH-1017 cannot be satisfied without it"
     },
     {
      "course": "ARCH-4508",
      "code": "ARCH-2472",
      "line": 869,
-     "message": "unknown course ARCH-2472: ARCH-4508 cannot be satisfied without it",
-     "fix": "ARCH-2112"
+     "message": "unknown course ARCH-2472: ARCH-4508 cannot be satisfied without it"
     },
     {
      "course": "ARCH-4508",
@@ -4248,15 +4223,13 @@
      "course": "ARCH-4510",
      "code": "ARCH-4507",
      "line": 874,
-     "message": "unknown course ARCH-4507: ARCH-4510 cannot be satisfied without it",
-     "fix": "ARCH-4107"
+     "message": "unknown course ARCH-4507: ARCH-4510 cannot be satisfied without it"
     },
     {
      "course": "ARCH-4702",
      "code": "ARCH-2472",
      "line": 887,
-     "message": "unknown course ARCH-2472: ARCH-4702 cannot be satisfied without it",
-     "fix": "ARCH-2112"
+     "message": "unknown course ARCH-2472: ARCH-4702 cannot be satisfied without it"
     },
     {
      "course": "ARCH-4702",
@@ -4268,29 +4241,25 @@
      "course": "ARCH-6510",
      "code": "ARCH-6507",
      "line": 1095,
-     "message": "unknown course ARCH-6507: ARCH-6510 cannot be satisfied without it",
-     "fix": "ARCH-6007"
+     "message": "unknown course ARCH-6507: ARCH-6510 cannot be satisfied without it"
     },
     {
      "course": "ASE-6111",
      "code": "ASE-6004",
      "line": 1291,
-     "message": "unknown course ASE-6004: ASE-6111 cannot be satisfied without it",
-     "fix": "ASE-6001"
+     "message": "unknown course ASE-6004: ASE-6111 cannot be satisfied without it"
     },
     {
      "course": "ASE-6121",
      "code": "ASE-6004",
      "line": 1296,
-     "message": "unknown course ASE-6004: ASE-6121 cannot be satisfied without it",
-     "fix": "ASE-6001"
+     "message": "unknown course ASE-6004: ASE-6121 cannot be satisfied without it"
     },
     {
      "course": "BC-3620",
      "code": "BC-2630",
      "line": 1346,
-     "message": "unknown course BC-2630: BC-3620 cannot be satisfied without it",
-     "fix": "BC-2610"
+     "message": "unknown course BC-2630: BC-3620 cannot be satisfied without it"
     },
     {
      "course": "BC-6550",
@@ -4310,15 +4279,13 @@
      "course": "BC-6875",
      "code": "BC-6350",
      "line": 1514,
-     "message": "unknown course BC-6350: BC-6875 cannot be satisfied without it",
-     "fix": "BC-6050"
+     "message": "unknown course BC-6350: BC-6875 cannot be satisfied without it"
     },
     {
      "course": "BCP-6900",
      "code": "BCP-6800",
      "line": 1595,
-     "message": "unknown course BCP-6800: BCP-6900 cannot be satisfied without it",
-     "fix": "BCP-6100"
+     "message": "unknown course BCP-6800: BCP-6900 cannot be satisfied without it"
     },
     {
      "course": "BIOL-6221",
@@ -4331,8 +4298,7 @@
      "course": "BIOL-6221",
      "code": "BIOL-1520",
      "line": 1613,
-     "message": "unknown course BIOL-1520: BIOL-6221 cannot be satisfied without it",
-     "fix": "BIOL-6150"
+     "message": "unknown course BIOL-1520: BIOL-6221 cannot be satisfied without it"
     },
     {
      "course": "BIOL-6410",
@@ -4394,8 +4360,7 @@
      "course": "BIOL-6607",
      "code": "BIOL-1511",
      "line": 1650,
-     "message": "unknown course BIOL-1511: BIOL-6607 cannot be satisfied without it",
-     "fix": "BIOL-6611"
+     "message": "unknown course BIOL-1511: BIOL-6607 cannot be satisfied without it"
     },
     {
      "course": "BIOL-6611",
@@ -4408,8 +4373,7 @@
      "course": "BIOL-6611",
      "code": "CHEM-4511",
      "line": 1655,
-     "message": "unknown course CHEM-4511: BIOL-6611 cannot be satisfied without it",
-     "fix": "CHEM-3511"
+     "message": "unknown course CHEM-4511: BIOL-6611 cannot be satisfied without it"
     },
     {
      "course": "BIOL-6765",
@@ -4429,8 +4393,7 @@
      "course": "BIOL-6765",
      "code": "EAS-3620",
      "line": 1677,
-     "message": "unknown course EAS-3620: BIOL-6765 cannot be satisfied without it",
-     "fix": "EAS-3600"
+     "message": "unknown course EAS-3620: BIOL-6765 cannot be satisfied without it"
     },
     {
      "course": "BIOS-4510",
@@ -4449,85 +4412,73 @@
      "course": "BIOS-4510",
      "code": "BIOL-3450",
      "line": 2062,
-     "message": "unknown course BIOL-3450: BIOS-4510 cannot be satisfied without it",
-     "fix": "BIOL-6150"
+     "message": "unknown course BIOL-3450: BIOS-4510 cannot be satisfied without it"
     },
     {
      "course": "BIOS-4510",
      "code": "BIOL-2800",
      "line": 2062,
-     "message": "unknown course BIOL-2800: BIOS-4510 cannot be satisfied without it",
-     "fix": "BIOL-6600"
+     "message": "unknown course BIOL-2800: BIOS-4510 cannot be satisfied without it"
     },
     {
      "course": "BIOS-4510",
      "code": "BIOL-3450",
      "line": 2062,
-     "message": "unknown course BIOL-3450: BIOS-4510 cannot be satisfied without it",
-     "fix": "BIOL-6150"
+     "message": "unknown course BIOL-3450: BIOS-4510 cannot be satisfied without it"
     },
     {
      "course": "BMED-3500",
      "code": "BMED-2300",
      "line": 2250,
-     "message": "unknown course BMED-2300: BMED-3500 cannot be satisfied without it",
-     "fix": "BMED-2310"
+     "message": "unknown course BMED-2300: BMED-3500 cannot be satisfied without it"
     },
     {
      "course": "BMED-3500",
      "code": "ECE-2025",
      "line": 2250,
-     "message": "unknown course ECE-2025: BMED-3500 cannot be satisfied without it",
-     "fix": "ECE-2020"
+     "message": "unknown course ECE-2025: BMED-3500 cannot be satisfied without it"
     },
     {
      "course": "BMED-3500",
      "code": "MATH-3770",
      "line": 2250,
-     "message": "unknown course MATH-3770: BMED-3500 cannot be satisfied without it",
-     "fix": "MATH-3670"
+     "message": "unknown course MATH-3770: BMED-3500 cannot be satisfied without it"
     },
     {
      "course": "BMED-4739",
      "code": "BMED-3400",
      "line": 2303,
-     "message": "unknown course BMED-3400: BMED-4739 cannot be satisfied without it",
-     "fix": "BMED-2400"
+     "message": "unknown course BMED-3400: BMED-4739 cannot be satisfied without it"
     },
     {
      "course": "BMED-4758",
      "code": "BMED-3400",
      "line": 2333,
-     "message": "unknown course BMED-3400: BMED-4758 cannot be satisfied without it",
-     "fix": "BMED-2400"
+     "message": "unknown course BMED-3400: BMED-4758 cannot be satisfied without it"
     },
     {
      "course": "BMED-6210",
      "code": "BMED-4750",
      "line": 2415,
-     "message": "unknown course BMED-4750: BMED-6210 cannot be satisfied without it",
-     "fix": "BMED-4740"
+     "message": "unknown course BMED-4750: BMED-6210 cannot be satisfied without it"
     },
     {
      "course": "BMED-6739",
      "code": "BMED-3400",
      "line": 2476,
-     "message": "unknown course BMED-3400: BMED-6739 cannot be satisfied without it",
-     "fix": "BMED-2400"
+     "message": "unknown course BMED-3400: BMED-6739 cannot be satisfied without it"
     },
     {
      "course": "CEE-4406",
      "code": "CEE-4405",
      "line": 2867,
-     "message": "unknown course CEE-4405: CEE-4406 cannot be satisfied without it",
-     "fix": "CEE-4005"
+     "message": "unknown course CEE-4405: CEE-4406 cannot be satisfied without it"
     },
     {
      "course": "CEE-4600",
      "code": "CEE-1770",
      "line": 2907,
-     "message": "unknown course CEE-1770: CEE-4600 cannot be satisfied without it",
-     "fix": "CEE-1070"
+     "message": "unknown course CEE-1770: CEE-4600 cannot be satisfied without it"
     },
     {
      "course": "CEE-4600",
@@ -4546,99 +4497,85 @@
      "course": "CEE-4600",
      "code": "AE-1770",
      "line": 2907,
-     "message": "unknown course AE-1770: CEE-4600 cannot be satisfied without it",
-     "fix": "AE-4760"
+     "message": "unknown course AE-1770: CEE-4600 cannot be satisfied without it"
     },
     {
      "course": "CEE-6130",
      "code": "CEE-6100",
      "line": 2967,
-     "message": "unknown course CEE-6100: CEE-6130 cannot be satisfied without it",
-     "fix": "CEE-4100"
+     "message": "unknown course CEE-6100: CEE-6130 cannot be satisfied without it"
     },
     {
      "course": "CEE-6140",
      "code": "CEE-4110",
      "line": 2972,
-     "message": "unknown course CEE-4110: CEE-6140 cannot be satisfied without it",
-     "fix": "CEE-4100"
+     "message": "unknown course CEE-4110: CEE-6140 cannot be satisfied without it"
     },
     {
      "course": "CEE-6402",
      "code": "CEE-4400",
      "line": 3096,
-     "message": "unknown course CEE-4400: CEE-6402 cannot be satisfied without it",
-     "fix": "CEE-3400"
+     "message": "unknown course CEE-4400: CEE-6402 cannot be satisfied without it"
     },
     {
      "course": "CEE-6421",
      "code": "CEE-4400",
      "line": 3101,
-     "message": "unknown course CEE-4400: CEE-6421 cannot be satisfied without it",
-     "fix": "CEE-3400"
+     "message": "unknown course CEE-4400: CEE-6421 cannot be satisfied without it"
     },
     {
      "course": "CEE-6451",
      "code": "CEE-6751",
      "line": 3123,
-     "message": "unknown course CEE-6751: CEE-6451 cannot be satisfied without it",
-     "fix": "CEE-6251"
+     "message": "unknown course CEE-6751: CEE-6451 cannot be satisfied without it"
     },
     {
      "course": "CEE-6451",
      "code": "EAS-6751",
      "line": 3123,
-     "message": "unknown course EAS-6751: CEE-6451 cannot be satisfied without it",
-     "fix": "EAS-2551"
+     "message": "unknown course EAS-6751: CEE-6451 cannot be satisfied without it"
     },
     {
      "course": "CEE-6511",
      "code": "MATH-3770",
      "line": 3151,
-     "message": "unknown course MATH-3770: CEE-6511 cannot be satisfied without it",
-     "fix": "MATH-3670"
+     "message": "unknown course MATH-3770: CEE-6511 cannot be satisfied without it"
     },
     {
      "course": "CEE-6511",
      "code": "CEE-6510",
      "line": 3151,
-     "message": "unknown course CEE-6510: CEE-6511 cannot be satisfied without it",
-     "fix": "CEE-4510"
+     "message": "unknown course CEE-6510: CEE-6511 cannot be satisfied without it"
     },
     {
      "course": "CEE-6549",
      "code": "MATH-3770",
      "line": 3193,
-     "message": "unknown course MATH-3770: CEE-6549 cannot be satisfied without it",
-     "fix": "MATH-3670"
+     "message": "unknown course MATH-3770: CEE-6549 cannot be satisfied without it"
     },
     {
      "course": "CEE-6549",
      "code": "CEE-6510",
      "line": 3193,
-     "message": "unknown course CEE-6510: CEE-6549 cannot be satisfied without it",
-     "fix": "CEE-4510"
+     "message": "unknown course CEE-6510: CEE-6549 cannot be satisfied without it"
     },
     {
      "course": "CEE-6601",
      "code": "CEE-3001",
      "line": 3210,
-     "message": "unknown course CEE-3001: CEE-6601 cannot be satisfied without it",
-     "fix": "CEE-3000"
+     "message": "unknown course CEE-3001: CEE-6601 cannot be satisfied without it"
     },
     {
      "course": "CHBE-4030",
      "code": "CHBE-2130",
      "line": 3408,
-     "message": "unknown course CHBE-2130: CHBE-4030 cannot be satisfied without it",
-     "fix": "CHBE-2100"
+     "message": "unknown course CHBE-2130: CHBE-4030 cannot be satisfied without it"
     },
     {
      "course": "CHBE-4030",
      "code": "CHBE-2120",
      "line": 3408,
-     "message": "unknown course CHBE-2120: CHBE-4030 cannot be satisfied without it",
-     "fix": "CHBE-2100"
+     "message": "unknown course CHBE-2120: CHBE-4030 cannot be satisfied without it"
     },
     {
      "course": "CHBE-4743",
@@ -4651,22 +4588,19 @@
      "course": "CHBE-4743",
      "code": "CHEM-2313",
      "line": 3496,
-     "message": "unknown course CHEM-2313: CHBE-4743 cannot be satisfied without it",
-     "fix": "CHEM-2311"
+     "message": "unknown course CHEM-2313: CHBE-4743 cannot be satisfied without it"
     },
     {
      "course": "CHBE-4791",
      "code": "ME-3201",
      "line": 3545,
-     "message": "unknown course ME-3201: CHBE-4791 cannot be satisfied without it",
-     "fix": "ME-6201"
+     "message": "unknown course ME-3201: CHBE-4791 cannot be satisfied without it"
     },
     {
      "course": "CHBE-6768",
      "code": "CHBE-4776",
      "line": 3662,
-     "message": "unknown course CHBE-4776: CHBE-6768 cannot be satisfied without it",
-     "fix": "CHBE-4746"
+     "message": "unknown course CHBE-4776: CHBE-6768 cannot be satisfied without it"
     },
     {
      "course": "CHBE-6768",
@@ -4679,15 +4613,13 @@
      "course": "CHBE-6768",
      "code": "ME-4776",
      "line": 3662,
-     "message": "unknown course ME-4776: CHBE-6768 cannot be satisfied without it",
-     "fix": "ME-4766"
+     "message": "unknown course ME-4776: CHBE-6768 cannot be satisfied without it"
     },
     {
      "course": "CHBE-6768",
      "code": "MSE-4776",
      "line": 3662,
-     "message": "unknown course MSE-4776: CHBE-6768 cannot be satisfied without it",
-     "fix": "MSE-4766"
+     "message": "unknown course MSE-4776: CHBE-6768 cannot be satisfied without it"
     },
     {
      "course": "CHBE-6768",
@@ -4699,22 +4631,19 @@
      "course": "CHBE-7772",
      "code": "ME-3201",
      "line": 3693,
-     "message": "unknown course ME-3201: CHBE-7772 cannot be satisfied without it",
-     "fix": "ME-6201"
+     "message": "unknown course ME-3201: CHBE-7772 cannot be satisfied without it"
     },
     {
      "course": "CHBE-7772",
      "code": "MSE-3005",
      "line": 3693,
-     "message": "unknown course MSE-3005: CHBE-7772 cannot be satisfied without it",
-     "fix": "MSE-3001"
+     "message": "unknown course MSE-3005: CHBE-7772 cannot be satisfied without it"
     },
     {
      "course": "CP-6331",
      "code": "CP-6311",
      "line": 4572,
-     "message": "unknown course CP-6311: CP-6331 cannot be satisfied without it",
-     "fix": "CP-6331"
+     "message": "unknown course CP-6311: CP-6331 cannot be satisfied without it"
     },
     {
      "course": "CP-6834",
@@ -4727,78 +4656,67 @@
      "course": "CP-8200",
      "code": "CP-6012",
      "line": 4709,
-     "message": "unknown course CP-6012: CP-8200 cannot be satisfied without it",
-     "fix": "CP-6112"
+     "message": "unknown course CP-6012: CP-8200 cannot be satisfied without it"
     },
     {
      "course": "CS-3312",
      "code": "LMC-3432",
      "line": 4920,
-     "message": "unknown course LMC-3432: CS-3312 cannot be satisfied without it",
-     "fix": "LMC-3402"
+     "message": "unknown course LMC-3432: CS-3312 cannot be satisfied without it"
     },
     {
      "course": "CS-6238",
      "code": "CS-4235",
      "line": 5307,
-     "message": "unknown course CS-4235: CS-6238 cannot be satisfied without it",
-     "fix": "CS-3235"
+     "message": "unknown course CS-4235: CS-6238 cannot be satisfied without it"
     },
     {
      "course": "CS-6260",
      "code": "CS-4235",
      "line": 5330,
-     "message": "unknown course CS-4235: CS-6260 cannot be satisfied without it",
-     "fix": "CS-3235"
+     "message": "unknown course CS-4235: CS-6260 cannot be satisfied without it"
     },
     {
      "course": "CS-6262",
      "code": "CS-4235",
      "line": 5339,
-     "message": "unknown course CS-4235: CS-6262 cannot be satisfied without it",
-     "fix": "CS-3235"
+     "message": "unknown course CS-4235: CS-6262 cannot be satisfied without it"
     },
     {
      "course": "CS-6452",
      "code": "CS-4452",
      "line": 5431,
-     "message": "unknown course CS-4452: CS-6452 cannot be satisfied without it",
-     "fix": "CS-4455"
+     "message": "unknown course CS-4452: CS-6452 cannot be satisfied without it"
     },
     {
      "course": "CS-6491",
      "code": "CS-4451",
      "line": 5473,
-     "message": "unknown course CS-4451: CS-6491 cannot be satisfied without it",
-     "fix": "CS-3451"
+     "message": "unknown course CS-4451: CS-6491 cannot be satisfied without it"
     },
     {
      "course": "CS-6601",
      "code": "CS-2600",
      "line": 5490,
-     "message": "unknown course CS-2600: CS-6601 cannot be satisfied without it",
-     "fix": "CS-2200"
+     "message": "unknown course CS-2600: CS-6601 cannot be satisfied without it"
     },
     {
      "course": "CS-6725",
      "code": "CS-4235",
      "line": 5512,
-     "message": "unknown course CS-4235: CS-6725 cannot be satisfied without it",
-     "fix": "CS-3235"
+     "message": "unknown course CS-4235: CS-6725 cannot be satisfied without it"
     },
     {
      "course": "CS-7496",
      "code": "CS-4451",
      "line": 5634,
-     "message": "unknown course CS-4451: CS-7496 cannot be satisfied without it",
-     "fix": "CS-3451"
+     "message": "unknown course CS-4451: CS-7496 cannot be satisfied without it"
     },
     {
      "course": "CS-7630",
      "code": "CS-4600",
      "line": 5652,
-     "message": "unknown course CS-4600: CS-7630 cannot be satisfied without it",
-     "fix": "CS-3600"
+     "message": "unknown course CS-4600: CS-7630 cannot be satisfied without it"
     },
     {
      "course": "CSE-6242",
@@ -4832,8 +4750,7 @@
      "course": "CSE-6730",
      "code": "CS-1372",
      "line": 5880,
-     "message": "unknown course CS-1372: CSE-6730 cannot be satisfied without it",
-     "fix": "CS-1332"
+     "message": "unknown course CS-1372: CSE-6730 cannot be satisfied without it"
     },
     {
      "course": "CSE-6740",
@@ -4846,8 +4763,7 @@
      "course": "CSE-6740",
      "code": "MATH-2411",
      "line": 5885,
-     "message": "unknown course MATH-2411: CSE-6740 cannot be satisfied without it",
-     "fix": "MATH-1111"
+     "message": "unknown course MATH-2411: CSE-6740 cannot be satisfied without it"
     },
     {
      "course": "CSE-6740",
@@ -4860,85 +4776,73 @@
      "course": "CSE-6740",
      "code": "CS-1372",
      "line": 5885,
-     "message": "unknown course CS-1372: CSE-6740 cannot be satisfied without it",
-     "fix": "CS-1332"
+     "message": "unknown course CS-1372: CSE-6740 cannot be satisfied without it"
     },
     {
      "course": "EAS-6212",
      "code": "EAS-6211",
      "line": 6268,
-     "message": "unknown course EAS-6211: EAS-6212 cannot be satisfied without it",
-     "fix": "EAS-6212"
+     "message": "unknown course EAS-6211: EAS-6212 cannot be satisfied without it"
     },
     {
      "course": "EAS-6214",
      "code": "EAS-6211",
      "line": 6273,
-     "message": "unknown course EAS-6211: EAS-6214 cannot be satisfied without it",
-     "fix": "EAS-6212"
+     "message": "unknown course EAS-6211: EAS-6214 cannot be satisfied without it"
     },
     {
      "course": "EAS-6765",
      "code": "EAS-3620",
      "line": 6362,
-     "message": "unknown course EAS-3620: EAS-6765 cannot be satisfied without it",
-     "fix": "EAS-3600"
+     "message": "unknown course EAS-3620: EAS-6765 cannot be satisfied without it"
     },
     {
      "course": "ECE-4147",
      "code": "ECE-4894",
      "line": 6685,
-     "message": "unknown course ECE-4894: ECE-4147 cannot be satisfied without it",
-     "fix": "ECE-4804"
+     "message": "unknown course ECE-4894: ECE-4147 cannot be satisfied without it"
     },
     {
      "course": "ECE-6140",
      "code": "ECE-3060",
      "line": 6999,
-     "message": "unknown course ECE-3060: ECE-6140 cannot be satisfied without it",
-     "fix": "ECE-3030"
+     "message": "unknown course ECE-3060: ECE-6140 cannot be satisfied without it"
     },
     {
      "course": "ECE-6435",
      "code": "ECE-3050",
      "line": 7140,
-     "message": "unknown course ECE-3050: ECE-6435 cannot be satisfied without it",
-     "fix": "ECE-3030"
+     "message": "unknown course ECE-3050: ECE-6435 cannot be satisfied without it"
     },
     {
      "course": "ECE-6458",
      "code": "ECE-3080",
      "line": 7172,
-     "message": "unknown course ECE-3080: ECE-6458 cannot be satisfied without it",
-     "fix": "ECE-3030"
+     "message": "unknown course ECE-3080: ECE-6458 cannot be satisfied without it"
     },
     {
      "course": "ECE-6605",
      "code": "ECE-3075",
      "line": 7271,
-     "message": "unknown course ECE-3075: ECE-6605 cannot be satisfied without it",
-     "fix": "ECE-3005"
+     "message": "unknown course ECE-3075: ECE-6605 cannot be satisfied without it"
     },
     {
      "course": "ECE-6747",
      "code": "ECE-4894",
      "line": 7299,
-     "message": "unknown course ECE-4894: ECE-6747 cannot be satisfied without it",
-     "fix": "ECE-4804"
+     "message": "unknown course ECE-4894: ECE-6747 cannot be satisfied without it"
     },
     {
      "course": "ECON-6160",
      "code": "ECON-6130",
      "line": 7707,
-     "message": "unknown course ECON-6130: ECON-6160 cannot be satisfied without it",
-     "fix": "ECON-6100"
+     "message": "unknown course ECON-6130: ECON-6160 cannot be satisfied without it"
     },
     {
      "course": "ECON-7102",
      "code": "ECON-7015",
      "line": 7792,
-     "message": "unknown course ECON-7015: ECON-7102 cannot be satisfied without it",
-     "fix": "ECON-7012"
+     "message": "unknown course ECON-7015: ECON-7102 cannot be satisfied without it"
     },
     {
      "course": "ECON-7102",
@@ -4951,22 +4855,19 @@
      "course": "ECON-7102",
      "code": "ECON-7032",
      "line": 7792,
-     "message": "unknown course ECON-7032: ECON-7102 cannot be satisfied without it",
-     "fix": "ECON-7012"
+     "message": "unknown course ECON-7032: ECON-7102 cannot be satisfied without it"
     },
     {
      "course": "ECON-7121",
      "code": "ECON-7015",
      "line": 7802,
-     "message": "unknown course ECON-7015: ECON-7121 cannot be satisfied without it",
-     "fix": "ECON-7012"
+     "message": "unknown course ECON-7015: ECON-7121 cannot be satisfied without it"
     },
     {
      "course": "HS-6400",
      "code": "HS-6100",
      "line": 8338,
-     "message": "unknown course HS-6100: HS-6400 cannot be satisfied without it",
-     "fix": "HS-6000"
+     "message": "unknown course HS-6100: HS-6400 cannot be satisfied without it"
     },
     {
      "course": "ID-1012",
@@ -4979,8 +4880,7 @@
      "course": "ID-1402",
      "code": "ID-1401",
      "line": 8833,
-     "message": "unknown course ID-1401: ID-1402 cannot be satisfied without it",
-     "fix": "ID-1101"
+     "message": "unknown course ID-1401: ID-1402 cannot be satisfied without it"
     },
     {
      "course": "ID-1419",
@@ -4993,22 +4893,19 @@
      "course": "ID-3032",
      "code": "ID-2022",
      "line": 8921,
-     "message": "unknown course ID-2022: ID-3032 cannot be satisfied without it",
-     "fix": "ID-2023"
+     "message": "unknown course ID-2022: ID-3032 cannot be satisfied without it"
     },
     {
      "course": "ID-3042",
      "code": "ID-2022",
      "line": 8931,
-     "message": "unknown course ID-2022: ID-3042 cannot be satisfied without it",
-     "fix": "ID-2023"
+     "message": "unknown course ID-2022: ID-3042 cannot be satisfied without it"
     },
     {
      "course": "ID-3052",
      "code": "ID-2022",
      "line": 8941,
-     "message": "unknown course ID-2022: ID-3052 cannot be satisfied without it",
-     "fix": "ID-2023"
+     "message": "unknown course ID-2022: ID-3052 cannot be satisfied without it"
     },
     {
      "course": "ID-3201",
@@ -5049,57 +4946,49 @@
      "course": "ISYE-6333",
      "code": "ISYE-6331",
      "line": 10113,
-     "message": "unknown course ISYE-6331: ISYE-6333 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6331: ISYE-6333 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6333",
      "code": "ISYE-6332",
      "line": 10113,
-     "message": "unknown course ISYE-6332: ISYE-6333 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6332: ISYE-6333 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6334",
      "code": "ISYE-6331",
      "line": 10118,
-     "message": "unknown course ISYE-6331: ISYE-6334 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6331: ISYE-6334 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6334",
      "code": "ISYE-6332",
      "line": 10118,
-     "message": "unknown course ISYE-6332: ISYE-6334 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6332: ISYE-6334 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6335",
      "code": "ISYE-6331",
      "line": 10123,
-     "message": "unknown course ISYE-6331: ISYE-6335 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6331: ISYE-6335 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6335",
      "code": "ISYE-6332",
      "line": 10123,
-     "message": "unknown course ISYE-6332: ISYE-6335 cannot be satisfied without it",
-     "fix": "ISYE-6333"
+     "message": "unknown course ISYE-6332: ISYE-6335 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6405",
      "code": "ISYE-6401",
      "line": 10185,
-     "message": "unknown course ISYE-6401: ISYE-6405 cannot be satisfied without it",
-     "fix": "ISYE-6201"
+     "message": "unknown course ISYE-6401: ISYE-6405 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6416",
      "code": "MATH-2028",
      "line": 10204,
-     "message": "unknown course MATH-2028: ISYE-6416 cannot be satisfied without it",
-     "fix": "MATH-4022"
+     "message": "unknown course MATH-2028: ISYE-6416 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6644",
@@ -5126,29 +5015,25 @@
      "course": "ISYE-6661",
      "code": "MATH-2406",
      "line": 10238,
-     "message": "unknown course MATH-2406: ISYE-6661 cannot be satisfied without it",
-     "fix": "MATH-2106"
+     "message": "unknown course MATH-2406: ISYE-6661 cannot be satisfied without it"
     },
     {
      "course": "ISYE-6669",
      "code": "ISYE-4231",
      "line": 10258,
-     "message": "unknown course ISYE-4231: ISYE-6669 cannot be satisfied without it",
-     "fix": "ISYE-4031"
+     "message": "unknown course ISYE-4231: ISYE-6669 cannot be satisfied without it"
     },
     {
      "course": "ISYE-7400",
      "code": "ISYE-6401",
      "line": 10357,
-     "message": "unknown course ISYE-6401: ISYE-7400 cannot be satisfied without it",
-     "fix": "ISYE-6201"
+     "message": "unknown course ISYE-6401: ISYE-7400 cannot be satisfied without it"
     },
     {
      "course": "ISYE-7401",
      "code": "ISYE-6401",
      "line": 10362,
-     "message": "unknown course ISYE-6401: ISYE-7401 cannot be satisfied without it",
-     "fix": "ISYE-6201"
+     "message": "unknown course ISYE-6401: ISYE-7401 cannot be satisfied without it"
     },
     {
      "course": "MATH-6307",
@@ -5182,8 +5067,7 @@
      "course": "MATH-6580",
      "code": "MATH-2406",
      "line": 11737,
-     "message": "unknown course MATH-2406: MATH-6580 cannot be satisfied without it",
-     "fix": "MATH-2106"
+     "message": "unknown course MATH-2406: MATH-6580 cannot be satisfied without it"
     },
     {
      "course": "MATH-6635",
@@ -5196,8 +5080,7 @@
      "course": "MATH-6635",
      "code": "MATH-3225",
      "line": 11742,
-     "message": "unknown course MATH-3225: MATH-6635 cannot be satisfied without it",
-     "fix": "MATH-3215"
+     "message": "unknown course MATH-3225: MATH-6635 cannot be satisfied without it"
     },
     {
      "course": "MATH-6646",
@@ -5217,22 +5100,19 @@
      "course": "MATH-6701",
      "code": "MATH-2406",
      "line": 11781,
-     "message": "unknown course MATH-2406: MATH-6701 cannot be satisfied without it",
-     "fix": "MATH-2106"
+     "message": "unknown course MATH-2406: MATH-6701 cannot be satisfied without it"
     },
     {
      "course": "ME-3180",
      "code": "AE-1770",
      "line": 11992,
-     "message": "unknown course AE-1770: ME-3180 cannot be satisfied without it",
-     "fix": "AE-4760"
+     "message": "unknown course AE-1770: ME-3180 cannot be satisfied without it"
     },
     {
      "course": "ME-3180",
      "code": "CEE-1770",
      "line": 11992,
-     "message": "unknown course CEE-1770: ME-3180 cannot be satisfied without it",
-     "fix": "CEE-1070"
+     "message": "unknown course CEE-1770: ME-3180 cannot be satisfied without it"
     },
     {
      "course": "ME-3180",
@@ -5245,15 +5125,13 @@
      "course": "ME-4315",
      "code": "AE-1770",
      "line": 12091,
-     "message": "unknown course AE-1770: ME-4315 cannot be satisfied without it",
-     "fix": "AE-4760"
+     "message": "unknown course AE-1770: ME-4315 cannot be satisfied without it"
     },
     {
      "course": "ME-4315",
      "code": "CEE-1770",
      "line": 12091,
-     "message": "unknown course CEE-1770: ME-4315 cannot be satisfied without it",
-     "fix": "CEE-1070"
+     "message": "unknown course CEE-1770: ME-4315 cannot be satisfied without it"
     },
     {
      "course": "ME-4315",
@@ -5280,8 +5158,7 @@
      "course": "ME-6407",
      "code": "ECE-3085",
      "line": 12400,
-     "message": "unknown course ECE-3085: ME-6407 cannot be satisfied without it",
-     "fix": "ECE-3005"
+     "message": "unknown course ECE-3085: ME-6407 cannot be satisfied without it"
     },
     {
      "course": "ME-6760",
@@ -5294,15 +5171,13 @@
      "course": "ME-6760",
      "code": "MATH-2413",
      "line": 12488,
-     "message": "unknown course MATH-2413: ME-6760 cannot be satisfied without it",
-     "fix": "MATH-1113"
+     "message": "unknown course MATH-2413: ME-6760 cannot be satisfied without it"
     },
     {
      "course": "ME-6768",
      "code": "CHBE-4776",
      "line": 12507,
-     "message": "unknown course CHBE-4776: ME-6768 cannot be satisfied without it",
-     "fix": "CHBE-4746"
+     "message": "unknown course CHBE-4776: ME-6768 cannot be satisfied without it"
     },
     {
      "course": "ME-6768",
@@ -5315,15 +5190,13 @@
      "course": "ME-6768",
      "code": "ME-4776",
      "line": 12507,
-     "message": "unknown course ME-4776: ME-6768 cannot be satisfied without it",
-     "fix": "ME-4766"
+     "message": "unknown course ME-4776: ME-6768 cannot be satisfied without it"
     },
     {
      "course": "ME-6768",
      "code": "MSE-4776",
      "line": 12507,
-     "message": "unknown course MSE-4776: ME-6768 cannot be satisfied without it",
-     "fix": "MSE-4766"
+     "message": "unknown course MSE-4776: ME-6768 cannot be satisfied without it"
     },
     {
      "course": "ME-6768",
@@ -5335,15 +5208,13 @@
      "course": "ME-7772",
      "code": "ME-3201",
      "line": 12603,
-     "message": "unknown course ME-3201: ME-7772 cannot be satisfied without it",
-     "fix": "ME-6201"
+     "message": "unknown course ME-3201: ME-7772 cannot be satisfied without it"
     },
     {
      "course": "ME-7772",
      "code": "MSE-3005",
      "line": 12603,
-     "message": "unknown course MSE-3005: ME-7772 cannot be satisfied without it",
-     "fix": "MSE-3001"
+     "message": "unknown course MSE-3005: ME-7772 cannot be satisfied without it"
     },
     {
      "course": "MLDR-6800",
@@ -5356,8 +5227,7 @@
      "course": "MLDR-6800",
      "code": "CHBE-6701",
      "line": 13854,
-     "message": "unknown course CHBE-6701: MLDR-6800 cannot be satisfied without it",
-     "fix": "CHBE-6001"
+     "message": "unknown course CHBE-6701: MLDR-6800 cannot be satisfied without it"
     },
     {
      "course": "MP-6300",
@@ -5370,8 +5240,7 @@
      "course": "MSE-4791",
      "code": "MSE-3005",
      "line": 14172,
-     "message": "unknown course MSE-3005: MSE-4791 cannot be satisfied without it",
-     "fix": "MSE-3001"
+     "message": "unknown course MSE-3005: MSE-4791 cannot be satisfied without it"
     },
     {
      "course": "MSE-6110",
@@ -5384,15 +5253,13 @@
      "course": "MSE-6403",
      "code": "MSE-6401",
      "line": 14223,
-     "message": "unknown course MSE-6401: MSE-6403 cannot be satisfied without it",
-     "fix": "MSE-6402"
+     "message": "unknown course MSE-6401: MSE-6403 cannot be satisfied without it"
     },
     {
      "course": "MSE-6768",
      "code": "CHBE-4776",
      "line": 14282,
-     "message": "unknown course CHBE-4776: MSE-6768 cannot be satisfied without it",
-     "fix": "CHBE-4746"
+     "message": "unknown course CHBE-4776: MSE-6768 cannot be satisfied without it"
     },
     {
      "course": "MSE-6768",
@@ -5405,15 +5272,13 @@
      "course": "MSE-6768",
      "code": "ME-4776",
      "line": 14282,
-     "message": "unknown course ME-4776: MSE-6768 cannot be satisfied without it",
-     "fix": "ME-4766"
+     "message": "unknown course ME-4776: MSE-6768 cannot be satisfied without it"
     },
     {
      "course": "MSE-6768",
      "code": "MSE-4776",
      "line": 14282,
-     "message": "unknown course MSE-4776: MSE-6768 cannot be satisfied without it",
-     "fix": "MSE-4766"
+     "message": "unknown course MSE-4776: MSE-6768 cannot be satisfied without it"
     },
     {
      "course": "MSE-6768",
@@ -5425,22 +5290,19 @@
      "course": "MSE-7771",
      "code": "MSE-4777",
      "line": 14313,
-     "message": "unknown course MSE-4777: MSE-7771 cannot be satisfied without it",
-     "fix": "MSE-4775"
+     "message": "unknown course MSE-4777: MSE-7771 cannot be satisfied without it"
     },
     {
      "course": "MSE-7772",
      "code": "ME-3201",
      "line": 14318,
-     "message": "unknown course ME-3201: MSE-7772 cannot be satisfied without it",
-     "fix": "ME-6201"
+     "message": "unknown course ME-3201: MSE-7772 cannot be satisfied without it"
     },
     {
      "course": "MSE-7772",
      "code": "MSE-3005",
      "line": 14318,
-     "message": "unknown course MSE-3005: MSE-7772 cannot be satisfied without it",
-     "fix": "MSE-3001"
+     "message": "unknown course MSE-3005: MSE-7772 cannot be satisfied without it"
     },
     {
      "course": "MUSI-4705",
@@ -5453,8 +5315,7 @@
      "course": "MUSI-6203",
      "code": "MUSI-3500",
      "line": 14621,
-     "message": "unknown course MUSI-3500: MUSI-6203 cannot be satisfied without it",
-     "fix": "MUSI-2700"
+     "message": "unknown course MUSI-3500: MUSI-6203 cannot be satisfied without it"
     },
     {
      "course": "NRE-3112",
@@ -5467,50 +5328,43 @@
      "course": "NRE-3208",
      "code": "MATH-3552",
      "line": 14872,
-     "message": "unknown course MATH-3552: NRE-3208 cannot be satisfied without it",
-     "fix": "MATH-1552"
+     "message": "unknown course MATH-3552: NRE-3208 cannot be satisfied without it"
     },
     {
      "course": "NRE-3208",
      "code": "NRE-2301",
      "line": 14872,
-     "message": "unknown course NRE-2301: NRE-3208 cannot be satisfied without it",
-     "fix": "NRE-3301"
+     "message": "unknown course NRE-2301: NRE-3208 cannot be satisfied without it"
     },
     {
      "course": "NRE-3316",
      "code": "NRE-2301",
      "line": 14882,
-     "message": "unknown course NRE-2301: NRE-3316 cannot be satisfied without it",
-     "fix": "NRE-3301"
+     "message": "unknown course NRE-2301: NRE-3316 cannot be satisfied without it"
     },
     {
      "course": "NRE-4234",
      "code": "NRE-4204",
      "line": 14897,
-     "message": "unknown course NRE-4204: NRE-4234 cannot be satisfied without it",
-     "fix": "NRE-4214"
+     "message": "unknown course NRE-4204: NRE-4234 cannot be satisfied without it"
     },
     {
      "course": "NRE-4407",
      "code": "NRE-2301",
      "line": 14922,
-     "message": "unknown course NRE-2301: NRE-4407 cannot be satisfied without it",
-     "fix": "NRE-3301"
+     "message": "unknown course NRE-2301: NRE-4407 cannot be satisfied without it"
     },
     {
      "course": "NRE-6401",
      "code": "NRE-6102",
      "line": 14980,
-     "message": "unknown course NRE-6102: NRE-6401 cannot be satisfied without it",
-     "fix": "NRE-6101"
+     "message": "unknown course NRE-6102: NRE-6401 cannot be satisfied without it"
     },
     {
      "course": "NRE-7203",
      "code": "NRE-6102",
      "line": 15010,
-     "message": "unknown course NRE-6102: NRE-7203 cannot be satisfied without it",
-     "fix": "NRE-6101"
+     "message": "unknown course NRE-6102: NRE-7203 cannot be satisfied without it"
     }
    ]
   },

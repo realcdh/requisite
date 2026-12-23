@@ -1,0 +1,23 @@
+name: Requisite catalog check
+description: Type-check a .req course catalog and annotate the defects on the pull request.
+inputs:
+  file:
+    description: The .req file to check
+    required: true
+  baseline:
+    description: Git ref to compare with (for example origin/main). Only defects that are new since then are reported. Needs actions/checkout with fetch-depth 0.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILE: ${{ inputs.file }}
+        BASE: ${{ inputs.baseline }}
+      run: |
+        args=(--github)
+        if [ -n "$BASE" ]; then
+          git worktree add --quiet --detach "$RUNNER_TEMP/requisite-base" "$BASE"
+          args+=(--baseline "$RUNNER_TEMP/requisite-base/$FILE")
+        fi
+        node "$GITHUB_ACTION_PATH/bin/req.js" check "$FILE" "${args[@]}"

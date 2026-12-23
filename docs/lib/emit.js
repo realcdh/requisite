@@ -1,6 +1,6 @@
 // Emitters: JSON IR, Graphviz DOT, Markdown plan table.
 
-import { stripSpans, printExpr } from './printer.js';
+import { stripSpans, printExpr, countHead } from './printer.js';
 import { referencedCourses, termName } from './model.js';
 
 export const IR_VERSION = 1;
@@ -50,7 +50,7 @@ export function toDOT(m, opts = {}) {
   const emitExpr = (e, target, dashed) => {
     if (e.kind === 'and' || e.kind === 'or' || e.kind === 'nof' || e.kind === 'units') {
       const id = `op${n++}`;
-      const label = e.kind === 'nof' ? `${e.n} OF` : e.kind === 'units' ? `${e.n} UNITS` : e.kind.toUpperCase();
+      const label = e.kind === 'nof' ? countHead(e).toUpperCase() : e.kind === 'units' ? `${e.n} UNITS` : e.kind.toUpperCase();
       lines.push(`  ${id} [label=${q(label)}, shape=${e.kind === 'and' ? 'box' : 'ellipse'}, style=filled, fillcolor=${e.kind === 'and' ? '"#e8eefc"' : '"#fdf0e0"'}];`);
       lines.push(`  ${id} -> ${q(target)}${dashed ? ' [style=dashed]' : ''};`);
       for (const c of e.items) emitExpr(c, id, false);
@@ -118,7 +118,7 @@ export function auditReport(r, given = []) {
       const x = l.missing;
       const list = (items) => items.slice(0, 8).map((c) => (c.items && c.kind !== 'nof' && c.kind !== 'units' ? `(${shortExpr(c)})` : shortExpr(c))).join(', ')
         + (items.length > 8 ? `, … ${items.length - 8} more` : '');
-      more = x.kind === 'nof' ? ` — ${x.n} more of: ${list(x.items)}`
+      more = x.kind === 'nof' ? ` — ${x.n} more${x.distinct ? ' distinct' : ''} of: ${list(x.items)}`
         : x.kind === 'units' ? ` — ${x.n} more units from: ${list(x.items)}`
           : ` — still needs ${shortExpr(x)}`;
     }

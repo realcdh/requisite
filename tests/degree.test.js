@@ -7,7 +7,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse, analyze, print, printExpr, stripSpans, audit, runAsk, canTake, compileJS, loadCompiled, formatAnswer } from '../src/index.js';
+import { creditDistinct } from '../src/interp.js';
 import { importFireRoadReqs } from '../importers/fireroad_reqs.js';
+import { check } from '../src/check.js';
 import { rng, randomExpr, randomDegree, randomProgram } from '../scripts/lib/gen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,13 +71,13 @@ test('print: canonical form round-trips and long lines wrap only between options
 test('property: 2,000 random degrees and count expressions print -> parse to the same AST (seeded)', () => {
   const r = rng(2026);
   for (let i = 0; i < 2000; i++) {
-    const decls = [...randomProgram(r), randomDegree(r)];
+    const decls = [...randomProgram(r), randomDegree(r, null, 'distinct')];
     const text = print({ decls, comments: [] });
     const back = parse(text);
     assert.equal(back.diagnostics.length, 0, `parse errors for:\n${text}`);
     assert.deepStrictEqual(stripSpans(back.decls), decls, text);
     assert.equal(print(back), text);
-    const e = randomExpr(r, 4, null, true);
+    const e = randomExpr(r, 4, null, 'distinct');
     assert.deepStrictEqual(stripSpans(parse(`group X.X = ${printExpr(e)}`).decls[0].expr), e);
   }
 });
@@ -169,19 +171,20 @@ function randomHistory(r, pool) {
 test('differential: random catalogs with counts in needs, with and degree lines x histories (seed 20261212)', async () => {
   const r = rng(20261212);
   let checks = 0;
-  for (let k = 0; k < 40; k++) {
+  for (let k = 0; k < 80; k++) {
+    const counts = k < 40 ? true : 'distinct';
     const codes = Array.from({ length: 10 }, (_, i) => `C.${i}`);
     const pool = [...codes, 'G.A', 'X.9'];
-    const decls = [{ kind: 'group', name: 'G.A', expr: randomExpr(r, 2, codes, true) }];
+    const decls = [{ kind: 'group', name: 'G.A', expr: randomExpr(r, 2, codes, counts) }];
     for (const c of codes) {
-      decls.push({ kind: 'course', code: c, title: null, needs: r.chance(0.6) ? randomExpr(r, 3, pool, true) : null, with: r.chance(0.2) ? randomExpr(r, 2, pool, true) : null, offered: null, units: r.chance(0.8) ? r.pick([3, 6, 9, 12, 1.5]) : null, was: [], retired: null });
+      decls.push({ kind: 'course', code: c, title: null, needs: r.chance(0.6) ? randomExpr(r, 3, pool, counts) : null, with: r.chance(0.2) ? randomExpr(r, 2, pool, counts) : null, offered: null, units: r.chance(0.8) ? r.pick([3, 6, 9, 12, 1.5]) : null, was: [], retired: null });
     }
-    decls.push(randomDegree(r, pool), randomDegree(r, pool));
+    decls.push(randomDegree(r, pool, counts), randomDegree(r, pool, counts));
     const m = analyze(print({ decls, comments: [] }), 'rand.req').model;
     const hs = Array.from({ length: 60 }, () => randomHistory(r, [...codes, 'X.9']));
     checks += await differential(m, hs);
   }
-  assert.ok(checks > 20000, String(checks));
+  assert.ok(checks > 40000, String(checks));
 });
 
 test('differential: examples/degree.req and the imported MIT lists x 100 histories', async () => {
@@ -221,10 +224,73 @@ test('FireRoad requirements importer: exact and approximate translations', () =>
   assert.equal(r.code, 'MIT.majorX');
   assert.deepEqual(r.decl.lines.map((l) => printExpr(l.expr)), [
     '6.1 and (6.2 or 6.3)', '2 of (6.1, 6.2, 6.3)', 'units 24 from (6.1, GIR.CAL1)', 'note "One subject of at least 6 units"', '6.C01.6.S052',
-    '2 of (6.1, 6.2, 6.3) and 2 of ((6.1 or 6.2), (6.2 or 6.3))',
+    '2 distinct of ((6.1 or 6.2), (6.2 or 6.3))',
   ]);
   assert.deepEqual(r.stats.malformedCodes, ['6.C01.6.S052']);
-  assert.equal(r.approximations.length, 1);
+  assert.equal(r.approximations.length, 0);
+  assert.deepEqual(r.readings, ['Cats']);
+});
+
+test('FireRoad requirements importer: optional parts, capped categories, nested categories', () => {
+  const at = (type, cutoff) => ({ cutoff, criterion: 'subjects', type });
+  const any = (threshold, ...reqs) => ({ 'connection-type': 'any', threshold, reqs: reqs.map((x) => (typeof x === 'string' ? { req: x } : x)) });
+  const all = (threshold, ...reqs) => ({ ...any(threshold, ...reqs), 'connection-type': 'all' });
+  const tr = (n) => { const r = importFireRoadReqs({ reqs: [n] }); return [printExpr(r.decl.lines[0].expr), r.approximations.length]; };
+  assert.deepEqual(tr(any(at('GTE', 0), '6.1', '6.2')), ['0 of (6.1, 6.2)', 0]);
+  assert.deepEqual(tr(all(undefined, '6.1', any(at('GTE', 0), '6.2', '6.3'))), ['6.1 and 0 of (6.2, 6.3)', 0]);
+  assert.deepEqual(tr(all(at('GTE', 2), any(at('GTE', 1), '6.1', '6.2'), any(at('GTE', 0), '6.3', '6.4'))), ['2 of (6.1, 6.2, 6.3, 6.4) and 1 of ((6.1 or 6.2))', 0]);
+  assert.deepEqual(tr(any(at('GTE', 2), '6.1', any(at('LTE', 1), '6.2', '6.3'))), ['2 of (6.1, (6.2 or 6.3))', 0]);
+  assert.deepEqual(tr(any(at('LTE', 2), '6.1', '6.2', '6.3')), ['6.1 or 6.2 or 6.3', 1]);
+  // "select any from at least 2 categories": GT 1, and no subject count of its own
+  const cats = any(undefined, any(undefined, '6.1', '6.2'), any(undefined, '6.3', '6.4'), '6.5');
+  assert.deepEqual(tr({ ...cats, 'distinct-threshold': at('GT', 1) }), ['2 of ((6.1 or 6.2), (6.3 or 6.4), 6.5)', 0]);
+});
+
+test('results/fireroad_diff*.json: exact lines agree with FireRoad read as worded', () => {
+  for (const f of ['fireroad_diff.json', 'fireroad_diff_2026-12-23.json'])
+    assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, 'results', f), 'utf8')).runs.asWorded.kinds.exact.differ, 0, f);
+});
+
+// ---------------------------------------------------------------- N distinct of
+test('N distinct of: one course fills one option; audit, planner, checker', () => {
+  const src = (e) => `course 6.1 "a"\ncourse 6.2 "b"\ncourse 6.3 "c"\ncourse 6.4 "d"\ndegree D-1\n  require ${e}\n`;
+  const met = (e, ...taken) => audit(model(src(e)), 'D-1', new Set(taken)).met;
+  const two = '((6.1 or 6.2), (6.1 or 6.3))';
+  assert.equal(met(`2 of ${two}`, '6.1'), true);
+  assert.equal(met(`2 distinct of ${two}`, '6.1'), false);
+  assert.equal(met(`2 distinct of ${two}`, '6.1', '6.3'), true);
+  assert.equal(met('2 distinct of (2 of (6.1, 6.2), (6.2 or 6.3))', '6.1', '6.2'), false, 'a nested count takes its own courses');
+  assert.equal(met('2 distinct of (2 of (6.1, 6.2), (6.2 or 6.3))', '6.1', '6.2', '6.3'), true);
+  const m = analyze(`${src(`2 distinct of ${two}`)}course 6.9 "z"\n  needs 2 distinct of ${two}\n`, 'd.req').model;
+  assert.equal(runAsk(m, parse('ask path 6.9').decls[0]).courses.length, 3, 'two different courses, then 6.9');
+  const aud = parse('ask audit D-1 given 6.1').decls[0];
+  assert.match(formatAnswer(aud, runAsk(m, aud)), /1 more distinct of/);
+  assert.deepEqual(codes(src(`3 distinct of ((6.1 or 6.2), (6.2 or 6.1), 6.1)`)).includes('E275'), true);
+  assert.deepEqual(codes(src(`2 distinct of ${two}`)), []);
+  assert.deepEqual(codes(src(`0 of ${two}`)), [], 'nothing to count twice');
+  const d = analyze(src(`2 of ${two}`), 'd.req').diagnostics.find((x) => x.code === 'W277');
+  const fixed = src(`2 of ${two}`).split('');
+  fixed.splice(d.fix.span.start.offset, d.fix.span.end.offset - d.fix.span.start.offset, d.fix.replacement);
+  assert.equal(fixed.join(''), src(`2 distinct of ${two}`), 'the quick fix writes valid source');
+});
+
+test('property: creditDistinct equals brute force on 3,000 random instances (seeded)', () => {
+  const r = rng(20261223);
+  const brute = ([x, ...rest], used = new Set()) => {
+    if (!x) return 0;
+    let best = brute(rest, used);
+    const [cs, k] = x;
+    const pick = (i, left, u) => {
+      if (!left) { best = Math.max(best, 1 + brute(rest, u)); return; }
+      for (; cs && i < cs.length; i++) if (!u.has(cs[i])) pick(i + 1, left - 1, new Set(u).add(cs[i]));
+    };
+    pick(0, k, used);
+    return best;
+  };
+  for (let i = 0; i < 3000; i++) {
+    const xs = Array.from({ length: 1 + r.int(5) }, () => [r.chance(0.1) ? null : ['a', 'b', 'c', 'd', 'e', 'f'].filter(() => r.chance(0.45)), r.chance(0.7) ? 1 : 2]);
+    assert.equal(creditDistinct(xs), brute(xs), JSON.stringify(xs));
+  }
 });
 
 test('imported MIT lists are canonical and check with the recorded counts', () => {
@@ -251,4 +317,11 @@ test('CLI: req audit prints a report and exits 1 while the degree is incomplete'
   const b = run(['audit', 'examples/degree.req', '--degree', '6-3', '--given', all, '--json']);
   assert.equal(b.code, 0);
   assert.equal(JSON.parse(b.out).met, true);
+});
+
+test('an unknown number that is equally close to several courses gets no replacement', () => {
+  const src = (n) => `course 6.5310\ncourse 6.5350\ncourse 21G.401\ndegree X-1\n  require "L" 1 of (6.5310, ${n})\n`;
+  const fixOf = (n) => check(parse(src(n), 't.req').decls).diagnostics.find((d) => d.code === 'W271').fix;
+  assert.equal(fixOf('6.5370'), undefined);
+  assert.equal(fixOf('21G.411').replacement, '21G.401');
 });

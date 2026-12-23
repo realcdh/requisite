@@ -1,0 +1,14 @@
+{
+  "name": "Requisite",
+  "scopeName": "source.requisite",
+  "patterns": [
+    { "name": "comment.line.number-sign.requisite", "match": "#.*$" },
+    { "name": "string.quoted.double.requisite", "begin": "\"", "end": "\"|$", "patterns": [{ "name": "constant.character.escape.requisite", "match": "\\\\." }] },
+    { "name": "entity.name.type.course.requisite", "match": "[A-Za-z0-9]+(?:[.\\-][A-Za-z0-9]+)+" },
+    { "name": "keyword.declaration.requisite", "match": "\\b(?:catalog|use|group|course|plan|ask|degree)\\b" },
+    { "name": "keyword.operator.word.requisite", "match": "\\b(?:and|or|of|from|distinct)\\b" },
+    { "name": "constant.language.requisite", "match": "\\b(?:permission|none|fall|spring|iap|summer)\\b" },
+    { "name": "keyword.other.requisite", "match": "\\b(?:require|needs|with|offered|units|was|retired|start|have|want|by|load|terms|can|given|unlock|path|audit|note|credit|grade)\\b" },
+    { "name": "constant.numeric.requisite", "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b" }
+  ]
+}

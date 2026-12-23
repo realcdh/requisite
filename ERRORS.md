@@ -35,7 +35,7 @@ Examples marked *MIT* or *GT* are real lines from `catalogs/mit.req` / `catalogs
 | W272 | degree requires a retired or never-offered course |
 | E273 | degree requirement cannot be met from an empty history |
 | I274 | degree requirement needs permission or a prose condition |
-| E275 | `N of` asks for more options than it lists |
+| E275 | `N of` or `N distinct of` asks for more than its options can give |
 | E276 | `units N from` cannot reach N units |
 | W277 | one course counts for several options of an `N of` |
 
@@ -157,8 +157,8 @@ The line can only be met if instructor permission, a prose condition (`note "…
 *MIT degree:* FireRoad list `major10`, `"Advanced Subjects"`: one of 10.492A, 10.492B, 10.493, 10.494A, 10.494B is required, and each `needs … and permission`. 109 lines in the 162 lists, most of them because the line contains a prose item ("One subject of at least 6 units in Chemical Engineering").
 **Fix:** none needed; the planner and the audit treat such a line as needing a person.
 
-## E275 `N of` asks for more options than it lists
-`3 of (A, B)` can never hold. Applies to `N of` anywhere (`needs`, groups, degree lines).
+## E275 `N of` or `N distinct of` asks for more than its options can give
+`3 of (A, B)` can never hold. Neither can `2 distinct of (A, A or A)`: both options need the same course. Applies to `N of` anywhere (`needs`, groups, degree lines).
 *No instance in the MIT lists after import.* A first version of the FireRoad importer produced 4 of these, where FireRoad counts prose items ("Anthropology subjects", at most 8) as several subjects; the importer now drops such counts and records the line as approximate. Minimal: `require "Too many" 3 of (18.01, 6.100A)`.
 **Fix:** lower N or add options.
 
@@ -168,6 +168,6 @@ Even taking every option, the distinct courses the options mention have fewer th
 **Fix:** lower N, add options, or add the missing `units` clauses.
 
 ## W277 one course counts for several options of an `N of`
-A course is mentioned by two or more different options of the same `N of`, so one subject can fill two slots. Requisite counts options, not distinct subjects; if the program means "N different subjects", the result can be too generous.
-*MIT degree:* 6-4 `"Centers"` reads "5 subjects from at least 5 categories", and 6.4110, 6.4400 and 6.7201 each appear in two of the five categories. Also 6-3, track "Devices, Circuits, and Systems": `2 of ((6.2040 or 6.2080 or 6.2090), (6.2040 or …))`. 13 instances in the 162 lists.
-**Fix:** make the options disjoint, or accept the double count knowingly.
+A course is mentioned by two or more different options of the same `N of`, so one subject can fill two slots. If the program means "N different subjects", the result is too generous: `2 of (18.01 or 18.02, 18.01 or 18.03)` holds with 18.01 alone.
+*MIT degree:* 6-4 `"Centers"` reads "5 subjects from at least 5 categories", and 6.4110, 6.4400 and 6.7201 each appear in two of the five categories. The importer first wrote such lines as `N of`, which gave 13 W277 warnings in the 162 lists; it now writes `N distinct of` and the count is 0 (`results/degrees.json`).
+**Fix:** write `N distinct of` (offered as a quick fix), or keep `N of` if one course may count twice.

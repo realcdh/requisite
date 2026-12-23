@@ -1,0 +1,210 @@
+{
+ "catalog": {
+  "sha256": {
+   "old": "0c9b0da4b6c6aa9460c1188de0b0fe919725f51d5a615a606059364a98cfbe89",
+   "new": "56bd5aca80621c8e06989ecbbbccf9f25b42db467dce8e294c5db329fce709f8"
+  },
+  "subjects": {
+   "old": 7249,
+   "new": 7266
+  },
+  "added": [
+   "11.C01",
+   "11.C51",
+   "CG.003",
+   "CG.004",
+   "CG.006",
+   "CG.011",
+   "CG.013",
+   "CG.026",
+   "CG.027",
+   "CG.028",
+   "CG.029",
+   "CG.034",
+   "CG.037",
+   "CG.039",
+   "CG.047",
+   "CG.050",
+   "CG.059"
+  ],
+  "removed": [],
+  "requirementsChanged": [],
+  "newDiagnostics": [
+   {
+    "code": "E221",
+    "severity": "error",
+    "subject": "11.C01",
+    "message": "11.C01 is unreachable (no permission-free path from an empty history): 11.C01 needs 6.C01 with 1.C01 — cycle back to 1.C01"
+   },
+   {
+    "code": "E221",
+    "severity": "error",
+    "subject": "11.C51",
+    "message": "11.C51 is unreachable (no permission-free path from an empty history): 11.C51 needs 6.C51 with 1.C51 — cycle back to 1.C51"
+   }
+  ]
+ },
+ "lists": {
+  "compared": 162,
+  "changed": {
+   "girs": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major10-ENG": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major10b": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major14-2": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major15-2": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major15-3": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major5-7": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "major6-2": {
+    "errors": 0,
+    "warnings": 23,
+    "newDeadNumbers": [
+     "6.5370",
+     "6.5380",
+     "6.5390",
+     "6.5480",
+     "6.5690",
+     "6.6440"
+    ]
+   },
+   "major6-3": {
+    "errors": 0,
+    "warnings": 23,
+    "newDeadNumbers": [
+     "6.5370",
+     "6.5380",
+     "6.5390",
+     "6.5480",
+     "6.5690",
+     "6.6440"
+    ]
+   },
+   "major6-4": {
+    "errors": 0,
+    "warnings": 9,
+    "newDeadNumbers": [
+     "6.5370",
+     "6.5380",
+     "6.5390",
+     "6.5480",
+     "6.5690",
+     "6.6440"
+    ]
+   },
+   "major6-5": {
+    "errors": 0,
+    "warnings": 22,
+    "newDeadNumbers": [
+     "6.5370",
+     "6.5380",
+     "6.5390",
+     "6.5480",
+     "6.5690",
+     "6.6440"
+    ]
+   },
+   "major6-7": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor12": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor15BA": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor15F": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor15Mgmt": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor1ce": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor1ces": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor1ees": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor5": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minor7": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minorAstro": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minorES": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minorEnergy": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minorSTS": {
+    "errors": 0,
+    "warnings": 0,
+    "newDeadNumbers": []
+   },
+   "minorSpanish": {
+    "errors": 0,
+    "warnings": 4,
+    "newDeadNumbers": []
+   }
+  }
+ }
+}

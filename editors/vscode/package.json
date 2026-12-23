@@ -1,0 +1,16 @@
+{
+  "name": "requisite-vscode",
+  "displayName": "Requisite",
+  "description": "Highlighting, live diagnostics, quick fixes and formatting for .req course catalogs",
+  "version": "0.1.0",
+  "publisher": "requisite",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:requisite"],
+  "contributes": {
+    "languages": [{ "id": "requisite", "aliases": ["Requisite"], "extensions": [".req"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "requisite", "scopeName": "source.requisite", "path": "./syntaxes/requisite.tmLanguage.json" }]
+  }
+}

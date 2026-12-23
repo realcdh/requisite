@@ -12,10 +12,15 @@
 //   permission, note permitted
 //   course clause `with E`: E holds where every plain ref also accepts concurrent courses
 //   N of (E1, ..., Ek)        at least N of the options hold (each option counts once)
+//   N distinct of (E1, ..., Ek)  at least N of the options hold AND can be credited to different
+//                              courses: an option takes one of the held courses that make it hold
+//                              (a nested `K of` option takes K), no course is taken twice;
+//                              permission and notes take no course
 //   units N from (E1, ..., Ek) the held courses mentioned by the options that hold (groups
 //                              expanded, each course once) have at least N units in total;
 //                              a course without a `units` clause counts 0
 
+import { countHead } from './printer.js';
 import { referencedCourses, termKey, SEASON_INDEX, walk } from './model.js';
 
 export const RANK = { A: 4, B: 3, C: 2, D: 1 };
@@ -58,8 +63,62 @@ export function evalReq(m, e, ctx) {
   }
 }
 
-/** Number of options of an `N of` that hold. */
+/** Courses that make `e` hold, or null when it does not hold; a condition without a course gets a token of its own. */
+export function support(m, e, ctx) {
+  if (e.kind === 'ref' || e.kind === 'co') {
+    const g = m.groups.get(e.name);
+    if (g) return m.badGroups.has(e.name) ? null : support(m, g.expr, e.kind === 'co' ? { ...ctx, co: true } : ctx);
+  }
+  if (!evalReq(m, e, ctx)) return null;
+  if (e.items) return e.items.flatMap((c) => support(m, c, ctx) || []);
+  return [e.name || {}];
+}
+
+/**
+ * The most options that hold at once with every course credited to one option only.
+ * xs: [[courses that make the option hold] | null, courses the option takes]. Self-contained:
+ * the compiler copies this function's source into the generated module.
+ */
+export function creditDistinct(xs) {
+  const held = xs.filter(([cs, k]) => cs && cs.length >= k);
+  const one = held.filter(([, k]) => k === 1), many = held.filter(([, k]) => k > 1);
+  // add an option's slots to a matching (course -> option); augmenting paths, on a copy
+  const add = (match, [cs, k]) => {
+    const out = new Map(match);
+    const place = (list, seen) => list.some((c) => {
+      if (seen.has(c)) return false;
+      seen.add(c);
+      if (out.has(c) && !place(out.get(c), seen)) return false;
+      out.set(c, list);
+      return true;
+    });
+    for (let i = 0; i < k; i++) if (!place(cs, new Set())) return null;
+    return out;
+  };
+  // one-course options extend greedily (transversal matroid)
+  // ponytail: options that take several courses are tried in and out, 2^n in their number; the MIT lists have at most a few dozen and fail early
+  let best = 0;
+  const search = (i, match, n) => {
+    if (n + many.length - i + one.length <= best) return;
+    if (i < many.length) {
+      const next = add(match, many[i]);
+      if (next) search(i + 1, next, n + 1);
+      search(i + 1, match, n);
+      return;
+    }
+    for (const x of one) { const next = add(match, x); if (next) { match = next; n++; } }
+    best = Math.max(best, n);
+  };
+  search(0, new Map(), 0);
+  return best;
+}
+
+/** How many courses an option takes in `N distinct of`. */
+export const slots = (c) => (c.kind === 'nof' ? c.n : 1);
+
+/** Number of options of an `N of` that hold (`distinct`: and can be credited to different courses). */
 export function countHeld(m, e, ctx) {
+  if (e.distinct) return creditDistinct(e.items.map((c) => [support(m, c, ctx), slots(c)]));
   let n = 0;
   for (const c of e.items) if (evalReq(m, c, ctx)) n++;
   return n;
@@ -160,6 +219,10 @@ export function residual(m, e, ctx) {
   if (e.kind === 'or') return { kind: 'or', items: e.items.map((c) => residual(m, c, ctx) || c) };
   // still missing: (N - held) of the options that do not hold yet; units: the missing units
   if (e.kind === 'nof') {
+    if (e.distinct) {
+      // held options may still have to give up a course, so every option stays listed
+      return { ...e, n: e.n - countHeld(m, e, ctx), items: e.items.map((c) => residual(m, c, ctx) || c) };
+    }
     const open = e.items.filter((c) => !evalReq(m, c, ctx));
     return { kind: 'nof', n: e.n - (e.items.length - open.length), items: open.map((c) => residual(m, c, ctx) || c) };
   }
@@ -304,6 +367,14 @@ export function chooseCourses(m, have, wants) {
         for (;;) {
           const done = new Set([...haveSet, ...chosen]);
           if (evalReq(m, e, { taken: done, conc: done, permitted: false, co: false })) return;
+          if (e.distinct) {
+            // a different course may be needed for an option that already holds: add the cheapest course that raises the count
+            const now = { taken: done, conc: done, permitted: false, co: false }, n = countHeld(m, e, now);
+            const more = [...new Set(e.items.flatMap((c) => mentions(m, c)))]
+              .filter((x) => !done.has(x) && m.courses.has(x) && countHeld(m, e, { ...now, taken: new Set(done).add(x) }) > n)
+              .map((x) => [x, marginal(closure(x))]).sort((a, b) => a[1] - b[1])[0];
+            if (more && more[1] < BIG) { commitCourse(more[0], owner, stack); if (chosen.has(more[0])) continue; }
+          }
           if (!open.length) { impossible.push({ code: owner, reason: `${printCount(e)} cannot be met`, why: owner }); return; }
           let bi = 0, bestCost = Infinity;
           open.forEach((c, i) => { const k = marginal(est(c, new Set())); if (k < bestCost) { bi = i; bestCost = k; } });
@@ -312,7 +383,7 @@ export function chooseCourses(m, have, wants) {
       }
     }
   }
-  const printCount = (e) => (e.kind === 'nof' ? `${e.n} of (${e.items.length} options)` : `units ${e.n} from (${e.items.length} options)`);
+  const printCount = (e) => (e.kind === 'nof' ? `${countHead(e)} (${e.items.length} options)` : `units ${e.n} from (${e.items.length} options)`);
   for (const w of wants) commitCourse(w, null);
   return { chosen, permissionFor, impossible };
 }

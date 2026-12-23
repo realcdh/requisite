@@ -151,10 +151,14 @@ export function parse(src, file = '<input>') {
   }
   function parseFactor() {
     const t = peek();
-    if (t.type === 'number' && isWord(peek(1), 'of')) {
-      next(); next();
-      const { items, close } = parseOptions(`'${t.value} of'`);
-      return { kind: 'nof', n: Number(t.value), items, span: span(t, close) };
+    // `N of (...)` counts options; `N distinct of (...)` counts options credited to different courses
+    if (t.type === 'number' && (isWord(peek(1), 'of') || (isWord(peek(1), 'distinct') && isWord(peek(2), 'of')))) {
+      next();
+      const distinct = isWord(peek(), 'distinct');
+      if (distinct) next();
+      next();
+      const { items, close } = parseOptions(`'${t.value}${distinct ? ' distinct' : ''} of'`);
+      return { kind: 'nof', n: Number(t.value), ...(distinct ? { distinct } : {}), items, span: span(t, close) };
     }
     if (isWord(t, 'units')) {
       next();

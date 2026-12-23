@@ -20,11 +20,14 @@ export function printExpr(e) {
     // mixed and/or is always parenthesised: canonical form never relies on precedence
     case 'or': return e.items.map((c) => (c.kind === 'or' || c.kind === 'and') ? `(${printExpr(c)})` : printExpr(c)).join(' or ');
     // option lists are self-delimiting; compound options are parenthesised for readability
-    case 'nof': return `${e.n} of (${e.items.map(option).join(', ')})`;
+    case 'nof': return `${countHead(e)} (${e.items.map(option).join(', ')})`;
     case 'units': return `units ${e.n} from (${e.items.map(option).join(', ')})`;
     default: throw new Error(`printExpr: unknown node kind ${e.kind}`);
   }
 }
+
+/** `3 of` or `3 distinct of`. */
+export const countHead = (e) => `${e.n}${e.distinct ? ' distinct' : ''} of`;
 
 function option(c) { return (c.kind === 'and' || c.kind === 'or') ? `(${printExpr(c)})` : printExpr(c); }
 
@@ -38,7 +41,7 @@ export function printWrapped(e, col, ind, width = 100) {
   if (col + flat.length <= width || !isCompound(e)) return flat;
   const paren = (c) => c.kind === 'and' || c.kind === 'or';
   let head = '', sep = ` ${e.kind}`, tail = '';
-  if (e.kind === 'nof') { head = `${e.n} of (`; sep = ','; tail = ')'; }
+  if (e.kind === 'nof') { head = `${countHead(e)} (`; sep = ','; tail = ')'; }
   if (e.kind === 'units') { head = `units ${e.n} from (`; sep = ','; tail = ')'; }
   let out = head, cur = col + head.length;
   const after = (text, from) => (text.includes('\n') ? text.length - text.lastIndexOf('\n') - 1 : from + text.length);
