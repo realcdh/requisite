@@ -388,7 +388,7 @@ Requisite           2 of (6.1800, 6.1850, 6.2040)
 * Audits take the history at face value: no check that each course was takeable when it was taken, no double-counting rules between lines (a course may satisfy several lines), no grade or pass/fail policies beyond the `grade` atom.
 * `note "…"` conditions ("junior standing", "based on previous coursework") are opaque; the checker counts them as needing a human.
 * Grade semantics are letter-order only (A > B > C > D); +/− and institution-specific scales are not modelled.
-* The importers cover MIT FireRoad courses, MIT FireRoad requirements lists and gt-scheduler. Other catalogs need a new importer (the three here are 167, 143 and 106 lines). The generated MIT catalog has no groups for HASS/CI attributes, so degree lines that name them (the GIRs list) report E270.
+* The importers cover MIT FireRoad courses, MIT FireRoad requirements lists and gt-scheduler. Other catalogs need a new importer (the three here are 167, 148 and 106 lines). The generated MIT catalog has no groups for HASS/CI attributes, so degree lines that name them (the GIRs list) report E270.
 * Catalog data changes daily; the numbers above are for the snapshot whose hashes are in `results/coverage.json`.
 
 ## Data and licences
